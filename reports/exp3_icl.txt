@@ -1,0 +1,461 @@
+Training: final test error over the optimum's: 1L2H s0 3.65, 1L2H s1 3.67, 1L2H s2 3.61, 1L2H s3 7.33, 1L2H s4 3.67, 2L2H s0 1.24, 2L2H s1 1.24, 2L2H s2 1.25, 2L2H s3 1.51, 2L2H s4 1.41
+
+Per network, trained and untrained: the error over the optimum's; the network's gain against the
+regression's gains G; per head, the correlation of its attention with |G|, G, the leverage, |residual|,
+x_q·x_j and |x_q·x_j|, its entropy and saturation; each head's centre against loo (the least-squares
+prediction of the example from the others) and qloo, and its κ with the map as the cause; the
+references' κ; the network's frame (a bias on every logit towards the example).
+--- 1L2H seed 0
+  [trained] error / optimal 3.659 (zero predictor 34.4); network gain vs G: corr 0.837, rel err 0.598
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.399  0.794  0.074  -0.016  0.827  0.438  0.693  0.328
+      L0h1  0.376  -0.802  0.095  -0.006  -0.842  0.414  0.714  0.293
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -0.114  0.268  1.503  0.334  0.579  0.940  -3.953  -0.144
+      00 val  1.00  -0.384  0.032  1.628  0.523  0.743  0.953  -2.524  -0.372
+      01 out  1.00  -0.304  0.485  1.406  -0.915  0.112  1.965  -13.080  -1.058
+      01 val  1.00  -0.587  -0.000  1.768  -1.456  -0.739  2.577  -4.320  -0.424
+      references' kappa (w as cause): loo 0.998, qloo -0.954, others -0.094
+      network-level frame: {"n": 40, "frame": 0.675, "dist_loo_med": 1.016, "dist_qloo_med": 1.687, "omega_med": 0.242, "corr_loo": 0.705, "corr_qloo": 0.369}
+  [untrained] error / optimal 35.610 (zero predictor 34.4); network gain vs G: corr 0.000, rel err 1.001
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  -0.094  0.026  -0.191  -0.037  0.043  -0.130  0.980  0.000
+      L0h1  -0.024  0.082  -0.035  -0.008  0.100  -0.026  0.987  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  0.63  -11.210  0.235  3.978  -8.963  0.032  5.113  -112.793  -53.803
+      00 val  0.97  -2.358  -0.057  2.066  -1.549  0.050  2.251  -17.236  -1.866
+      01 out  1.00  -1.687  0.016  2.299  -1.339  0.006  2.620  -14.974  -11.209
+      01 val  0.99  -0.423  -0.033  1.668  -0.290  0.016  1.713  -1.560  -0.433
+      references' kappa (w as cause): loo 0.998, qloo -0.954, others -0.094
+      network-level frame: {"n": 40, "frame": 0.675, "dist_loo_med": 2.546, "dist_qloo_med": 3.86, "omega_med": 0.155, "corr_loo": 0.433, "corr_qloo": 0.092}
+--- 1L2H seed 1
+  [trained] error / optimal 3.888 (zero predictor 33.9); network gain vs G: corr 0.838, rel err 0.602
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.392  -0.805  0.082  -0.011  -0.840  0.428  0.711  0.295
+      L0h1  0.384  0.795  0.072  -0.022  0.828  0.412  0.695  0.327
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -0.242  0.456  1.394  -1.129  0.069  2.010  -14.262  -4.142
+      00 val  1.00  -0.502  -0.044  1.759  -1.501  -0.787  2.822  -4.310  -0.420
+      01 out  1.00  -0.354  0.118  1.721  0.497  0.706  0.830  -5.884  -0.335
+      01 val  1.00  -0.439  -0.028  1.799  0.556  0.755  0.868  -3.552  -0.352
+      references' kappa (w as cause): loo 0.998, qloo -0.926, others -0.095
+      network-level frame: {"n": 40, "frame": 0.5, "dist_loo_med": 1.456, "dist_qloo_med": 0.521, "omega_med": 0.104, "corr_loo": 0.526, "corr_qloo": 0.376}
+  [untrained] error / optimal 47.973 (zero predictor 33.9); network gain vs G: corr 0.069, rel err 0.999
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.016  0.243  0.020  0.006  0.283  0.000  0.984  0.000
+      L0h1  -0.053  0.258  -0.086  -0.026  0.286  -0.065  0.985  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  0.79  -15.614  0.035  4.659  -15.532  0.050  5.065  -181.507  -300.670
+      00 val  0.79  -9.698  -0.008  2.270  -8.695  0.037  2.774  -99.288  -15.842
+      01 out  0.93  -5.094  0.233  2.505  -6.631  -0.055  2.828  -72.110  -39.934
+      01 val  0.97  -5.712  -0.084  2.691  -5.017  0.049  2.807  -56.025  -3.368
+      references' kappa (w as cause): loo 0.998, qloo -0.926, others -0.095
+      network-level frame: {"n": 40, "frame": 0.575, "dist_loo_med": 1.605, "dist_qloo_med": 1.48, "omega_med": 0.413, "corr_loo": 0.315, "corr_qloo": 0.273}
+--- 1L2H seed 2
+  [trained] error / optimal 3.618 (zero predictor 35.4); network gain vs G: corr 0.839, rel err 0.604
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.382  0.799  0.072  -0.003  0.832  0.417  0.698  0.323
+      L0h1  0.378  -0.805  0.082  -0.028  -0.843  0.420  0.719  0.287
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -0.061  0.398  1.503  -0.543  0.103  1.307  -7.385  -0.068
+      00 val  1.00  -0.427  -0.015  1.824  0.579  0.777  0.937  -3.019  -0.360
+      01 out  1.00  -0.158  0.482  1.438  -1.019  0.071  2.102  -12.309  -1.684
+      01 val  1.00  -0.575  -0.036  1.896  -1.629  -0.800  2.736  -4.449  -0.414
+      references' kappa (w as cause): loo 0.998, qloo -0.913, others -0.094
+      network-level frame: {"n": 40, "frame": 0.55, "dist_loo_med": 1.226, "dist_qloo_med": 0.966, "omega_med": 0.164, "corr_loo": 0.451, "corr_qloo": 0.08}
+  [untrained] error / optimal 36.172 (zero predictor 35.4); network gain vs G: corr 0.001, rel err 1.007
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.050  0.134  0.117  0.020  0.163  0.071  0.989  0.000
+      L0h1  0.020  -0.112  0.054  0.010  -0.141  0.039  0.984  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -1.714  -0.033  2.452  -1.528  0.011  2.877  -15.470  -0.856
+      00 val  0.90  -4.358  -0.008  2.362  -3.851  0.011  2.920  -38.516  -5.322
+      01 out  1.00  -0.544  0.048  2.056  -0.638  -0.032  2.252  -5.333  -0.330
+      01 val  0.87  -8.067  0.011  2.830  -7.539  -0.033  3.478  -75.791  -11.734
+      references' kappa (w as cause): loo 0.998, qloo -0.913, others -0.094
+      network-level frame: {"n": 40, "frame": 0.975, "dist_loo_med": 1.87, "dist_qloo_med": 2.329, "omega_med": 0.087, "corr_loo": 0.018, "corr_qloo": 0.225}
+--- 1L2H seed 3
+  [trained] error / optimal 7.220 (zero predictor 32.2); network gain vs G: corr 0.714, rel err 1.076
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.313  -0.607  0.051  -0.031  -0.621  0.333  0.448  0.587
+      L0h1  0.339  -0.626  0.066  -0.027  -0.637  0.353  0.457  0.579
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -0.007  0.403  1.390  -0.985  -0.253  2.131  -6.726  0.007
+      00 val  1.00  -0.864  0.015  1.851  -1.997  -0.672  3.129  -8.417  -0.740
+      01 out  1.00  0.066  0.432  1.378  -0.875  -0.225  2.089  -6.280  0.047
+      01 val  1.00  -0.936  -0.014  1.951  -1.973  -0.642  3.216  -8.703  -0.723
+      references' kappa (w as cause): loo 0.998, qloo -1.049, others -0.090
+      network-level frame: {"n": 40, "frame": 0.95, "dist_loo_med": 0.618, "dist_qloo_med": 1.382, "omega_med": 0.047, "corr_loo": 0.592, "corr_qloo": -0.432}
+  [untrained] error / optimal 36.471 (zero predictor 32.2); network gain vs G: corr 0.055, rel err 1.000
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.023  -0.318  0.062  0.017  -0.350  0.031  0.984  0.000
+      L0h1  0.045  -0.198  0.131  0.023  -0.218  0.063  0.983  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  0.92  -3.846  0.166  1.967  -4.144  -0.049  2.417  -46.604  -40.028
+      00 val  0.99  -3.245  -0.065  2.513  -2.847  -0.046  2.998  -27.747  -0.897
+      01 out  0.89  -6.952  0.088  3.126  -6.708  -0.032  3.612  -79.820  -116.616
+      01 val  0.98  -1.194  -0.055  1.763  -1.040  -0.048  2.220  -9.060  -1.621
+      references' kappa (w as cause): loo 0.998, qloo -1.049, others -0.090
+      network-level frame: {"n": 40, "frame": 0.775, "dist_loo_med": 0.953, "dist_qloo_med": 1.458, "omega_med": 0.107, "corr_loo": 0.359, "corr_qloo": -0.138}
+--- 1L2H seed 4
+  [trained] error / optimal 3.545 (zero predictor 33.8); network gain vs G: corr 0.834, rel err 0.609
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.396  -0.804  0.085  -0.020  -0.841  0.439  0.712  0.293
+      L0h1  0.381  0.788  0.059  -0.028  0.822  0.405  0.690  0.333
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -0.447  0.432  1.553  -1.257  0.118  2.206  -12.795  -9.949
+      00 val  1.00  -0.623  -0.027  1.896  -1.604  -0.653  2.982  -4.111  -0.440
+      01 out  1.00  -0.199  0.178  1.724  0.485  0.699  0.982  -3.446  -0.252
+      01 val  1.00  -0.392  0.009  1.774  0.515  0.728  1.095  -2.439  -0.366
+      references' kappa (w as cause): loo 0.998, qloo -0.968, others -0.088
+      network-level frame: {"n": 40, "frame": 0.6, "dist_loo_med": 0.861, "dist_qloo_med": 0.589, "omega_med": 0.14, "corr_loo": 0.825, "corr_qloo": 0.615}
+  [untrained] error / optimal 34.291 (zero predictor 33.8); network gain vs G: corr -0.068, rel err 1.001
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.088  0.194  0.197  0.030  0.232  0.122  0.966  0.000
+      L0h1  0.013  0.161  0.047  0.012  0.172  0.024  0.981  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  0.82  -10.147  0.211  3.688  -10.888  0.040  4.303  -99.316  -46.702
+      00 val  0.98  -6.056  -0.093  3.165  -5.254  0.074  3.380  -45.279  -2.657
+      01 out  0.79  -10.598  0.109  3.633  -10.787  0.020  4.128  -97.930  -308.359
+      01 val  0.99  -0.524  -0.015  1.796  -0.405  0.076  1.948  -2.636  -2.226
+      references' kappa (w as cause): loo 0.998, qloo -0.968, others -0.088
+      network-level frame: {"n": 40, "frame": 0.525, "dist_loo_med": 1.706, "dist_qloo_med": 1.787, "omega_med": 0.145, "corr_loo": 0.352, "corr_qloo": -0.027}
+--- 2L2H seed 0
+  [trained] error / optimal 1.309 (zero predictor 34.4); network gain vs G: corr 0.971, rel err 0.296
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.297  0.777  0.218  0.016  0.841  0.361  0.863  0.042
+      L0h1  0.263  -0.776  0.206  0.021  -0.839  0.325  0.873  0.034
+      L1h0  0.212  -0.567  0.357  0.095  -0.409  0.186  0.894  0.030
+      L1h1  0.265  0.596  0.394  0.103  0.438  0.239  0.895  0.041
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  0.891  0.958  0.424  -1.095  -0.057  2.265  -11.884  0.895
+      00 val  1.00  -0.452  -0.013  1.729  0.432  0.663  1.087  -1.803  -0.421
+      01 out  1.00  0.907  0.964  0.411  -0.996  -0.014  2.342  -11.778  0.905
+      01 val  1.00  -0.394  -0.040  1.685  -0.991  -0.692  2.227  -1.505  -0.349
+      10 out  1.00  0.423  0.657  0.975  -0.528  -0.285  1.928  -2.173  0.429
+      10 val  1.00  0.395  0.630  0.974  -0.628  -0.333  1.987  -2.498  0.422
+      11 out  1.00  0.383  0.621  0.968  0.167  0.419  1.438  -2.775  0.409
+      11 val  1.00  0.453  0.686  0.898  -0.080  0.164  1.667  -2.143  0.467
+      references' kappa (w as cause): loo 0.998, qloo -0.954, others -0.094
+      network-level frame: {"n": 40, "frame": 0.575, "dist_loo_med": 0.855, "dist_qloo_med": 2.305, "omega_med": 0.266, "corr_loo": 0.685, "corr_qloo": -0.129}
+  [untrained] error / optimal 37.523 (zero predictor 34.4); network gain vs G: corr -0.019, rel err 1.004
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.060  -0.139  0.138  0.029  -0.138  0.086  0.988  0.000
+      L0h1  -0.082  0.101  -0.173  -0.046  0.114  -0.099  0.987  0.000
+      L1h0  0.001  0.052  0.010  -0.010  0.057  -0.015  0.981  0.000
+      L1h1  0.009  0.116  0.025  0.002  0.127  0.015  0.986  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -1.243  0.013  2.169  -0.994  -0.005  2.417  -10.606  -2.867
+      00 val  1.00  -0.161  0.013  1.629  -0.132  0.004  1.764  -0.099  -0.121
+      01 out  0.78  -21.528  0.124  5.897  -16.753  0.032  6.277  -206.849  -85.858
+      01 val  0.93  -4.272  -0.042  2.305  -3.030  0.015  2.610  -33.471  -5.957
+      10 out  0.66  -20.283  0.312  3.505  -15.053  0.088  4.906  -207.880  -141.480
+      10 val  0.98  -6.443  -0.077  3.285  -4.379  0.050  3.643  -52.150  -3.629
+      11 out  0.61  -13.882  0.391  4.210  -13.093  -0.016  5.903  -150.744  -110.078
+      11 val  0.86  -5.525  0.020  1.963  -3.792  0.061  2.276  -44.280  -10.911
+      references' kappa (w as cause): loo 0.998, qloo -0.954, others -0.094
+      network-level frame: {"n": 40, "frame": 0.425, "dist_loo_med": 1.556, "dist_qloo_med": 2.287, "omega_med": 0.488, "corr_loo": -0.175, "corr_qloo": 0.154}
+--- 2L2H seed 1
+  [trained] error / optimal 1.313 (zero predictor 33.9); network gain vs G: corr 0.973, rel err 0.292
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.267  0.776  0.217  0.010  0.839  0.334  0.872  0.036
+      L0h1  0.254  -0.768  0.206  0.014  -0.832  0.318  0.884  0.024
+      L1h0  0.234  0.526  0.403  0.082  0.364  0.225  0.904  0.033
+      L1h1  0.208  -0.490  0.384  0.075  -0.323  0.197  0.903  0.022
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  0.895  0.963  0.413  -1.463  -0.060  2.413  -15.744  0.907
+      00 val  1.00  -0.457  -0.053  1.866  0.424  0.652  1.095  -2.287  -0.416
+      01 out  1.00  0.915  0.967  0.416  -1.297  -0.025  2.467  -14.926  0.923
+      01 val  1.00  -0.357  -0.077  1.790  -1.008  -0.688  2.452  -1.451  -0.324
+      10 out  1.00  0.423  0.662  1.049  0.084  0.350  1.542  -3.228  0.413
+      10 val  1.00  0.501  0.723  0.979  -0.258  0.077  1.797  -3.546  0.486
+      11 out  1.00  0.443  0.684  1.067  -0.518  -0.224  1.968  -2.616  0.431
+      11 val  1.00  0.433  0.668  1.074  -0.590  -0.245  2.025  -2.923  0.433
+      references' kappa (w as cause): loo 0.998, qloo -0.926, others -0.095
+      network-level frame: {"n": 40, "frame": 0.525, "dist_loo_med": 1.002, "dist_qloo_med": 2.815, "omega_med": 0.645, "corr_loo": 0.914, "corr_qloo": 0.105}
+  [untrained] error / optimal 47.484 (zero predictor 33.9); network gain vs G: corr 0.057, rel err 1.000
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  -0.087  0.175  -0.166  -0.046  0.180  -0.114  0.990  0.000
+      L0h1  0.006  0.038  0.013  -0.010  0.019  0.016  0.990  0.000
+      L1h0  0.045  0.212  0.116  0.026  0.251  0.063  0.990  0.000
+      L1h1  0.003  0.113  -0.007  0.008  0.123  -0.007  0.981  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  -0.297  -0.012  1.754  -0.233  0.052  1.941  -2.304  -0.055
+      00 val  0.90  -8.053  -0.009  3.015  -7.508  0.056  3.446  -87.241  -6.153
+      01 out  0.74  -14.908  0.078  4.121  -15.354  -0.007  4.496  -185.539  -20.436
+      01 val  0.95  -2.405  -0.060  2.305  -2.171  0.019  2.808  -23.944  -4.870
+      10 out  0.76  -15.228  0.236  4.069  -17.327  -0.030  4.981  -191.807  -49.733
+      10 val  1.00  -0.768  -0.119  1.947  -0.434  0.099  1.932  -3.937  -0.410
+      11 out  0.95  -1.110  0.179  1.887  -1.482  0.012  2.250  -16.858  -8.515
+      11 val  0.93  -3.070  -0.031  1.865  -2.812  0.034  2.124  -31.041  -10.316
+      references' kappa (w as cause): loo 0.998, qloo -0.926, others -0.095
+      network-level frame: {"n": 40, "frame": 0.225, "dist_loo_med": 2.668, "dist_qloo_med": 3.288, "omega_med": 0.361, "corr_loo": -0.14, "corr_qloo": 0.2}
+--- 2L2H seed 2
+  [trained] error / optimal 1.278 (zero predictor 35.4); network gain vs G: corr 0.972, rel err 0.295
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.281  0.781  0.210  0.013  0.845  0.344  0.868  0.045
+      L0h1  0.257  -0.767  0.196  -0.004  -0.830  0.314  0.884  0.024
+      L1h0  0.228  -0.527  0.383  0.087  -0.345  0.218  0.891  0.032
+      L1h1  0.245  0.544  0.405  0.090  0.386  0.235  0.893  0.048
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  0.893  0.962  0.454  -1.351  -0.050  2.574  -13.621  0.897
+      00 val  1.00  -0.436  -0.053  1.899  0.494  0.714  1.145  -1.836  -0.358
+      01 out  1.00  0.906  0.962  0.443  -1.226  -0.031  2.619  -12.871  0.913
+      01 val  1.00  -0.375  -0.053  1.883  -1.122  -0.747  2.398  -1.525  -0.311
+      10 out  1.00  0.448  0.685  1.050  -0.488  -0.196  2.075  -2.276  0.427
+      10 val  1.00  0.445  0.676  1.046  -0.559  -0.228  2.126  -2.552  0.422
+      11 out  1.00  0.429  0.666  1.029  0.027  0.291  1.634  -2.801  0.402
+      11 val  1.00  0.471  0.709  0.989  -0.171  0.094  1.814  -2.306  0.455
+      references' kappa (w as cause): loo 0.998, qloo -0.913, others -0.094
+      network-level frame: {"n": 40, "frame": 0.55, "dist_loo_med": 0.425, "dist_qloo_med": 2.985, "omega_med": 0.272, "corr_loo": 0.719, "corr_qloo": 0.198}
+  [untrained] error / optimal 35.983 (zero predictor 35.4); network gain vs G: corr 0.041, rel err 1.000
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  -0.142  -0.137  -0.320  -0.063  -0.159  -0.201  0.994  0.000
+      L0h1  -0.022  -0.262  -0.027  -0.004  -0.293  -0.032  0.979  0.000
+      L1h0  0.073  -0.073  0.167  0.042  -0.098  0.096  0.987  0.000
+      L1h1  -0.048  0.110  -0.082  -0.030  0.115  -0.068  0.987  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  0.77  -7.774  0.220  2.857  -8.063  -0.033  3.496  -88.223  -72.369
+      00 val  0.92  -9.633  -0.075  3.758  -8.339  0.008  4.278  -84.530  -5.090
+      01 out  1.00  -0.790  -0.041  2.112  -0.771  -0.047  2.249  -6.303  -0.884
+      01 val  0.86  -2.854  0.074  1.909  -3.036  -0.054  2.414  -29.472  -10.572
+      10 out  0.94  -5.483  0.068  3.418  -5.530  -0.011  3.936  -59.126  -16.244
+      10 val  0.99  -2.738  -0.080  2.679  -2.286  0.017  3.006  -20.688  -0.874
+      11 out  0.75  -14.437  0.150  5.312  -14.284  -0.005  5.754  -152.744  -22.735
+      11 val  0.98  -7.844  -0.062  4.211  -7.109  -0.034  4.701  -72.789  -1.097
+      references' kappa (w as cause): loo 0.998, qloo -0.913, others -0.094
+      network-level frame: {"n": 40, "frame": 0.55, "dist_loo_med": 2.391, "dist_qloo_med": 4.31, "omega_med": 0.33, "corr_loo": 0.521, "corr_qloo": -0.452}
+--- 2L2H seed 3
+  [trained] error / optimal 1.660 (zero predictor 32.2); network gain vs G: corr 0.913, rel err 0.467
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.294  -0.788  0.115  -0.010  -0.832  0.338  0.809  0.131
+      L0h1  0.177  -0.647  0.083  0.013  -0.690  0.208  0.768  0.282
+      L1h0  0.259  0.729  0.219  0.077  0.666  0.259  0.852  0.124
+      L1h1  0.134  -0.619  0.194  0.064  -0.533  0.086  0.877  0.030
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  0.795  0.925  0.535  -1.183  0.012  2.339  -14.774  0.575
+      00 val  1.00  -0.625  -0.068  1.775  -1.399  -0.711  2.503  -3.972  -0.527
+      01 out  1.00  0.468  0.859  0.999  -1.502  0.072  2.588  -19.879  -0.229
+      01 val  1.00  -1.077  -0.102  1.871  -1.583  -0.514  2.600  -8.672  -0.826
+      10 out  1.00  0.284  0.564  1.027  0.150  0.458  1.483  -5.403  0.299
+      10 val  1.00  0.336  0.583  1.072  0.043  0.319  1.594  -2.792  0.359
+      11 out  1.00  0.225  0.477  1.184  -0.536  -0.297  2.081  -2.357  0.004
+      11 val  1.00  0.114  0.369  1.249  -0.671  -0.439  2.117  -2.315  0.110
+      references' kappa (w as cause): loo 0.998, qloo -1.049, others -0.090
+      network-level frame: {"n": 40, "frame": 0.7, "dist_loo_med": 0.596, "dist_qloo_med": 1.656, "omega_med": 0.287, "corr_loo": 0.882, "corr_qloo": -0.277}
+  [untrained] error / optimal 37.376 (zero predictor 32.2); network gain vs G: corr 0.006, rel err 1.002
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.034  -0.153  0.095  0.005  -0.162  0.046  0.987  0.000
+      L0h1  -0.029  -0.155  -0.050  -0.010  -0.189  -0.056  0.985  0.000
+      L1h0  -0.116  0.179  -0.250  -0.055  0.206  -0.161  0.983  0.000
+      L1h1  0.063  0.022  0.141  0.015  0.042  0.081  0.990  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  0.79  -10.248  0.166  3.616  -10.161  -0.028  4.418  -124.951  -75.016
+      00 val  0.98  -3.502  -0.067  2.389  -3.070  -0.051  2.748  -31.253  -2.526
+      01 out  0.87  -9.114  0.063  3.712  -8.388  -0.007  4.017  -103.213  -61.254
+      01 val  0.92  -2.030  0.006  1.808  -1.786  -0.033  2.320  -18.745  -5.518
+      10 out  0.92  -4.441  0.089  2.176  -4.140  -0.021  2.731  -50.225  -84.110
+      10 val  0.97  -0.824  0.001  1.655  -0.700  0.017  1.898  -6.547  -0.560
+      11 out  1.00  -2.102  -0.077  2.598  -1.643  0.013  2.904  -18.703  -1.003
+      11 val  0.94  -2.107  -0.007  1.879  -1.738  0.011  2.254  -18.968  -5.284
+      references' kappa (w as cause): loo 0.998, qloo -1.049, others -0.090
+      network-level frame: {"n": 40, "frame": 0.4, "dist_loo_med": 1.235, "dist_qloo_med": 2.105, "omega_med": 0.305, "corr_loo": -0.014, "corr_qloo": -0.103}
+--- 2L2H seed 4
+  [trained] error / optimal 1.474 (zero predictor 33.8); network gain vs G: corr 0.951, rel err 0.360
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  0.259  -0.868  0.188  0.009  -0.924  0.318  0.929  0.002
+      L0h1  0.274  0.865  0.141  -0.006  0.916  0.317  0.887  0.040
+      L1h0  0.149  -0.439  0.223  0.022  -0.681  0.234  0.890  0.054
+      L1h1  0.268  0.729  0.314  0.061  0.595  0.234  0.844  0.145
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  1.00  0.855  0.937  0.598  -0.809  -0.115  2.315  -5.039  0.825
+      00 val  1.00  -0.227  -0.031  1.734  -0.732  -0.586  2.352  -0.164  -0.202
+      01 out  1.00  0.468  0.922  0.736  -2.669  -0.078  2.826  -21.905  0.285
+      01 val  1.00  -0.413  -0.022  1.822  0.416  0.648  1.267  -1.448  -0.454
+      10 out  1.00  -0.586  -0.107  1.787  -0.958  -0.376  2.509  -2.463  -1.904
+      10 val  1.00  0.005  0.296  1.352  -0.629  -0.240  2.292  -1.447  -0.032
+      11 out  1.00  0.128  0.422  1.277  0.412  0.642  1.260  -3.451  0.115
+      11 val  1.00  0.276  0.542  1.140  -0.045  0.296  1.796  -2.830  0.243
+      references' kappa (w as cause): loo 0.998, qloo -0.968, others -0.088
+      network-level frame: {"n": 40, "frame": 0.6, "dist_loo_med": 0.52, "dist_qloo_med": 1.799, "omega_med": 0.267, "corr_loo": 0.937, "corr_qloo": 0.494}
+  [untrained] error / optimal 33.057 (zero predictor 33.8); network gain vs G: corr 0.052, rel err 1.001
+      head  corr(a,|G|) corr(a,G) corr(a,lev) corr(a,|res|) corr(a,xq.xj) corr(a,|xq.xj|) entropy sat
+      L0h0  -0.031  -0.347  -0.058  -0.024  -0.383  -0.037  0.981  0.000
+      L0h1  -0.033  0.035  -0.039  -0.001  0.023  -0.038  0.991  0.000
+      L1h0  0.058  0.067  0.145  0.008  0.080  0.077  0.990  0.000
+      L1h1  -0.107  0.272  -0.173  -0.039  0.297  -0.126  0.993  0.000
+      head map found  R2(loo)  corr(loo)  dist(loo)  R2(qloo)  corr(qloo)  dist(qloo)  R2(others)  kappa
+      00 out  0.92  -10.390  0.034  4.285  -10.631  -0.019  4.664  -96.247  -57.353
+      00 val  0.75  -31.369  0.039  7.541  -29.878  -0.080  8.304  -246.481  -26.785
+      01 out  0.99  -1.318  0.041  2.120  -1.343  0.045  2.383  -11.745  -6.956
+      01 val  0.93  -3.539  -0.009  2.289  -3.348  0.032  2.806  -28.401  -3.271
+      10 out  0.67  -1.692  0.635  2.666  -3.875  0.013  4.220  -34.030  -0.617
+      10 val  1.00  -1.068  -0.044  2.270  -0.959  0.025  2.381  -6.637  -0.420
+      11 out  0.95  -3.167  0.101  2.600  -3.514  0.022  2.747  -30.875  -19.988
+      11 val  0.98  -0.616  0.006  1.743  -0.523  0.069  2.065  -3.536  -1.285
+      references' kappa (w as cause): loo 0.998, qloo -0.968, others -0.088
+      network-level frame: {"n": 40, "frame": 0.65, "dist_loo_med": 2.359, "dist_qloo_med": 2.213, "omega_med": 0.181, "corr_loo": 0.511, "corr_qloo": 0.165}
+
+Over training (seed by seed): the split (half the difference between the first-layer heads'
+correlations of attention with G), the fit (the optimum's error over the network's), each first-layer
+head's κ at the output, and the largest deviation from the mixing form over every head.
+-- 1L2H seed 0
+       0  split 0.02  fit 0.03  κ -30.97 -0.40  dev 8.3e-16  at H 4.8e-16
+     100  split 0.63  fit 0.03  κ -0.82 -0.22  dev 6.5e-16  at H 5.9e-16
+     200  split 0.83  fit 0.09  κ -0.08 -0.19  dev 8.5e-16  at H 5.1e-16
+     400  split 0.81  fit 0.15  κ -0.28 -0.10  dev 6.0e-16  at H 5.7e-16
+     700  split 0.79  fit 0.18  κ -0.38 -0.09  dev 8.4e-16  at H 7.2e-16
+    1000  split 0.78  fit 0.20  κ -0.42 -0.08  dev 5.4e-16  at H 5.0e-16
+    1500  split 0.78  fit 0.20  κ -0.54 -0.03  dev 6.2e-16  at H 6.5e-16
+    2000  split 0.78  fit 0.20  κ -0.62 -0.03  dev 6.8e-16  at H 7.2e-16
+    3000  split 0.78  fit 0.23  κ -0.71 -2.35  dev 6.5e-16  at H 6.6e-16
+    4000  split 0.78  fit 0.24  κ -0.66 -0.24  dev 7.1e-16  at H 6.2e-16
+    6000  split 0.79  fit 0.23  κ -0.59 -28.05  dev 9.5e-16  at H 6.6e-16
+    8000  split 0.79  fit 0.22  κ -0.65 -5.71  dev 1.1e-15  at H 6.6e-16
+   12000  split 0.79  fit 0.25  κ -0.42 -2.09  dev 6.8e-16  at H 9.6e-16
+   16000  split 0.80  fit 0.27  κ -0.23 -1.91  dev 6.8e-16  at H 6.2e-16
+   20000  split 0.80  fit 0.27  κ -0.13 -11.46  dev 7.6e-16  at H 6.3e-16
+-- 1L2H seed 1
+       0  split 0.03  fit 0.02  κ -136.68 -49.98  dev 7.2e-16  at H 7.2e-16
+     100  split 0.42  fit 0.04  κ -268.84 -0.08  dev 6.1e-16  at H 4.8e-16
+     200  split 0.76  fit 0.08  κ -0.17 -0.10  dev 6.1e-16  at H 5.7e-16
+     400  split 0.82  fit 0.15  κ -0.23 -0.52  dev 6.1e-16  at H 5.6e-16
+     700  split 0.80  fit 0.18  κ -0.11 -0.33  dev 6.5e-16  at H 5.5e-16
+    1000  split 0.79  fit 0.20  κ -0.08 -0.38  dev 4.9e-16  at H 4.8e-16
+    1500  split 0.78  fit 0.21  κ -0.07 -0.51  dev 6.7e-16  at H 5.8e-16
+    2000  split 0.79  fit 0.21  κ -0.01 -0.64  dev 7.1e-16  at H 5.8e-16
+    3000  split 0.79  fit 0.24  κ -0.16 -0.67  dev 8.5e-16  at H 6.9e-16
+    4000  split 0.79  fit 0.25  κ -0.29 -0.68  dev 1.2e-15  at H 7.2e-16
+    6000  split 0.79  fit 0.25  κ -0.86 -0.53  dev 1.0e-15  at H 6.8e-16
+    8000  split 0.79  fit 0.25  κ -120.62 -0.58  dev 9.9e-16  at H 7.5e-16
+   12000  split 0.79  fit 0.27  κ -5.78 -0.48  dev 8.3e-16  at H 6.4e-16
+   16000  split 0.80  fit 0.29  κ -1.77 -0.35  dev 6.5e-16  at H 6.0e-16
+   20000  split 0.80  fit 0.29  κ -42.74 -0.31  dev 7.7e-16  at H 6.8e-16
+-- 1L2H seed 2
+       0  split 0.11  fit 0.03  κ -0.47 -5.32  dev 7.7e-16  at H 5.4e-16
+     100  split 0.40  fit 0.03  κ -40.48 -0.46  dev 9.0e-16  at H 5.4e-16
+     200  split 0.82  fit 0.09  κ -0.06 -0.16  dev 1.5e-15  at H 1.0e-15
+     400  split 0.81  fit 0.13  κ -0.13 -0.08  dev 7.6e-16  at H 5.2e-16
+     700  split 0.78  fit 0.18  κ -0.24 -0.04  dev 6.4e-16  at H 9.5e-16
+    1000  split 0.78  fit 0.19  κ -0.25 -0.06  dev 6.3e-16  at H 7.5e-16
+    1500  split 0.77  fit 0.20  κ -0.33 -0.09  dev 1.2e-15  at H 1.5e-15
+    2000  split 0.78  fit 0.22  κ -0.32 -0.35  dev 6.7e-16  at H 9.7e-16
+    3000  split 0.79  fit 0.23  κ -0.40 -6.35  dev 9.6e-16  at H 7.9e-16
+    4000  split 0.79  fit 0.23  κ -0.36 -8.26  dev 1.1e-15  at H 9.0e-16
+    6000  split 0.79  fit 0.23  κ -0.29 -9.08  dev 1.3e-15  at H 9.9e-16
+    8000  split 0.79  fit 0.25  κ -0.19 -13.53  dev 1.1e-15  at H 7.0e-16
+   12000  split 0.80  fit 0.26  κ 0.07 -11.95  dev 1.2e-15  at H 1.1e-15
+   16000  split 0.80  fit 0.27  κ 0.06 -3.66  dev 9.4e-16  at H 1.0e-15
+   20000  split 0.80  fit 0.28  κ 0.07 -4.87  dev 1.0e-15  at H 8.5e-16
+-- 1L2H seed 3
+       0  split 0.06  fit 0.03  κ -91.26 -67.70  dev 5.9e-16  at H 5.1e-16
+     100  split 0.08  fit 0.04  κ -0.10 -21.87  dev 6.2e-16  at H 6.3e-16
+     200  split 0.01  fit 0.07  κ -0.31 -6.44  dev 7.8e-16  at H 6.6e-16
+     400  split 0.03  fit 0.10  κ -0.36 -0.35  dev 5.4e-15  at H 4.6e-15
+     700  split 0.00  fit 0.11  κ -0.53 -0.50  dev 1.1e-14  at H 2.2e-14
+    1000  split 0.01  fit 0.11  κ -0.60 -0.65  dev 6.1e-15  at H 1.4e-14
+    1500  split 0.01  fit 0.12  κ -0.51 -0.50  dev 9.3e-15  at H 2.4e-14
+    2000  split 0.00  fit 0.12  κ -0.44 -0.47  dev 1.1e-14  at H 2.5e-14
+    3000  split 0.00  fit 0.12  κ -0.37 -0.32  dev 1.2e-14  at H 3.3e-14
+    4000  split 0.01  fit 0.12  κ -0.37 -0.39  dev 9.5e-15  at H 2.4e-14
+    6000  split 0.00  fit 0.12  κ -0.08 -0.07  dev 7.4e-15  at H 2.6e-14
+    8000  split 0.01  fit 0.13  κ -0.16 -0.03  dev 2.9e-15  at H 7.0e-15
+   12000  split 0.01  fit 0.14  κ -0.06 -0.03  dev 5.7e-15  at H 1.8e-14
+   16000  split 0.01  fit 0.13  κ 0.01 -0.04  dev 6.2e-15  at H 2.1e-14
+   20000  split 0.01  fit 0.14  κ 0.01 -0.02  dev 7.2e-15  at H 2.6e-14
+-- 1L2H seed 4
+       0  split 0.01  fit 0.03  κ -46.99 -210.82  dev 6.7e-16  at H 5.2e-16
+     100  split 0.07  fit 0.03  κ -51.98 -1.94  dev 7.1e-16  at H 4.6e-16
+     200  split 0.11  fit 0.06  κ -56.63 -0.13  dev 5.9e-16  at H 7.6e-16
+     400  split 0.17  fit 0.09  κ -259.98 -0.33  dev 5.9e-16  at H 6.6e-16
+     700  split 0.77  fit 0.21  κ -0.34 -0.28  dev 5.1e-16  at H 5.5e-16
+    1000  split 0.77  fit 0.22  κ -0.18 -0.31  dev 6.4e-16  at H 6.1e-16
+    1500  split 0.78  fit 0.22  κ -0.06 -0.38  dev 5.8e-16  at H 5.8e-16
+    2000  split 0.78  fit 0.25  κ 0.03 -0.46  dev 6.8e-16  at H 8.0e-16
+    3000  split 0.79  fit 0.26  κ -0.05 -0.67  dev 9.5e-16  at H 5.5e-16
+    4000  split 0.79  fit 0.25  κ -1.91 -0.58  dev 1.3e-15  at H 7.0e-16
+    6000  split 0.79  fit 0.26  κ -5.83 -0.72  dev 1.8e-15  at H 8.0e-16
+    8000  split 0.80  fit 0.28  κ -57.92 -0.63  dev 1.8e-15  at H 9.8e-16
+   12000  split 0.80  fit 0.28  κ -10.22 -0.53  dev 1.3e-15  at H 7.0e-16
+   16000  split 0.80  fit 0.30  κ -161.38 -5.41  dev 1.2e-15  at H 7.2e-16
+   20000  split 0.80  fit 0.30  κ -29.53 -2.84  dev 1.1e-15  at H 6.9e-16
+-- 2L2H seed 0
+       0  split 0.12  fit 0.03  κ -0.21 -122.67  dev 9.2e-16  at H 5.3e-16
+     100  split 0.27  fit 0.04  κ -454.90 -124.96  dev 7.6e-16  at H 5.3e-16
+     200  split 0.37  fit 0.08  κ -134.86 -0.51  dev 7.6e-16  at H 5.3e-16
+     400  split 0.66  fit 0.22  κ -302.49 0.54  dev 7.5e-16  at H 7.7e-16
+     700  split 0.78  fit 0.35  κ -77.28 0.60  dev 8.0e-16  at H 5.9e-16
+    1000  split 0.82  fit 0.42  κ -2.19 0.61  dev 1.0e-15  at H 6.9e-16
+    1500  split 0.82  fit 0.47  κ 0.42 0.60  dev 1.5e-15  at H 5.5e-16
+    2000  split 0.82  fit 0.54  κ 0.41 0.68  dev 1.1e-15  at H 6.3e-16
+    3000  split 0.82  fit 0.57  κ 0.67 0.74  dev 1.0e-15  at H 5.8e-16
+    4000  split 0.80  fit 0.62  κ 0.73 0.78  dev 1.2e-15  at H 1.2e-15
+    6000  split 0.78  fit 0.62  κ 0.81 0.84  dev 1.3e-15  at H 9.4e-16
+    8000  split 0.78  fit 0.64  κ 0.87 0.89  dev 1.4e-15  at H 7.6e-16
+   12000  split 0.77  fit 0.76  κ 0.86 0.90  dev 2.3e-15  at H 7.7e-16
+   16000  split 0.77  fit 0.79  κ 0.88 0.91  dev 1.5e-15  at H 7.6e-16
+   20000  split 0.77  fit 0.83  κ 0.89 0.91  dev 1.6e-15  at H 8.2e-16
+-- 2L2H seed 1
+       0  split 0.06  fit 0.02  κ -0.07 -46.83  dev 9.2e-16  at H 5.9e-16
+     100  split 0.70  fit 0.04  κ -0.08 -0.13  dev 8.5e-16  at H 5.5e-16
+     200  split 0.85  fit 0.12  κ -0.00 -0.01  dev 8.8e-16  at H 5.1e-16
+     400  split 0.83  fit 0.32  κ 0.42 -2.08  dev 1.0e-15  at H 5.4e-16
+     700  split 0.82  fit 0.38  κ 0.54 0.39  dev 1.0e-15  at H 6.6e-16
+    1000  split 0.81  fit 0.41  κ 0.72 0.69  dev 1.0e-15  at H 5.9e-16
+    1500  split 0.82  fit 0.48  κ 0.68 0.65  dev 1.1e-15  at H 6.1e-16
+    2000  split 0.82  fit 0.50  κ 0.72 0.70  dev 1.7e-15  at H 7.2e-16
+    3000  split 0.81  fit 0.57  κ 0.76 0.79  dev 1.4e-15  at H 9.3e-16
+    4000  split 0.80  fit 0.59  κ 0.79 0.81  dev 1.4e-15  at H 1.0e-15
+    6000  split 0.79  fit 0.63  κ 0.81 0.81  dev 1.5e-15  at H 1.2e-15
+    8000  split 0.78  fit 0.67  κ 0.85 0.88  dev 2.0e-15  at H 1.1e-15
+   12000  split 0.78  fit 0.68  κ 0.89 0.91  dev 2.1e-15  at H 1.2e-15
+   16000  split 0.77  fit 0.73  κ 0.89 0.91  dev 2.4e-15  at H 1.1e-15
+   20000  split 0.77  fit 0.76  κ 0.89 0.91  dev 1.9e-15  at H 1.1e-15
+-- 2L2H seed 2
+       0  split 0.04  fit 0.03  κ -68.67 -0.74  dev 8.0e-16  at H 6.3e-16
+     100  split 0.72  fit 0.05  κ -0.15 -0.12  dev 9.1e-16  at H 5.4e-16
+     200  split 0.83  fit 0.11  κ -0.06 -0.04  dev 7.9e-16  at H 6.3e-16
+     400  split 0.85  fit 0.22  κ -11.51 0.47  dev 8.2e-16  at H 6.3e-16
+     700  split 0.85  fit 0.32  κ -4.37 0.46  dev 1.1e-15  at H 5.4e-16
+    1000  split 0.85  fit 0.35  κ -4.38 0.57  dev 8.8e-16  at H 8.0e-16
+    1500  split 0.86  fit 0.39  κ -0.55 0.66  dev 9.7e-16  at H 5.6e-16
+    2000  split 0.84  fit 0.45  κ 0.66 0.69  dev 1.1e-15  at H 6.5e-16
+    3000  split 0.84  fit 0.57  κ 0.69 0.77  dev 1.0e-15  at H 7.7e-16
+    4000  split 0.82  fit 0.57  κ 0.79 0.77  dev 1.2e-15  at H 6.9e-16
+    6000  split 0.80  fit 0.58  κ 0.80 0.86  dev 1.7e-15  at H 7.6e-16
+    8000  split 0.79  fit 0.64  κ 0.84 0.84  dev 2.2e-15  at H 1.0e-15
+   12000  split 0.77  fit 0.73  κ 0.84 0.87  dev 2.2e-15  at H 9.6e-16
+   16000  split 0.77  fit 0.78  κ 0.85 0.88  dev 2.3e-15  at H 1.1e-15
+   20000  split 0.77  fit 0.80  κ 0.87 0.90  dev 1.7e-15  at H 9.8e-16
+-- 2L2H seed 3
+       0  split 0.02  fit 0.03  κ -78.00 -167.08  dev 7.7e-16  at H 6.1e-16
+     100  split 0.11  fit 0.04  κ -0.81 -83.99  dev 1.1e-15  at H 5.8e-16
+     200  split 0.02  fit 0.11  κ 0.25 -130.35  dev 8.7e-16  at H 5.7e-16
+     400  split 0.00  fit 0.24  κ -79.78 -4.35  dev 8.9e-16  at H 7.9e-16
+     700  split 0.00  fit 0.32  κ -8.69 -0.86  dev 9.9e-16  at H 5.3e-16
+    1000  split 0.01  fit 0.36  κ 0.38 -0.04  dev 1.1e-15  at H 1.0e-15
+    1500  split 0.01  fit 0.40  κ 0.16 -9.82  dev 1.2e-15  at H 1.4e-15
+    2000  split 0.01  fit 0.43  κ 0.31 -0.24  dev 1.0e-15  at H 9.9e-16
+    3000  split 0.03  fit 0.49  κ 0.04 0.36  dev 1.1e-15  at H 1.4e-15
+    4000  split 0.03  fit 0.49  κ 0.62 -0.89  dev 2.2e-15  at H 3.2e-15
+    6000  split 0.04  fit 0.52  κ 0.64 0.52  dev 1.1e-15  at H 1.6e-15
+    8000  split 0.03  fit 0.55  κ 0.68 -2.48  dev 1.4e-15  at H 1.7e-15
+   12000  split 0.05  fit 0.58  κ 0.73 -0.38  dev 1.7e-15  at H 2.4e-15
+   16000  split 0.07  fit 0.63  κ 0.73 -9.39  dev 1.1e-15  at H 1.3e-15
+   20000  split 0.07  fit 0.65  κ 0.71 -1.61  dev 1.0e-15  at H 1.0e-15
+-- 2L2H seed 4
+       0  split 0.18  fit 0.03  κ -10.64 -0.27  dev 6.7e-16  at H 5.2e-16
+     100  split 0.72  fit 0.05  κ -0.08 -0.17  dev 1.2e-15  at H 5.9e-16
+     200  split 0.83  fit 0.13  κ 0.08 0.12  dev 6.7e-16  at H 5.4e-16
+     400  split 0.86  fit 0.25  κ 0.59 -14.93  dev 9.2e-16  at H 6.8e-16
+     700  split 0.85  fit 0.34  κ 0.60 -7.31  dev 8.7e-16  at H 5.7e-16
+    1000  split 0.86  fit 0.39  κ 0.57 -3.58  dev 9.5e-16  at H 5.7e-16
+    1500  split 0.86  fit 0.45  κ 0.63 -1.13  dev 1.4e-15  at H 6.8e-16
+    2000  split 0.86  fit 0.47  κ 0.63 -0.83  dev 1.3e-15  at H 5.9e-16
+    3000  split 0.86  fit 0.54  κ 0.66 -0.69  dev 1.3e-15  at H 6.3e-16
+    4000  split 0.85  fit 0.55  κ 0.66 -1.13  dev 1.3e-15  at H 8.5e-16
+    6000  split 0.85  fit 0.60  κ 0.73 -0.87  dev 1.1e-15  at H 5.8e-16
+    8000  split 0.86  fit 0.63  κ 0.77 -0.85  dev 1.9e-15  at H 7.1e-16
+   12000  split 0.86  fit 0.70  κ 0.79 0.11  dev 1.9e-15  at H 7.2e-16
+   16000  split 0.86  fit 0.72  κ 0.81 0.04  dev 2.5e-15  at H 7.3e-16
+   20000  split 0.87  fit 0.75  κ 0.82 0.19  dev 1.3e-15  at H 6.6e-16

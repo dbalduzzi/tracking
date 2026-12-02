@@ -1,0 +1,562 @@
+Training: final test error over the optimum's expected error (4,096 test sequences, so about 2% sampling
+noise; the ratios in the tables use the optimum's error on the same sequences):
+  static  1L1H: 1.028 [1.024,1.029]
+  static  1L2H: 1.027 [1.025,1.028]
+  static  2L2H: 1.019 [1.018,1.021]
+  drift   1L1H: 0.955 [0.954,0.957]
+  drift   1L2H: 0.950 [0.945,0.954]
+  drift   2L2H: 0.942 [0.941,0.944]
+  nocue   1L1H: 2.329 [2.328,2.331]
+  nocue   1L2H: 2.126 [2.117,2.131]
+  nocue   2L2H: 2.008 [2.006,2.012]
+
+Per task and architecture, trained and untrained (mean over seeds [min, max]): the error over the
+optimum's; the network's gain against the optimal coefficients; per head, attention against the optimal
+weights, the slope of its logit on log precision, saturation; each head's centre for token j against
+the best prediction of j from the others (R², median distance in spreads), its κ with the latent as
+the cause, and its calibration (the mean log ratio of the implied to the actual error variance, 0
+when calibrated, negative when overconfident); the network's frame, measured numerically.
+
+--- static 1L1H  (5 seeds)
+  [trained] error variance / optimal: 1.007 [1.002,1.011]   network gain vs w*: corr 0.998 [0.997,0.998], rel. err 0.055 [0.052,0.057], sum g 0.971 [0.968,0.975] (opt 0.973)
+      network gain: slope of log g on log precision 0.980 [0.962,0.995]; share g<=0 0.000 [0.000,0.000]
+      profile by position, optimal w*: 0.082 0.080 0.080 0.080 0.080 0.080 0.080 0.082 0.081 0.080 0.085 0.083
+      profile by position, gain g (seed mean): 0.081 0.081 0.081 0.080 0.080 0.081 0.082 0.081 0.080 0.081 0.082 0.081
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.528 [0.525,0.531]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.999 [0.999,0.999]  0.002 [0.001,0.002]  1.001 [0.975,1.024]  1.001 [0.975,1.024]  0.042 [0.038,0.049]  0.191 [0.176,0.203]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.062 [0.058,0.069], within-sequence CV 0.148 [0.138,0.159], share of the network gain through this head 0.992 [0.991,0.994]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  0.998 [0.998,0.999]  0.029 [0.024,0.032]  0.998 [0.998,0.999]  0.029 [0.024,0.032]  0.995 [0.994,0.996]  1.097 [1.011,1.189]  -0.133 [-0.189,-0.089]
+      L0h0 val  1.00 [1.00,1.00]  0.996 [0.993,0.997]  0.039 [0.030,0.060]  0.996 [0.993,0.997]  0.039 [0.030,0.060]  0.994 [0.993,0.995]  1.158 [1.072,1.382]  -0.193 [-0.314,-0.127]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.005 [-0.048,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 1.000, omega med 2.3e-05, dist to loo med 0.015 spreads, within 1/2 spread 1.000, R2(loo) 0.999, calibration log ratio 0.219
+         kinds: [{'frame': 80}]
+         pooled over seeds (80 frames of 80 sites): median distance to loo 0.016, to loo_target 0.016 spreads; share within 1/2 spread of loo 1.00, of loo_target 1.00
+      one head's logit, head 00 (unsorted): frame share 1.000, omega 6.1e-06, dist to loo 0.015, dist to closed-form centre med 0.00036 (max 0.006; closed form found at 1.00)
+  [untrained] error variance / optimal: 50.751 [32.030,69.446]   network gain vs w*: corr 0.037 [-0.137,0.310], rel. err 1.034 [0.972,1.181], sum g -0.062 [-0.309,0.056] (opt 0.973)
+      network gain: slope of log g on log precision 0.823 [-1.834,3.092]; share g<=0 0.557 [0.265,0.853]
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.528 [0.525,0.531]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  -0.087 [-0.602,0.842]  0.615 [0.435,0.854]  -0.030 [-0.140,0.081]  -0.030 [-0.140,0.081]  0.084 [0.068,0.107]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.000 [-0.462,0.385], within-sequence CV 0.893 [0.700,1.024], share of the network gain through this head 1.225 [0.983,1.487]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.78 [0.58,0.98]  -6.434 [-11.646,-1.322]  1.047 [0.383,2.343]  -6.434 [-11.646,-1.322]  1.047 [0.383,2.343]  -59.948 [-114.198,-0.602]  248.988 [77.699,420.819]  -4.262 [-5.264,-3.297]
+      L0h0 val  1.00 [1.00,1.00]  0.419 [-0.487,0.860]  0.379 [0.252,0.665]  0.419 [-0.487,0.860]  0.379 [0.252,0.665]  0.805 [0.655,0.921]  18.817 [5.948,44.767]  -1.852 [-2.972,-1.157]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.005 [-0.048,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 0.887, omega med 0.098, dist to loo med 0.930 spreads, within 1/2 spread 0.296, R2(loo) -3.535, calibration log ratio -6.429
+         kinds: [{'frame': 71, 'wanders': 9}]
+         pooled over seeds (71 frames of 80 sites): median distance to loo 0.930, to loo_target 0.930 spreads; share within 1/2 spread of loo 0.30, of loo_target 0.30
+      one head's logit, head 00 (unsorted): frame share 0.900, omega 0.09, dist to loo 0.762, dist to closed-form centre med 0.066 (max 1.1; closed form found at 0.74)
+
+--- static 1L2H  (5 seeds)
+  [trained] error variance / optimal: 1.006 [1.003,1.008]   network gain vs w*: corr 0.998 [0.998,0.998], rel. err 0.055 [0.052,0.058], sum g 0.971 [0.969,0.974] (opt 0.973)
+      network gain: slope of log g on log precision 0.973 [0.966,0.980]; share g<=0 0.000 [0.000,0.000]
+      profile by position, optimal w*: 0.082 0.080 0.080 0.080 0.080 0.080 0.080 0.082 0.081 0.080 0.085 0.083
+      profile by position, gain g (seed mean): 0.081 0.082 0.081 0.080 0.080 0.080 0.081 0.081 0.080 0.081 0.082 0.082
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.528 [0.525,0.531]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.966 [0.951,0.976]  0.301 [0.208,0.457]  2.029 [1.836,2.352]  2.029 [1.836,2.352]  0.173 [0.103,0.250]  0.544 [0.501,0.599]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.058 [0.048,0.066], within-sequence CV 0.185 [0.159,0.199], share of the network gain through this head 0.269 [0.220,0.309]
+      L0h1  0.993 [0.991,0.996]  0.009 [0.005,0.012]  0.914 [0.887,0.943]  0.914 [0.887,0.943]  0.013 [0.012,0.018]  0.131 [0.113,0.147]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.045 [0.039,0.050], within-sequence CV 0.207 [0.180,0.221], share of the network gain through this head 0.721 [0.680,0.769]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  0.948 [0.894,0.978]  0.102 [0.083,0.124]  0.948 [0.894,0.978]  0.102 [0.083,0.124]  0.952 [0.920,0.977]  2.658 [1.726,4.158]  -2.737 [-3.714,-2.140]
+      L0h0 val  1.00 [1.00,1.00]  0.936 [0.891,0.976]  0.159 [0.107,0.226]  0.936 [0.891,0.976]  0.159 [0.107,0.226]  0.939 [0.899,0.974]  3.112 [1.827,4.703]  -2.949 [-3.990,-2.033]
+      L0h1 out  1.00 [1.00,1.00]  0.998 [0.997,0.998]  0.028 [0.026,0.035]  0.998 [0.997,0.998]  0.028 [0.026,0.035]  0.997 [0.996,0.998]  1.090 [1.017,1.154]  0.035 [-0.015,0.121]
+      L0h1 val  1.00 [1.00,1.00]  0.995 [0.993,0.997]  0.042 [0.032,0.056]  0.995 [0.993,0.997]  0.042 [0.032,0.056]  0.995 [0.991,0.997]  1.163 [1.071,1.310]  -0.039 [-0.121,0.063]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.005 [-0.048,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 1.000, omega med 0.0002, dist to loo med 0.015 spreads, within 1/2 spread 1.000, R2(loo) 0.999, calibration log ratio 0.095
+         kinds: [{'frame': 80}]
+         pooled over seeds (80 frames of 80 sites): median distance to loo 0.015, to loo_target 0.015 spreads; share within 1/2 spread of loo 1.00, of loo_target 1.00
+      one head's logit, head 00 (unsorted): frame share 0.433, omega 0.00029, dist to loo 0.117, dist to closed-form centre med 0.014 (max 0.097; closed form found at 1.00)
+      one head's logit, head 01 (unsorted): frame share 1.000, omega 1.3e-05, dist to loo 0.012, dist to closed-form centre med 0.0019 (max 0.02; closed form found at 1.00)
+  [untrained] error variance / optimal: 48.361 [24.629,70.263]   network gain vs w*: corr -0.106 [-0.612,0.276], rel. err 0.984 [0.863,1.052], sum g 0.037 [-0.105,0.285] (opt 0.973)
+      network gain: slope of log g on log precision -0.227 [-1.720,2.205]; share g<=0 0.524 [0.000,0.836]
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.528 [0.525,0.531]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  -0.004 [-0.662,0.705]  0.546 [0.468,0.679]  -0.003 [-0.098,0.047]  -0.003 [-0.098,0.047]  0.084 [0.068,0.102]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.132 [-0.015,0.254], within-sequence CV 0.837 [0.620,1.045], share of the network gain through this head 0.579 [0.388,1.010]
+      L0h1  -0.137 [-0.850,0.499]  0.576 [0.494,0.702]  -0.031 [-0.125,0.026]  -0.031 [-0.125,0.026]  0.078 [0.062,0.111]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision -0.126 [-0.697,0.262], within-sequence CV 0.857 [0.577,1.246], share of the network gain through this head 0.416 [0.234,0.642]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.86 [0.73,1.00]  -14.563 [-32.096,0.405]  1.187 [0.503,2.220]  -14.563 [-32.096,0.405]  1.187 [0.503,2.220]  -372.377 [-1499.223,0.640]  496.068 [19.008,1172.775]  -4.585 [-6.085,-2.168]
+      L0h0 val  1.00 [1.00,1.00]  0.296 [-1.170,0.884]  0.333 [0.221,0.458]  0.296 [-1.170,0.884]  0.333 [0.221,0.458]  0.671 [0.265,0.878]  23.092 [4.708,66.060]  -1.644 [-2.347,-0.938]
+      L0h1 out  0.82 [0.61,1.00]  -3.130 [-9.594,-0.358]  0.736 [0.281,1.041]  -3.130 [-9.594,-0.358]  0.736 [0.281,1.041]  -492.597 [-2407.440,0.450]  134.648 [41.177,316.077]  -3.427 [-5.042,-2.792]
+      L0h1 val  1.00 [0.98,1.00]  -0.646 [-5.000,0.867]  0.381 [0.230,0.586]  -0.646 [-5.000,0.867]  0.381 [0.230,0.586]  -3.040 [-18.529,0.947]  51.179 [5.240,177.068]  -1.956 [-3.452,-1.053]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.005 [-0.048,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 1.000, omega med 0.0041, dist to loo med 0.243 spreads, within 1/2 spread 0.787, R2(loo) 0.712, calibration log ratio -2.649
+         kinds: [{'frame': 80}]
+         pooled over seeds (80 frames of 80 sites): median distance to loo 0.247, to loo_target 0.247 spreads; share within 1/2 spread of loo 0.79, of loo_target 0.79
+      one head's logit, head 00 (unsorted): frame share 1.000, omega 0.0039, dist to loo 0.327, dist to closed-form centre med 0.0051 (max 0.056; closed form found at 1.00)
+      one head's logit, head 01 (unsorted): frame share 0.967, omega 0.0031, dist to loo 0.250, dist to closed-form centre med 0.0048 (max 0.039; closed form found at 1.00)
+
+--- static 2L2H  (5 seeds)
+  [trained] error variance / optimal: 1.003 [1.001,1.006]   network gain vs w*: corr 0.999 [0.999,0.999], rel. err 0.030 [0.029,0.032], sum g 0.973 [0.969,0.977] (opt 0.973)
+      network gain: slope of log g on log precision 0.998 [0.982,1.011]; share g<=0 0.000 [0.000,0.000]
+      profile by position, optimal w*: 0.082 0.080 0.080 0.080 0.080 0.080 0.080 0.082 0.081 0.080 0.085 0.083
+      profile by position, gain g (seed mean): 0.081 0.082 0.081 0.080 0.080 0.081 0.081 0.082 0.081 0.081 0.082 0.081
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.528 [0.525,0.531]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.977 [0.971,0.983]  0.139 [0.071,0.238]  1.480 [1.243,1.746]  1.480 [1.243,1.746]  0.050 [0.034,0.066]  0.400 [0.315,0.488]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.223 [0.197,0.240], within-sequence CV 0.414 [0.337,0.446], share of the network gain through this head 0.272 [0.195,0.327]
+      L0h1  0.978 [0.971,0.988]  0.039 [0.015,0.053]  0.720 [0.659,0.843]  0.720 [0.659,0.843]  0.020 [0.015,0.025]  0.038 [0.011,0.091]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.192 [0.152,0.208], within-sequence CV 0.429 [0.363,0.464], share of the network gain through this head 0.292 [0.199,0.474]
+      L1h0  0.991 [0.987,0.995]  0.016 [0.011,0.021]  1.177 [1.080,1.299]  1.177 [1.080,1.299]  0.024 [0.016,0.035]  0.245 [0.213,0.290]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.022 [-0.023,0.053], within-sequence CV 0.119 [0.090,0.154], share of the network gain through this head 0.203 [0.136,0.255]
+      L1h1  0.993 [0.988,0.996]  0.010 [0.005,0.015]  1.087 [1.026,1.128]  1.087 [1.026,1.128]  0.026 [0.020,0.034]  0.208 [0.186,0.224]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.010 [-0.007,0.024], within-sequence CV 0.123 [0.094,0.185], share of the network gain through this head 0.235 [0.165,0.290]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  0.947 [0.818,0.993]  0.096 [0.063,0.125]  0.947 [0.818,0.993]  0.096 [0.063,0.125]  0.861 [0.391,0.991]  2.686 [1.204,6.506]  -1.559 [-2.617,-0.663]
+      L0h0 val  1.00 [1.00,1.00]  0.984 [0.958,0.997]  0.076 [0.041,0.129]  0.984 [0.958,0.997]  0.076 [0.041,0.129]  0.985 [0.969,0.995]  1.517 [1.099,2.188]  -1.271 [-2.151,-0.565]
+      L0h1 out  1.00 [1.00,1.00]  0.984 [0.968,0.994]  0.067 [0.042,0.091]  0.984 [0.968,0.994]  0.067 [0.042,0.091]  0.982 [0.960,0.992]  1.548 [1.192,2.143]  -0.153 [-0.415,-0.006]
+      L0h1 val  1.00 [1.00,1.00]  0.959 [0.886,0.990]  0.103 [0.051,0.182]  0.959 [0.886,0.990]  0.103 [0.051,0.182]  0.969 [0.918,0.991]  2.402 [1.320,5.071]  -0.399 [-1.099,-0.044]
+      L1h0 out  1.00 [1.00,1.00]  0.978 [0.950,0.991]  0.100 [0.073,0.150]  0.978 [0.950,0.991]  0.100 [0.073,0.150]  0.991 [0.988,0.994]  1.708 [1.275,2.659]  -0.722 [-1.328,-0.371]
+      L1h0 val  1.00 [1.00,1.00]  0.973 [0.951,0.984]  0.103 [0.079,0.163]  0.973 [0.951,0.984]  0.103 [0.079,0.163]  0.986 [0.975,0.994]  1.864 [1.568,2.571]  -0.829 [-1.292,-0.664]
+      L1h1 out  1.00 [1.00,1.00]  0.976 [0.950,0.997]  0.094 [0.035,0.160]  0.976 [0.950,0.997]  0.094 [0.035,0.160]  0.988 [0.963,0.997]  1.830 [1.045,2.909]  -0.644 [-1.120,-0.192]
+      L1h1 val  1.00 [1.00,1.00]  0.976 [0.950,0.993]  0.088 [0.049,0.139]  0.976 [0.950,0.993]  0.088 [0.049,0.139]  0.986 [0.969,0.994]  1.825 [1.188,2.624]  -0.663 [-1.021,-0.324]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.005 [-0.048,0.038]
+      network-level frame (bias on every logit towards j; 300 sites): frame share 1.000 [1.000,1.000], omega med 0.004 [0.0028,0.005], dist to loo med 0.016 [0.012,0.020] spreads, within 1/2 spread 1.000 [1.000,1.000], R2(loo) 0.999 [0.998,0.999], calibration log ratio 0.151 [-0.303,0.327]
+         kinds: [{'frame': 60}, {'frame': 60}, {'frame': 60}, {'frame': 60}, {'frame': 60}]
+         pooled over seeds (300 frames of 300 sites): median distance to loo 0.016, to loo_target 0.016 spreads; share within 1/2 spread of loo 1.00, of loo_target 1.00
+      one head's logit, head 00 (unsorted): frame share 0.890 [0.600,1.000], omega 0.00025 [0.00013,0.00061], dist to loo 0.070 [0.048,0.104], dist to closed-form centre med 0.0022 [0.0017,0.0037] (max 0.032 [0.02,0.042]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 01 (unsorted): frame share 0.940 [0.750,1.000], omega 0.00035 [4.2e-05,0.00062], dist to loo 0.072 [0.024,0.100], dist to closed-form centre med 0.0022 [0.0011,0.0043] (max 0.032 [0.011,0.097]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 10 (unsorted): frame share 0.950 [0.850,1.000], omega 2.5e-05 [1.2e-05,4.3e-05], dist to loo 0.112 [0.084,0.134], dist to closed-form centre med 0.0015 [0.00096,0.0022] (max 0.085 [0.057,0.17]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 11 (unsorted): frame share 0.960 [0.900,1.000], omega 3e-05 [8.1e-06,5.5e-05], dist to loo 0.092 [0.033,0.174], dist to closed-form centre med 0.0016 [0.00047,0.0036] (max 0.038 [0.016,0.07]; closed form found at 1.00 [1.00,1.00])
+  [untrained] error variance / optimal: 38.526 [31.007,48.817]   network gain vs w*: corr 0.054 [-0.089,0.208], rel. err 0.969 [0.884,1.051], sum g 0.085 [-0.096,0.323] (opt 0.973)
+      network gain: slope of log g on log precision 0.450 [-2.280,1.900]; share g<=0 0.374 [0.023,0.752]
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.528 [0.525,0.531]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.300 [-0.623,0.888]  0.534 [0.412,0.771]  0.008 [-0.140,0.094]  0.008 [-0.140,0.094]  0.079 [0.064,0.098]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.271 [-0.119,0.492], within-sequence CV 0.898 [0.652,1.119], share of the network gain through this head 0.177 [-0.285,0.455]
+      L0h1  -0.435 [-0.794,0.136]  0.632 [0.522,0.726]  -0.062 [-0.151,0.051]  -0.062 [-0.151,0.051]  0.083 [0.062,0.118]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.308 [0.177,0.614], within-sequence CV 0.717 [0.526,0.869], share of the network gain through this head 0.663 [-0.131,1.669]
+      L1h0  0.594 [0.315,0.849]  0.436 [0.349,0.501]  0.085 [0.020,0.168]  0.085 [0.020,0.168]  0.076 [0.059,0.096]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.120 [-0.229,0.302], within-sequence CV 0.779 [0.585,1.219], share of the network gain through this head -0.357 [-0.968,0.281]
+      L1h1  -0.141 [-0.712,0.448]  0.581 [0.461,0.759]  -0.028 [-0.145,0.068]  -0.028 [-0.145,0.068]  0.069 [0.055,0.085]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.155 [-0.013,0.300], within-sequence CV 0.652 [0.528,0.761], share of the network gain through this head 0.823 [0.246,2.081]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.85 [0.59,1.00]  -12.177 [-42.938,0.546]  2.039 [0.432,4.593]  -12.177 [-42.938,0.546]  2.039 [0.432,4.593]  -117.833 [-443.245,0.761]  423.513 [14.736,1420.749]  -4.574 [-6.371,-2.041]
+      L0h0 val  0.99 [0.98,1.00]  -1.834 [-4.263,0.656]  0.434 [0.268,0.581]  -1.834 [-4.263,0.656]  0.434 [0.268,0.581]  -10.609 [-39.602,0.845]  93.029 [12.746,159.286]  -2.526 [-3.358,-1.482]
+      L0h1 out  0.97 [0.92,1.00]  -7.227 [-16.650,0.635]  0.732 [0.380,1.584]  -7.227 [-16.650,0.635]  0.732 [0.380,1.584]  -360.057 [-1255.320,0.672]  253.060 [13.377,565.797]  -4.172 [-5.648,-2.035]
+      L0h1 val  1.00 [1.00,1.00]  0.558 [0.196,0.710]  0.304 [0.291,0.331]  0.558 [0.196,0.710]  0.304 [0.291,0.331]  0.687 [0.526,0.883]  14.996 [9.984,24.643]  -1.761 [-2.148,-1.520]
+      L1h0 out  0.93 [0.70,1.00]  -4.346 [-10.050,0.344]  0.948 [0.470,1.646]  -4.346 [-10.050,0.344]  0.948 [0.470,1.646]  -26.390 [-99.943,0.777]  180.678 [20.832,407.305]  -3.793 [-4.824,-2.377]
+      L1h0 val  0.99 [0.93,1.00]  -0.415 [-4.599,0.904]  0.342 [0.200,0.593]  -0.415 [-4.599,0.904]  0.342 [0.200,0.593]  -5.732 [-31.855,0.925]  47.823 [3.819,189.051]  -1.783 [-3.133,-0.755]
+      L1h1 out  0.98 [0.90,1.00]  -3.804 [-12.260,0.771]  0.852 [0.319,1.805]  -3.804 [-12.260,0.771]  0.852 [0.319,1.805]  -22.347 [-92.978,0.831]  146.116 [8.921,364.677]  -3.389 [-5.300,-1.620]
+      L1h1 val  1.00 [0.98,1.00]  -0.084 [-2.793,0.725]  0.327 [0.275,0.375]  -0.084 [-2.793,0.725]  0.327 [0.275,0.375]  -9.864 [-49.817,0.816]  36.904 [9.434,128.130]  -2.031 [-2.928,-1.496]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.005 [-0.048,0.038]
+      network-level frame (bias on every logit towards j; 300 sites): frame share 0.820 [0.583,0.983], omega med 0.091 [0.034,0.15], dist to loo med 0.667 [0.296,1.057] spreads, within 1/2 spread 0.444 [0.257,0.678], R2(loo) -1.363 [-5.423,0.662], calibration log ratio -3.994 [-5.472,-3.127]
+         kinds: [{'wanders': 14, 'unsettled': 11, 'frame': 35}, {'frame': 47, 'unsettled': 10, 'wanders': 3}, {'frame': 56, 'wanders': 4}, {'frame': 59, 'wanders': 1}, {'frame': 49, 'wanders': 4, 'unsettled': 7}]
+         pooled over seeds (246 frames of 300 sites): median distance to loo 0.559, to loo_target 0.559 spreads; share within 1/2 spread of loo 0.47, of loo_target 0.47
+      one head's logit, head 00 (unsorted): frame share 0.810 [0.700,0.900], omega 0.033 [0.003,0.058], dist to loo 1.409 [0.276,3.528], dist to closed-form centre med 0.047 [0.0024,0.093] (max 3.2 [0.08,14]; closed form found at 0.99 [0.93,1.00])
+      one head's logit, head 01 (unsorted): frame share 0.900 [0.500,1.000], omega 0.016 [0.0012,0.034], dist to loo 0.501 [0.230,0.749], dist to closed-form centre med 0.024 [0.0052,0.044] (max 0.27 [0.11,0.45]; closed form found at 0.98 [0.90,1.00])
+      one head's logit, head 10 (unsorted): frame share 0.940 [0.850,1.000], omega 0.0058 [0.001,0.016], dist to loo 0.542 [0.258,0.777], dist to closed-form centre med 0.013 [0.004,0.026] (max 6 [0.063,29]; closed form found at 0.99 [0.94,1.00])
+      one head's logit, head 11 (unsorted): frame share 0.890 [0.700,1.000], omega 0.013 [0.0014,0.038], dist to loo 0.974 [0.313,1.656], dist to closed-form centre med 0.041 [0.026,0.095] (max 2.3 [0.13,10]; closed form found at 0.97 [0.86,1.00])
+
+--- drift 1L1H  (5 seeds)
+  [trained] error variance / optimal: 1.019 [1.014,1.022]   network gain vs w*: corr 0.996 [0.996,0.996], rel. err 0.100 [0.099,0.103], sum g 1.006 [0.999,1.013] (opt 1.000)
+      network gain: slope of log g on log precision 0.690 [0.674,0.707]; share g<=0 0.000 [0.000,0.000]
+      profile by position, optimal w*: 0.001 0.001 0.003 0.005 0.008 0.014 0.026 0.047 0.084 0.142 0.257 0.412
+      profile by position, gain g (seed mean): 0.002 0.003 0.004 0.006 0.010 0.017 0.029 0.051 0.086 0.146 0.250 0.404
+      optimal: slope of log w* on log precision 0.869 [0.856,0.887]; KL(w*||uniform) 1.252 [1.245,1.268]; prior share 0.000
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.991 [0.990,0.992]  0.032 [0.030,0.037]  0.726 [0.704,0.756]  0.792 [0.782,0.808]  0.054 [0.049,0.060]  0.442 [0.436,0.450]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.006 [-0.005,0.018], within-sequence CV 0.187 [0.169,0.202], share of the network gain through this head 0.994 [0.993,0.995]
+            attention by position: 0.002 0.002 0.003 0.006 0.010 0.020 0.037 0.064 0.100 0.146 0.218 0.337
+            value gain by position: 1.003 0.977 0.962 0.930 0.877 0.815 0.767 0.771 0.842 0.982 1.155 1.245
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  0.829 [0.817,0.845]  0.283 [0.276,0.296]  0.890 [0.866,0.916]  0.218 [0.198,0.237]  0.778 [0.777,0.779]  2.216 [2.091,2.357]  -3.812 [-3.895,-3.770]
+         dist to loo by position:    0.36 0.47 0.43 0.44 0.41 0.39 0.35 0.31 0.25 0.18 0.12 0.09
+         dist to target by position: 0.60 0.59 0.47 0.40 0.32 0.28 0.23 0.18 0.14 0.09 0.06 0.09
+         kappa by position:          0.39 0.46 0.54 0.60 0.67 0.73 0.78 0.84 0.89 0.93 0.95 0.92
+      L0h0 val  1.00 [1.00,1.00]  0.588 [0.577,0.601]  0.426 [0.397,0.456]  0.961 [0.948,0.971]  0.152 [0.126,0.190]  0.585 [0.543,0.609]  4.067 [3.862,4.222]  -4.367 [-4.429,-4.313]
+      references' kappa: loo 0.920 [0.920,0.921], sm 0.645 [0.641,0.647], uniform 0.799 [0.799,0.799], loo_target 0.649 [0.645,0.651]; optimal's calibration log ratio -3.497 [-3.553,-3.457]
+      references' kappa by position (loo):        0.79 0.87 0.90 0.91 0.92 0.93 0.93 0.94 0.94 0.95 0.94 0.90
+      references' kappa by position (sm):         -0.44 -0.11 0.15 0.34 0.50 0.63 0.73 0.82 0.88 0.93 0.95 0.90
+      references' kappa by position (loo_target): -0.44 -0.10 0.15 0.35 0.51 0.64 0.74 0.82 0.89 0.93 0.95 0.90
+      references' kappa by position (uniform):    0.33 0.56 0.71 0.81 0.86 0.89 0.90 0.89 0.87 0.84 0.80 0.76
+      network-level frame (bias on every logit towards j; 80 sites): frame share 1.000, omega med 0.0039, dist to loo med 0.228 spreads, within 1/2 spread 0.775, R2(loo) 0.745, calibration log ratio -3.112
+         kinds: [{'frame': 80}]
+         pooled over seeds (80 frames of 80 sites): median distance to loo 0.233, to loo_target 0.136 spreads; share within 1/2 spread of loo 0.78, of loo_target 0.79
+         by token (median dist to loo / to loo_target): j=0: 0.44/0.55; j=3: 0.29/0.32; j=6: 0.29/0.12; j=9: 0.21/0.05; j=11: 0.06/0.06
+      one head's logit, head 00 (unsorted): frame share 1.000, omega 0.0044, dist to loo 0.268, dist to closed-form centre med 0.0068 (max 0.28; closed form found at 1.00)
+  [untrained] error variance / optimal: 14.837 [13.810,16.304]   network gain vs w*: corr 0.005 [-0.047,0.089], rel. err 1.012 [0.999,1.025], sum g -0.034 [-0.099,0.050] (opt 1.000)
+      network gain: slope of log g on log precision -0.917 [-1.633,0.003]; share g<=0 0.579 [0.342,0.682]
+      profile by position, optimal w*: 0.001 0.001 0.003 0.005 0.008 0.014 0.026 0.047 0.084 0.142 0.257 0.412
+      profile by position, gain g (seed mean): -0.003 -0.003 -0.003 -0.003 -0.003 -0.003 -0.003 -0.003 -0.003 -0.003 -0.003 -0.003
+      optimal: slope of log w* on log precision 0.869 [0.856,0.887]; KL(w*||uniform) 1.252 [1.245,1.268]; prior share 0.000
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.061 [-0.303,0.292]  1.269 [1.205,1.381]  -0.000 [-0.141,0.063]  0.000 [-0.029,0.015]  0.074 [0.068,0.080]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.119 [-0.027,0.375], within-sequence CV 0.952 [0.849,1.218], share of the network gain through this head 1.024 [0.821,1.295]
+            attention by position: 0.077 0.077 0.077 0.077 0.076 0.077 0.077 0.078 0.077 0.077 0.077 0.077
+            value gain by position: -0.039 -0.037 -0.038 -0.035 -0.035 -0.034 -0.033 -0.032 -0.034 -0.032 -0.032 -0.032
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.89 [0.83,0.96]  -3.422 [-8.291,0.138]  0.888 [0.666,1.318]  -2.056 [-5.419,0.231]  1.008 [0.745,1.424]  -274.221 [-977.903,-0.040]  33.563 [6.101,75.582]  -4.706 [-5.747,-3.547]
+         dist to loo by position:    0.94 1.01 0.86 0.92 0.81 0.85 0.85 0.92 0.93 0.92 0.95 0.88
+         dist to target by position: 1.06 1.14 0.98 1.05 1.00 1.04 1.03 1.05 1.02 0.98 0.96 0.88
+         kappa by position:          -636.29 -419.38 -353.74 -307.99 -129.46 -241.77 -188.08 -513.90 -353.33 -186.22 -119.71 -180.47
+      L0h0 val  1.00 [0.99,1.00]  0.337 [-1.211,0.754]  0.420 [0.353,0.582]  0.498 [-0.377,0.751]  0.547 [0.467,0.722]  -0.845 [-7.018,0.730]  5.963 [2.731,17.913]  -2.697 [-3.535,-2.398]
+      references' kappa: loo 0.920 [0.920,0.921], sm 0.645 [0.641,0.647], uniform 0.799 [0.799,0.799], loo_target 0.649 [0.645,0.651]; optimal's calibration log ratio -3.497 [-3.553,-3.457]
+      references' kappa by position (loo):        0.79 0.87 0.90 0.91 0.92 0.93 0.93 0.94 0.94 0.95 0.94 0.90
+      references' kappa by position (sm):         -0.44 -0.11 0.15 0.34 0.50 0.63 0.73 0.82 0.88 0.93 0.95 0.90
+      references' kappa by position (loo_target): -0.44 -0.10 0.15 0.35 0.51 0.64 0.74 0.82 0.89 0.93 0.95 0.90
+      references' kappa by position (uniform):    0.33 0.56 0.71 0.81 0.86 0.89 0.90 0.89 0.87 0.84 0.80 0.76
+      network-level frame (bias on every logit towards j; 80 sites): frame share 0.600, omega med 0.12, dist to loo med 0.600 spreads, within 1/2 spread 0.417, R2(loo) -1.544, calibration log ratio -4.596
+         kinds: [{'frame': 48, 'unsettled': 11, 'wanders': 21}]
+         pooled over seeds (48 frames of 80 sites): median distance to loo 0.607, to loo_target 0.651 spreads; share within 1/2 spread of loo 0.42, of loo_target 0.40
+         by token (median dist to loo / to loo_target): j=0: 0.60/0.52; j=3: 0.38/0.31; j=6: 0.77/1.04; j=9: 0.79/0.77; j=11: 0.52/0.52
+      one head's logit, head 00 (unsorted): frame share 0.833, omega 0.12, dist to loo 0.712, dist to closed-form centre med 0.085 (max 2.9; closed form found at 0.96)
+
+--- drift 1L2H  (5 seeds)
+  [trained] error variance / optimal: 1.010 [1.004,1.014]   network gain vs w*: corr 0.998 [0.997,0.998], rel. err 0.080 [0.066,0.085], sum g 1.003 [0.991,1.013] (opt 1.000)
+      network gain: slope of log g on log precision 0.764 [0.737,0.807]; share g<=0 0.000 [0.000,0.000]
+      profile by position, optimal w*: 0.001 0.001 0.003 0.005 0.008 0.014 0.026 0.047 0.084 0.142 0.257 0.412
+      profile by position, gain g (seed mean): 0.002 0.002 0.003 0.005 0.008 0.015 0.028 0.050 0.086 0.148 0.250 0.405
+      optimal: slope of log w* on log precision 0.869 [0.856,0.887]; KL(w*||uniform) 1.252 [1.245,1.268]; prior share 0.000
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.878 [0.828,0.990]  0.360 [0.137,0.446]  1.210 [0.807,1.347]  0.985 [0.924,1.127]  0.031 [0.005,0.133]  0.568 [0.530,0.696]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.000 [-0.017,0.046], within-sequence CV 0.240 [0.150,0.270], share of the network gain through this head 0.473 [0.416,0.665]
+            attention by position: 0.001 0.002 0.003 0.005 0.010 0.021 0.042 0.080 0.127 0.186 0.243 0.248
+            value gain by position: 0.481 0.473 0.467 0.454 0.432 0.402 0.383 0.385 0.416 0.479 0.569 0.684
+      L0h1  0.945 [0.768,0.992]  0.105 [0.031,0.384]  0.627 [0.583,0.721]  0.763 [0.648,0.846]  0.040 [0.012,0.074]  0.429 [0.336,0.475]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision -0.004 [-0.020,0.044], within-sequence CV 0.234 [0.157,0.265], share of the network gain through this head 0.521 [0.328,0.580]
+            attention by position: 0.002 0.003 0.004 0.006 0.010 0.020 0.038 0.064 0.100 0.146 0.215 0.353
+            value gain by position: 0.479 0.469 0.461 0.445 0.417 0.385 0.363 0.362 0.393 0.459 0.560 0.686
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  0.747 [0.652,0.810]  0.327 [0.293,0.419]  0.735 [0.614,0.794]  0.338 [0.273,0.390]  0.703 [0.640,0.767]  2.808 [2.325,3.499]  -4.905 [-6.205,-4.534]
+         dist to loo by position:    0.50 0.56 0.52 0.50 0.45 0.41 0.36 0.31 0.23 0.18 0.14 0.19
+         dist to target by position: 0.85 0.79 0.66 0.57 0.47 0.41 0.33 0.28 0.22 0.17 0.13 0.19
+         kappa by position:          -0.20 0.17 0.32 0.50 0.60 0.69 0.77 0.84 0.89 0.92 0.94 0.90
+      L0h0 val  1.00 [1.00,1.00]  0.561 [0.508,0.601]  0.436 [0.409,0.471]  0.929 [0.912,0.940]  0.230 [0.210,0.251]  0.559 [0.494,0.598]  4.269 [3.880,4.559]  -5.360 [-6.384,-5.047]
+      L0h1 out  1.00 [0.99,1.00]  0.729 [0.671,0.847]  0.377 [0.240,0.436]  0.889 [0.801,0.938]  0.231 [0.200,0.287]  0.441 [-0.656,0.738]  2.984 [2.034,3.563]  -4.007 [-4.429,-3.171]
+         dist to loo by position:    0.48 0.50 0.51 0.52 0.51 0.49 0.46 0.42 0.36 0.27 0.19 0.13
+         dist to target by position: 0.48 0.43 0.38 0.31 0.27 0.23 0.20 0.20 0.17 0.15 0.13 0.13
+         kappa by position:          -5.88 0.25 0.41 0.52 0.58 0.64 0.67 0.78 0.84 0.90 0.93 0.92
+      L0h1 val  1.00 [1.00,1.00]  0.374 [0.176,0.797]  0.534 [0.260,0.682]  0.889 [0.839,0.954]  0.282 [0.200,0.374]  0.446 [0.342,0.732]  5.661 [2.523,7.327]  -4.550 [-5.040,-3.354]
+      references' kappa: loo 0.920 [0.920,0.921], sm 0.645 [0.641,0.647], uniform 0.799 [0.799,0.799], loo_target 0.649 [0.645,0.651]; optimal's calibration log ratio -3.497 [-3.553,-3.457]
+      references' kappa by position (loo):        0.79 0.87 0.90 0.91 0.92 0.93 0.93 0.94 0.94 0.95 0.94 0.90
+      references' kappa by position (sm):         -0.44 -0.11 0.15 0.34 0.50 0.63 0.73 0.82 0.88 0.93 0.95 0.90
+      references' kappa by position (loo_target): -0.44 -0.10 0.15 0.35 0.51 0.64 0.74 0.82 0.89 0.93 0.95 0.90
+      references' kappa by position (uniform):    0.33 0.56 0.71 0.81 0.86 0.89 0.90 0.89 0.87 0.84 0.80 0.76
+      network-level frame (bias on every logit towards j; 80 sites): frame share 1.000, omega med 0.0054, dist to loo med 0.228 spreads, within 1/2 spread 0.775, R2(loo) 0.685, calibration log ratio -3.377
+         kinds: [{'frame': 80}]
+         pooled over seeds (80 frames of 80 sites): median distance to loo 0.238, to loo_target 0.123 spreads; share within 1/2 spread of loo 0.78, of loo_target 0.88
+         by token (median dist to loo / to loo_target): j=0: 0.28/0.34; j=3: 0.40/0.14; j=6: 0.37/0.21; j=9: 0.24/0.07; j=11: 0.05/0.05
+      one head's logit, head 00 (unsorted): frame share 0.967, omega 0.0034, dist to loo 0.331, dist to closed-form centre med 0.0079 (max 0.5; closed form found at 1.00)
+      one head's logit, head 01 (unsorted): frame share 1.000, omega 0.00038, dist to loo 0.593, dist to closed-form centre med 0.0076 (max 0.28; closed form found at 1.00)
+  [untrained] error variance / optimal: 12.668 [8.324,15.003]   network gain vs w*: corr -0.029 [-0.089,0.015], rel. err 0.999 [0.959,1.018], sum g 0.034 [-0.088,0.346] (opt 1.000)
+      network gain: slope of log g on log precision -0.910 [-2.559,0.198]; share g<=0 0.552 [0.000,0.902]
+      profile by position, optimal w*: 0.001 0.001 0.003 0.005 0.008 0.014 0.026 0.047 0.084 0.142 0.257 0.412
+      profile by position, gain g (seed mean): 0.003 0.003 0.003 0.003 0.003 0.003 0.003 0.003 0.003 0.003 0.003 0.003
+      optimal: slope of log w* on log precision 0.869 [0.856,0.887]; KL(w*||uniform) 1.252 [1.245,1.268]; prior share 0.000
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.219 [0.130,0.305]  1.204 [1.168,1.243]  0.062 [0.003,0.127]  0.015 [0.002,0.030]  0.075 [0.053,0.084]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.036 [-0.617,0.420], within-sequence CV 1.002 [0.646,1.280], share of the network gain through this head -0.172 [-1.693,0.694]
+            attention by position: 0.077 0.077 0.076 0.077 0.077 0.078 0.077 0.078 0.077 0.077 0.078 0.077
+            value gain by position: 0.001 0.001 0.001 0.001 0.000 0.001 0.001 0.000 0.000 0.001 0.001 0.000
+      L0h1  -0.036 [-0.291,0.242]  1.272 [1.220,1.335]  -0.001 [-0.097,0.113]  -0.001 [-0.020,0.022]  0.089 [0.079,0.099]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.056 [-0.146,0.329], within-sequence CV 0.864 [0.636,0.980], share of the network gain through this head 1.225 [0.206,2.995]
+            attention by position: 0.076 0.077 0.076 0.076 0.076 0.075 0.076 0.076 0.075 0.076 0.075 0.076
+            value gain by position: 0.043 0.041 0.039 0.038 0.040 0.037 0.037 0.035 0.035 0.035 0.034 0.034
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.80 [0.59,1.00]  -5.342 [-12.331,0.690]  1.279 [0.397,2.119]  -3.231 [-7.541,0.621]  1.369 [0.594,2.082]  -143.061 [-332.713,0.668]  48.419 [3.035,108.522]  -4.548 [-5.848,-2.543]
+         dist to loo by position:    1.30 1.30 1.31 1.34 1.35 1.30 1.28 1.37 1.24 1.28 1.20 1.19
+         dist to target by position: 1.49 1.45 1.47 1.47 1.46 1.38 1.36 1.44 1.24 1.32 1.20 1.19
+         kappa by position:          -113.66 -231.54 -247.43 -488.20 -32.28 -200.95 -109.91 -27.62 -74.46 -268.40 -16.10 -86.55
+      L0h0 val  1.00 [0.98,1.00]  -2.016 [-11.209,0.679]  0.682 [0.384,1.429]  -0.944 [-6.564,0.708]  0.732 [0.479,1.350]  -2.399 [-11.728,0.667]  24.573 [3.247,97.301]  -3.381 [-5.180,-2.568]
+      L0h1 out  0.93 [0.78,1.00]  -2.753 [-8.603,0.585]  0.705 [0.485,0.996]  -1.700 [-5.630,0.568]  0.830 [0.676,1.121]  -84.632 [-225.617,0.650]  27.841 [4.076,72.805]  -3.883 [-5.077,-2.836]
+         dist to loo by position:    0.67 0.70 0.74 0.71 0.71 0.74 0.68 0.71 0.72 0.76 0.70 0.76
+         dist to target by position: 0.83 0.85 0.92 0.88 0.87 0.90 0.82 0.81 0.82 0.83 0.73 0.76
+         kappa by position:          -51.20 -140.20 -100.95 -296.67 -38.32 -111.66 -56.82 -35.56 -67.78 -27.49 -122.35 -54.22
+      L0h1 val  1.00 [1.00,1.00]  -0.033 [-0.758,0.539]  0.527 [0.426,0.746]  0.285 [-0.140,0.654]  0.629 [0.498,0.759]  -0.027 [-1.627,0.664]  8.718 [4.555,14.282]  -3.134 [-3.473,-2.763]
+      references' kappa: loo 0.920 [0.920,0.921], sm 0.645 [0.641,0.647], uniform 0.799 [0.799,0.799], loo_target 0.649 [0.645,0.651]; optimal's calibration log ratio -3.497 [-3.553,-3.457]
+      references' kappa by position (loo):        0.79 0.87 0.90 0.91 0.92 0.93 0.93 0.94 0.94 0.95 0.94 0.90
+      references' kappa by position (sm):         -0.44 -0.11 0.15 0.34 0.50 0.63 0.73 0.82 0.88 0.93 0.95 0.90
+      references' kappa by position (loo_target): -0.44 -0.10 0.15 0.35 0.51 0.64 0.74 0.82 0.89 0.93 0.95 0.90
+      references' kappa by position (uniform):    0.33 0.56 0.71 0.81 0.86 0.89 0.90 0.89 0.87 0.84 0.80 0.76
+      network-level frame (bias on every logit towards j; 80 sites): frame share 0.750, omega med 0.057, dist to loo med 1.372 spreads, within 1/2 spread 0.133, R2(loo) -14.482, calibration log ratio -8.187
+         kinds: [{'wanders': 3, 'frame': 60, 'unsettled': 17}]
+         pooled over seeds (60 frames of 80 sites): median distance to loo 1.376, to loo_target 1.390 spreads; share within 1/2 spread of loo 0.13, of loo_target 0.15
+         by token (median dist to loo / to loo_target): j=0: 2.17/1.69; j=3: 1.36/1.24; j=6: 0.93/1.29; j=9: 1.37/1.39; j=11: 1.49/1.49
+      one head's logit, head 00 (unsorted): frame share 0.900, omega 0.016, dist to loo 0.233, dist to closed-form centre med 0.025 (max 0.082; closed form found at 1.00)
+      one head's logit, head 01 (unsorted): frame share 0.700, omega 0.0074, dist to loo 1.183, dist to closed-form centre med 0.01 (max 2.8; closed form found at 0.86)
+
+--- drift 2L2H  (5 seeds)
+  [trained] error variance / optimal: 1.003 [1.001,1.005]   network gain vs w*: corr 0.999 [0.999,1.000], rel. err 0.036 [0.034,0.040], sum g 0.998 [0.996,0.999] (opt 1.000)
+      network gain: slope of log g on log precision 1.930 [1.748,2.350]; share g<=0 0.120 [0.107,0.157]
+      profile by position, optimal w*: 0.001 0.001 0.003 0.005 0.008 0.014 0.026 0.047 0.084 0.142 0.257 0.412
+      profile by position, gain g (seed mean): 0.001 0.002 0.003 0.005 0.008 0.014 0.026 0.047 0.084 0.146 0.254 0.407
+      optimal: slope of log w* on log precision 0.869 [0.856,0.887]; KL(w*||uniform) 1.252 [1.245,1.268]; prior share 0.000
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.918 [0.874,0.951]  0.182 [0.117,0.252]  0.995 [0.943,1.055]  0.645 [0.605,0.724]  0.007 [0.006,0.009]  0.376 [0.350,0.424]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.088 [0.071,0.101], within-sequence CV 0.296 [0.272,0.313], share of the network gain through this head 0.469 [0.436,0.527]
+            attention by position: 0.009 0.012 0.012 0.018 0.027 0.039 0.059 0.085 0.116 0.153 0.204 0.261
+            value gain by position: 0.406 0.422 0.428 0.436 0.438 0.440 0.445 0.457 0.465 0.473 0.476 0.480
+      L0h1  0.755 [0.494,0.946]  0.591 [0.287,0.966]  0.328 [0.268,0.374]  0.247 [0.124,0.359]  0.025 [0.013,0.030]  0.006 [0.000,0.026]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.069 [0.055,0.080], within-sequence CV 0.303 [0.301,0.307], share of the network gain through this head 0.400 [0.358,0.499]
+            attention by position: 0.034 0.039 0.042 0.048 0.056 0.069 0.080 0.091 0.103 0.114 0.130 0.170
+            value gain by position: 0.369 0.383 0.389 0.394 0.396 0.395 0.397 0.408 0.413 0.420 0.424 0.429
+      L1h0  0.966 [0.945,0.979]  0.091 [0.062,0.138]  1.368 [1.273,1.467]  1.128 [1.059,1.221]  0.011 [0.007,0.016]  0.547 [0.522,0.562]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision -0.129 [-0.183,-0.081], within-sequence CV 0.343 [0.267,0.382], share of the network gain through this head 0.227 [0.137,0.300]
+            attention by position: 0.003 0.003 0.004 0.005 0.009 0.018 0.033 0.063 0.111 0.174 0.250 0.316
+            value gain by position: 0.076 0.161 0.203 0.222 0.231 0.239 0.245 0.251 0.254 0.255 0.255 0.255
+      L1h1  0.991 [0.986,0.995]  0.045 [0.026,0.083]  0.836 [0.780,0.903]  0.823 [0.712,0.897]  0.018 [0.011,0.026]  0.524 [0.470,0.579]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision -0.091 [-0.135,-0.049], within-sequence CV 0.296 [0.241,0.363], share of the network gain through this head 0.267 [0.190,0.347]
+            attention by position: 0.006 0.004 0.004 0.005 0.007 0.011 0.017 0.028 0.054 0.116 0.259 0.471
+            value gain by position: 0.103 0.188 0.229 0.249 0.260 0.268 0.276 0.282 0.286 0.287 0.287 0.287
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  0.790 [0.696,0.826]  0.267 [0.253,0.306]  0.956 [0.901,0.985]  0.159 [0.103,0.240]  0.732 [0.683,0.767]  2.451 [2.195,3.047]  -3.554 [-3.962,-3.379]
+         dist to loo by position:    0.61 0.50 0.50 0.47 0.39 0.36 0.27 0.24 0.17 0.13 0.11 0.11
+         dist to target by position: 0.13 0.16 0.20 0.21 0.21 0.18 0.16 0.16 0.15 0.13 0.12 0.11
+         kappa by position:          -0.20 0.22 0.44 0.57 0.68 0.75 0.82 0.87 0.90 0.92 0.92 0.88
+      L0h0 val  1.00 [1.00,1.00]  0.561 [0.408,0.699]  0.389 [0.343,0.476]  0.905 [0.844,0.956]  0.214 [0.170,0.284]  0.522 [0.395,0.630]  4.090 [3.106,5.166]  -4.067 [-4.498,-3.732]
+      L0h1 out  1.00 [1.00,1.00]  0.660 [0.533,0.746]  0.365 [0.343,0.403]  0.858 [0.826,0.897]  0.288 [0.218,0.348]  0.648 [0.578,0.688]  3.387 [2.796,4.337]  -2.844 [-3.276,-2.652]
+         dist to loo by position:    0.70 0.59 0.51 0.46 0.41 0.33 0.30 0.27 0.27 0.30 0.28 0.27
+         dist to target by position: 0.39 0.28 0.28 0.28 0.25 0.25 0.25 0.28 0.29 0.31 0.31 0.27
+         kappa by position:          -0.57 0.02 0.35 0.56 0.66 0.75 0.80 0.82 0.83 0.83 0.80 0.77
+      L0h1 val  0.99 [0.94,1.00]  -7.466 [-23.561,-1.109]  0.833 [0.701,1.117]  -4.124 [-15.130,-0.011]  0.721 [0.519,1.052]  -0.591 [-2.960,0.147]  61.798 [16.263,180.791]  -4.942 [-6.449,-4.154]
+      L1h0 out  1.00 [1.00,1.00]  0.539 [0.355,0.782]  0.308 [0.245,0.345]  0.730 [0.634,0.881]  0.339 [0.282,0.398]  0.487 [0.292,0.706]  4.393 [2.744,5.474]  -5.332 [-5.769,-4.852]
+         dist to loo by position:    1.46 0.61 0.48 0.48 0.39 0.34 0.30 0.26 0.17 0.14 0.14 0.13
+         dist to target by position: 1.15 0.63 0.57 0.52 0.45 0.42 0.33 0.28 0.23 0.19 0.15 0.13
+         kappa by position:          -4.58 -0.14 0.37 0.51 0.62 0.69 0.77 0.81 0.87 0.90 0.92 0.88
+      L1h0 val  1.00 [1.00,1.00]  0.587 [0.345,0.780]  0.300 [0.255,0.335]  0.789 [0.696,0.875]  0.330 [0.292,0.386]  0.607 [0.487,0.714]  4.041 [2.763,5.558]  -5.258 [-5.765,-4.855]
+      L1h1 out  1.00 [1.00,1.00]  0.562 [0.346,0.714]  0.339 [0.282,0.397]  0.780 [0.641,0.876]  0.329 [0.279,0.369]  0.256 [-1.146,0.692]  4.251 [3.232,5.652]  -4.744 [-4.896,-4.319]
+         dist to loo by position:    1.15 0.60 0.51 0.46 0.41 0.37 0.33 0.30 0.24 0.18 0.15 0.16
+         dist to target by position: 0.83 0.63 0.60 0.55 0.46 0.43 0.36 0.28 0.21 0.13 0.11 0.16
+         kappa by position:          -9.77 -0.12 0.34 0.50 0.61 0.68 0.75 0.80 0.86 0.90 0.93 0.91
+      L1h1 val  1.00 [1.00,1.00]  0.561 [0.334,0.707]  0.343 [0.290,0.396]  0.813 [0.712,0.884]  0.317 [0.267,0.367]  0.631 [0.516,0.689]  4.254 [3.280,5.734]  -4.749 [-4.913,-4.361]
+      references' kappa: loo 0.920 [0.919,0.921], sm 0.645 [0.641,0.656], uniform 0.799 [0.799,0.799], loo_target 0.649 [0.645,0.660]; optimal's calibration log ratio -3.500 [-3.569,-3.446]
+      references' kappa by position (loo):        0.79 0.87 0.90 0.91 0.92 0.93 0.94 0.94 0.95 0.95 0.94 0.90
+      references' kappa by position (sm):         -0.44 -0.11 0.15 0.34 0.50 0.63 0.73 0.82 0.88 0.93 0.95 0.90
+      references' kappa by position (loo_target): -0.44 -0.11 0.15 0.35 0.51 0.63 0.74 0.82 0.89 0.93 0.95 0.90
+      references' kappa by position (uniform):    0.33 0.56 0.71 0.81 0.86 0.89 0.90 0.89 0.87 0.84 0.80 0.76
+      network-level frame (bias on every logit towards j; 300 sites): frame share 0.823 [0.783,0.900], omega med 0.084 [0.051,0.11], dist to loo med 0.272 [0.222,0.372] spreads, within 1/2 spread 0.657 [0.593,0.750], R2(loo) -1.171 [-6.882,0.630], calibration log ratio -3.027 [-3.556,-2.473]
+         kinds: [{'wanders': 9, 'frame': 50, 'none': 1}, {'wanders': 12, 'frame': 48}, {'wanders': 12, 'frame': 48}, {'wanders': 13, 'frame': 47}, {'frame': 54, 'wanders': 6}]
+         pooled over seeds (247 frames of 300 sites): median distance to loo 0.265, to loo_target 0.144 spreads; share within 1/2 spread of loo 0.66, of loo_target 0.77
+         by token (median dist to loo / to loo_target): j=0: 1.17/0.69; j=3: 0.83/0.58; j=6: 0.50/0.35; j=9: 0.16/0.06; j=11: 0.06/0.06
+      one head's logit, head 00 (unsorted): frame share 1.000 [1.000,1.000], omega 0.0028 [0.00018,0.011], dist to loo 0.266 [0.210,0.363], dist to closed-form centre med 0.0042 [0.0014,0.011] (max 0.12 [0.06,0.18]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 01 (unsorted): frame share 1.000 [1.000,1.000], omega 0.002 [0.00018,0.0065], dist to loo 0.395 [0.244,0.712], dist to closed-form centre med 0.0067 [0.0021,0.017] (max 0.16 [0.12,0.21]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 10 (unsorted): frame share 0.950 [0.900,1.000], omega 8.6e-05 [8.8e-06,0.0002], dist to loo 0.348 [0.224,0.423], dist to closed-form centre med 0.031 [0.013,0.05] (max 0.32 [0.12,0.55]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 11 (unsorted): frame share 0.880 [0.650,1.000], omega 9.5e-05 [4.2e-05,0.00024], dist to loo 0.262 [0.096,0.328], dist to closed-form centre med 0.041 [0.015,0.069] (max 0.34 [0.15,0.51]; closed form found at 1.00 [1.00,1.00])
+  [untrained] error variance / optimal: 11.055 [7.715,13.085]   network gain vs w*: corr -0.077 [-0.218,0.377], rel. err 0.981 [0.954,1.006], sum g 0.131 [-0.005,0.311] (opt 1.000)
+      network gain: slope of log g on log precision -0.310 [-1.158,0.386]; share g<=0 0.224 [0.047,0.581]
+      profile by position, optimal w*: 0.001 0.001 0.003 0.005 0.008 0.014 0.026 0.047 0.084 0.142 0.257 0.412
+      profile by position, gain g (seed mean): 0.014 0.013 0.012 0.012 0.011 0.011 0.011 0.010 0.010 0.010 0.009 0.009
+      optimal: slope of log w* on log precision 0.869 [0.856,0.887]; KL(w*||uniform) 1.252 [1.245,1.268]; prior share 0.000
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.111 [-0.066,0.313]  1.218 [1.165,1.263]  0.064 [0.001,0.146]  0.013 [-0.002,0.031]  0.078 [0.063,0.091]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.007 [-0.309,0.184], within-sequence CV 0.831 [0.664,1.094], share of the network gain through this head 1.373 [-2.410,9.100]
+            attention by position: 0.078 0.077 0.077 0.077 0.078 0.077 0.077 0.076 0.076 0.076 0.076 0.076
+            value gain by position: -0.036 -0.036 -0.036 -0.035 -0.034 -0.032 -0.032 -0.032 -0.031 -0.031 -0.030 -0.029
+      L0h1  -0.204 [-0.325,0.076]  1.319 [1.239,1.377]  -0.066 [-0.121,0.016]  -0.014 [-0.026,0.006]  0.085 [0.073,0.094]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.035 [-0.457,0.266], within-sequence CV 0.891 [0.722,1.228], share of the network gain through this head 2.011 [0.041,8.110]
+            attention by position: 0.077 0.076 0.076 0.076 0.076 0.076 0.076 0.076 0.076 0.077 0.076 0.077
+            value gain by position: 0.042 0.043 0.042 0.041 0.040 0.039 0.038 0.038 0.038 0.037 0.036 0.035
+      L1h0  0.086 [-0.270,0.299]  1.234 [1.168,1.304]  0.034 [-0.074,0.117]  0.008 [-0.012,0.026]  0.089 [0.079,0.101]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.200 [0.126,0.335], within-sequence CV 0.733 [0.603,1.054], share of the network gain through this head 0.357 [-0.847,1.034]
+            attention by position: 0.075 0.076 0.076 0.076 0.076 0.076 0.076 0.076 0.076 0.076 0.076 0.076
+            value gain by position: 0.090 0.083 0.078 0.075 0.073 0.071 0.070 0.068 0.067 0.066 0.064 0.063
+      L1h1  -0.116 [-0.323,0.211]  1.284 [1.193,1.358]  -0.023 [-0.123,0.108]  -0.005 [-0.026,0.022]  0.081 [0.064,0.103]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.170 [0.067,0.381], within-sequence CV 0.766 [0.584,0.864], share of the network gain through this head -1.607 [-9.591,1.102]
+            attention by position: 0.076 0.077 0.077 0.076 0.077 0.077 0.077 0.077 0.076 0.077 0.076 0.076
+            value gain by position: 0.061 0.058 0.055 0.055 0.053 0.053 0.053 0.051 0.050 0.050 0.049 0.049
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.93 [0.81,1.00]  -6.823 [-25.196,-0.394]  0.952 [0.546,2.057]  -4.528 [-17.429,0.001]  1.073 [0.711,2.073]  -117.533 [-344.034,-1.446]  54.182 [11.066,181.784]  -4.308 [-5.854,-3.534]
+         dist to loo by position:    0.88 0.93 0.88 0.91 0.93 1.00 0.93 0.99 0.97 1.03 1.04 0.99
+         dist to target by position: 1.08 1.07 1.13 1.09 1.04 1.09 1.07 1.12 1.07 1.13 1.09 0.99
+         kappa by position:          -85.28 -81.52 -117.08 -702.56 -99.45 -85.16 -92.18 -62.11 -120.66 -25.23 -80.54 -47.13
+      L0h0 val  0.99 [0.98,1.00]  -1.202 [-4.199,0.722]  0.546 [0.333,1.141]  -0.497 [-2.352,0.763]  0.647 [0.456,1.084]  -4.472 [-23.669,0.738]  16.183 [2.863,35.849]  -3.155 [-4.149,-2.481]
+      L0h1 out  0.85 [0.56,1.00]  -7.504 [-17.696,0.495]  1.166 [0.528,2.243]  -4.686 [-11.353,0.479]  1.291 [0.719,2.349]  -126.766 [-458.372,0.608]  54.302 [4.421,111.337]  -4.642 [-5.894,-2.872]
+         dist to loo by position:    1.16 1.07 1.04 1.11 1.22 1.15 1.19 1.18 1.17 1.36 1.19 1.20
+         dist to target by position: 1.27 1.30 1.23 1.32 1.41 1.41 1.24 1.35 1.27 1.32 1.22 1.20
+         kappa by position:          -145.52 -211.01 -101.78 -16.77 -699.85 -58.63 -126.21 -50.90 -80.87 -107.24 -71.76 -28.23
+      L0h1 val  1.00 [0.99,1.00]  -0.836 [-6.357,0.794]  0.498 [0.347,0.833]  -0.275 [-3.842,0.738]  0.604 [0.467,0.872]  -1.117 [-8.172,0.738]  13.341 [2.367,50.074]  -3.004 [-4.497,-2.270]
+      L1h0 out  0.93 [0.75,1.00]  -2.195 [-6.867,0.395]  0.786 [0.390,1.401]  -1.111 [-3.602,0.431]  0.845 [0.491,1.319]  -43.446 [-193.000,0.603]  21.630 [5.428,53.047]  -4.068 [-5.129,-3.056]
+         dist to loo by position:    0.77 0.73 0.73 0.77 0.80 0.81 0.76 0.83 0.86 0.78 0.82 0.75
+         dist to target by position: 0.78 0.85 0.84 0.86 0.89 0.92 0.88 0.82 0.90 0.83 0.85 0.75
+         kappa by position:          -17.31 -24.67 -28.61 -48.85 -86.06 -10.59 -5.11 -6.14 -29.83 -28.52 -186.06 -5.82
+      L1h0 val  1.00 [0.98,1.00]  -0.221 [-3.814,0.813]  0.388 [0.289,0.448]  0.184 [-1.877,0.745]  0.511 [0.420,0.595]  -9.645 [-50.815,0.745]  9.543 [2.220,34.974]  -2.787 [-3.826,-2.244]
+      L1h1 out  0.93 [0.90,1.00]  -3.581 [-7.053,0.416]  0.714 [0.557,1.007]  -2.257 [-4.710,0.457]  0.873 [0.698,1.143]  -167.369 [-529.925,0.633]  30.461 [5.053,56.222]  -4.373 [-5.402,-3.024]
+         dist to loo by position:    0.92 0.73 0.69 0.72 0.60 0.70 0.70 0.72 0.74 0.75 0.76 0.68
+         dist to target by position: 1.10 0.92 0.92 0.92 0.82 0.84 0.90 0.95 0.89 0.88 0.82 0.68
+         kappa by position:          -157.37 -62.03 -159.29 -166.09 -174.57 -50.82 -81.66 -125.45 -882.51 -13.12 -3.73 -97.61
+      L1h1 val  1.00 [1.00,1.00]  0.697 [0.424,0.797]  0.382 [0.339,0.429]  0.700 [0.541,0.763]  0.496 [0.440,0.563]  -4.685 [-26.293,0.747]  3.039 [2.349,4.924]  -2.452 [-2.733,-2.281]
+      references' kappa: loo 0.920 [0.919,0.921], sm 0.645 [0.641,0.656], uniform 0.799 [0.799,0.799], loo_target 0.649 [0.645,0.660]; optimal's calibration log ratio -3.500 [-3.569,-3.446]
+      references' kappa by position (loo):        0.79 0.87 0.90 0.91 0.92 0.93 0.94 0.94 0.95 0.95 0.94 0.90
+      references' kappa by position (sm):         -0.44 -0.11 0.15 0.34 0.50 0.63 0.73 0.82 0.88 0.93 0.95 0.90
+      references' kappa by position (loo_target): -0.44 -0.11 0.15 0.35 0.51 0.63 0.74 0.82 0.89 0.93 0.95 0.90
+      references' kappa by position (uniform):    0.33 0.56 0.71 0.81 0.86 0.89 0.90 0.89 0.87 0.84 0.80 0.76
+      network-level frame (bias on every logit towards j; 300 sites): frame share 0.800 [0.517,1.000], omega med 0.1 [0.044,0.23], dist to loo med 0.876 [0.551,1.302] spreads, within 1/2 spread 0.325 [0.065,0.471], R2(loo) -0.621 [-3.004,0.635], calibration log ratio -5.323 [-7.020,-4.044]
+         kinds: [{'wanders': 19, 'frame': 31, 'unsettled': 10}, {'frame': 55, 'wanders': 5}, {'frame': 43, 'wanders': 14, 'unsettled': 3}, {'frame': 60}, {'frame': 51, 'unsettled': 9}]
+         pooled over seeds (240 frames of 300 sites): median distance to loo 0.751, to loo_target 0.881 spreads; share within 1/2 spread of loo 0.35, of loo_target 0.33
+         by token (median dist to loo / to loo_target): j=0: 0.48/0.69; j=3: 0.83/1.04; j=6: 0.65/0.95; j=9: 0.87/0.91; j=11: 0.84/0.84
+      one head's logit, head 00 (unsorted): frame share 0.700 [0.350,1.000], omega 0.04 [0.0034,0.15], dist to loo 0.908 [0.531,1.556], dist to closed-form centre med 0.049 [0.01,0.18] (max 2.9 [0.084,12]; closed form found at 0.97 [0.86,1.00])
+      one head's logit, head 01 (unsorted): frame share 0.880 [0.600,1.000], omega 0.0084 [0.0016,0.027], dist to loo 0.702 [0.436,1.320], dist to closed-form centre med 0.0081 [0.0024,0.022] (max 0.077 [0.025,0.15]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 10 (unsorted): frame share 0.850 [0.500,1.000], omega 0.015 [0.0015,0.048], dist to loo 0.893 [0.348,2.267], dist to closed-form centre med 0.032 [0.0042,0.12] (max 0.43 [0.066,1.3]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 11 (unsorted): frame share 0.780 [0.600,0.950], omega 0.0062 [0.0026,0.011], dist to loo 0.664 [0.386,1.013], dist to closed-form centre med 0.021 [0.011,0.038] (max 2.9 [0.055,11]; closed form found at 1.00 [1.00,1.00])
+
+--- nocue 1L1H  (3 seeds)
+  [trained] error variance / best equal-weights estimator: 0.639 [0.627,0.652] (the oracle optimum with the cue: 0.274 [0.272,0.276])
+  [trained] error variance / optimal: 2.335 [2.298,2.395]   network gain vs w*: corr 0.431 [0.427,0.435], rel. err 0.692 [0.690,0.694], sum g 0.938 [0.935,0.940] (opt 0.973)
+      network gain: slope of log g on log precision 2.939 [2.919,2.974]; share g<=0 0.139 [0.137,0.141]
+      profile by position, optimal w*: 0.082 0.080 0.080 0.080 0.080 0.080 0.080 0.082 0.081 0.080 0.085 0.083
+      profile by position, gain g (seed mean): 0.079 0.079 0.078 0.077 0.078 0.078 0.077 0.078 0.078 0.078 0.078 0.078
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.527 [0.525,0.529]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.319 [0.313,0.323]  0.465 [0.463,0.467]  0.110 [0.109,0.112]  0.110 [0.109,0.112]  0.027 [0.021,0.033]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.165 [0.164,0.167], within-sequence CV 0.373 [0.369,0.376], share of the network gain through this head 1.180 [1.177,1.182]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  -0.337 [-0.467,-0.109]  0.156 [0.148,0.167]  -0.337 [-0.467,-0.109]  0.156 [0.148,0.167]  -108.884 [-176.892,-62.096]  43.948 [37.730,49.049]  -2.149 [-2.167,-2.128]
+      L0h0 val  1.00 [1.00,1.00]  0.919 [0.915,0.923]  0.176 [0.175,0.178]  0.919 [0.915,0.923]  0.176 [0.175,0.178]  0.928 [0.923,0.934]  3.721 [3.612,3.926]  -0.723 [-0.778,-0.694]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.003 [-0.024,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 0.912, omega med 0.0099, dist to loo med 0.139 spreads, within 1/2 spread 0.918, R2(loo) 0.956, calibration log ratio 0.180
+         kinds: [{'frame': 73, 'unsettled': 7}]
+         pooled over seeds (73 frames of 80 sites): median distance to loo 0.139, to loo_target 0.139 spreads; share within 1/2 spread of loo 0.92, of loo_target 0.92
+      one head's logit, head 00 (unsorted): frame share 0.967, omega 0.0068, dist to loo 0.128, dist to closed-form centre med 0.026 (max 2.9; closed form found at 1.00)
+  [untrained] error variance / best equal-weights estimator: 11.113 [10.565,11.756] (the oracle optimum with the cue: 0.274 [0.272,0.276])
+  [untrained] error variance / optimal: 40.605 [38.220,43.197]   network gain vs w*: corr -0.038 [-0.198,0.204], rel. err 1.003 [0.947,1.041], sum g -0.000 [-0.066,0.105] (opt 0.973)
+      network gain: slope of log g on log precision -0.092 [-1.091,1.296]; share g<=0 0.505 [0.175,0.726]
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.527 [0.525,0.529]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  -0.180 [-0.279,-0.064]  0.549 [0.542,0.556]  -0.013 [-0.026,-0.002]  -0.013 [-0.026,-0.002]  0.082 [0.067,0.094]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.130 [0.081,0.155], within-sequence CV 0.753 [0.681,0.856], share of the network gain through this head 0.979 [0.924,1.089]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.99 [0.99,1.00]  -5.429 [-7.938,-1.080]  0.415 [0.317,0.495]  -5.429 [-7.938,-1.080]  0.415 [0.317,0.495]  -179.992 [-429.005,-0.978]  205.580 [69.180,302.068]  -4.330 [-4.975,-3.182]
+      L0h0 val  1.00 [1.00,1.00]  0.917 [0.897,0.939]  0.192 [0.164,0.212]  0.917 [0.897,0.939]  0.192 [0.164,0.212]  0.941 [0.931,0.960]  3.811 [3.065,4.532]  -0.756 [-0.927,-0.565]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.003 [-0.024,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 0.900, omega med 0.0076, dist to loo med 0.271 spreads, within 1/2 spread 0.764, R2(loo) 0.205, calibration log ratio -3.117
+         kinds: [{'frame': 72, 'unsettled': 7, 'wanders': 1}]
+         pooled over seeds (72 frames of 80 sites): median distance to loo 0.272, to loo_target 0.272 spreads; share within 1/2 spread of loo 0.76, of loo_target 0.76
+      one head's logit, head 00 (unsorted): frame share 0.900, omega 0.0078, dist to loo 0.308, dist to closed-form centre med 0.0078 (max 0.99; closed form found at 1.00)
+
+--- nocue 1L2H  (3 seeds)
+  [trained] error variance / best equal-weights estimator: 0.572 [0.561,0.579] (the oracle optimum with the cue: 0.274 [0.272,0.276])
+  [trained] error variance / optimal: 2.089 [2.055,2.127]   network gain vs w*: corr 0.445 [0.442,0.450], rel. err 0.728 [0.725,0.729], sum g 0.942 [0.941,0.944] (opt 0.973)
+      network gain: slope of log g on log precision 3.684 [3.648,3.735]; share g<=0 0.217 [0.215,0.220]
+      profile by position, optimal w*: 0.082 0.080 0.080 0.080 0.080 0.080 0.080 0.082 0.081 0.080 0.085 0.083
+      profile by position, gain g (seed mean): 0.080 0.078 0.078 0.078 0.078 0.079 0.077 0.079 0.079 0.078 0.080 0.078
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.527 [0.525,0.529]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.205 [0.199,0.214]  0.528 [0.521,0.531]  0.185 [0.178,0.188]  0.185 [0.178,0.188]  0.013 [0.010,0.014]  0.055 [0.048,0.060]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.189 [0.184,0.197], within-sequence CV 0.468 [0.458,0.480], share of the network gain through this head 0.695 [0.668,0.738]
+      L0h1  0.240 [0.235,0.246]  0.501 [0.489,0.509]  0.176 [0.174,0.178]  0.176 [0.174,0.178]  0.018 [0.016,0.022]  0.033 [0.028,0.036]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.191 [0.187,0.195], within-sequence CV 0.441 [0.435,0.447], share of the network gain through this head 0.786 [0.747,0.807]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  -0.476 [-0.769,-0.223]  0.222 [0.214,0.231]  -0.476 [-0.769,-0.223]  0.222 [0.214,0.231]  -531.003 [-644.048,-325.428]  48.910 [37.720,59.910]  -2.965 [-3.442,-2.677]
+      L0h0 val  1.00 [1.00,1.00]  0.654 [0.628,0.692]  0.341 [0.340,0.343]  0.654 [0.628,0.692]  0.341 [0.340,0.343]  0.739 [0.724,0.764]  12.705 [11.582,14.056]  -2.062 [-2.175,-1.955]
+      L0h1 out  1.00 [1.00,1.00]  -0.419 [-0.979,-0.088]  0.197 [0.192,0.203]  -0.419 [-0.979,-0.088]  0.197 [0.192,0.203]  -320.495 [-345.172,-278.646]  46.222 [37.474,60.398]  -2.888 [-3.072,-2.687]
+      L0h1 val  1.00 [1.00,1.00]  0.721 [0.697,0.757]  0.288 [0.283,0.293]  0.721 [0.697,0.757]  0.288 [0.283,0.293]  0.782 [0.756,0.795]  10.036 [8.900,11.458]  -1.797 [-1.914,-1.677]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.003 [-0.024,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 0.875, omega med 0.011, dist to loo med 0.143 spreads, within 1/2 spread 0.914, R2(loo) 0.952, calibration log ratio 0.168
+         kinds: [{'frame': 70, 'unsettled': 10}]
+         pooled over seeds (70 frames of 80 sites): median distance to loo 0.144, to loo_target 0.144 spreads; share within 1/2 spread of loo 0.91, of loo_target 0.91
+      one head's logit, head 00 (unsorted): frame share 0.767, omega 0.0058, dist to loo 0.246, dist to closed-form centre med 0.022 (max 0.32; closed form found at 1.00)
+      one head's logit, head 01 (unsorted): frame share 0.800, omega 0.0069, dist to loo 0.194, dist to closed-form centre med 0.015 (max 0.22; closed form found at 1.00)
+  [untrained] error variance / best equal-weights estimator: 11.764 [8.430,17.014] (the oracle optimum with the cue: 0.274 [0.272,0.276])
+  [untrained] error variance / optimal: 43.016 [30.909,62.517]   network gain vs w*: corr 0.034 [-0.219,0.191], rel. err 1.032 [0.955,1.156], sum g -0.048 [-0.255,0.087] (opt 0.973)
+      network gain: slope of log g on log precision -0.140 [-0.516,0.294]; share g<=0 0.429 [0.160,0.956]
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.527 [0.525,0.529]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.177 [0.020,0.261]  0.521 [0.505,0.539]  0.016 [0.011,0.026]  0.016 [0.011,0.026]  0.083 [0.070,0.101]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.150 [0.067,0.291], within-sequence CV 0.771 [0.688,0.830], share of the network gain through this head 0.410 [-0.140,0.866]
+      L0h1  -0.047 [-0.168,0.040]  0.538 [0.522,0.563]  -0.004 [-0.016,0.003]  -0.004 [-0.016,0.003]  0.076 [0.075,0.078]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.152 [-0.007,0.318], within-sequence CV 0.795 [0.638,1.084], share of the network gain through this head 0.627 [0.170,1.178]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.94 [0.81,1.00]  -2.211 [-3.697,-0.883]  0.422 [0.330,0.557]  -2.211 [-3.697,-0.883]  0.422 [0.330,0.557]  -187.869 [-381.255,-40.889]  108.509 [64.058,158.792]  -3.618 [-4.412,-2.902]
+      L0h0 val  1.00 [1.00,1.00]  0.855 [0.839,0.886]  0.249 [0.238,0.257]  0.855 [0.839,0.886]  0.249 [0.238,0.257]  0.874 [0.851,0.895]  5.916 [4.964,6.531]  -1.202 [-1.290,-1.044]
+      L0h1 out  0.99 [0.98,1.00]  -1.449 [-5.500,0.794]  0.500 [0.290,0.630]  -1.449 [-5.500,0.794]  0.500 [0.290,0.630]  -88.558 [-267.187,0.795]  75.177 [7.889,196.131]  -2.863 [-4.649,-1.484]
+      L0h1 val  1.00 [1.00,1.00]  0.910 [0.873,0.931]  0.197 [0.168,0.237]  0.910 [0.873,0.931]  0.197 [0.168,0.237]  0.935 [0.907,0.951]  4.054 [3.392,5.375]  -0.798 [-1.107,-0.641]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.003 [-0.024,0.038]
+      network-level frame (bias on every logit towards j; 80 sites): frame share 0.850, omega med 0.014, dist to loo med 0.709 spreads, within 1/2 spread 0.353, R2(loo) -0.310, calibration log ratio -5.638
+         kinds: [{'frame': 68, 'unsettled': 5, 'wanders': 7}]
+         pooled over seeds (68 frames of 80 sites): median distance to loo 0.730, to loo_target 0.730 spreads; share within 1/2 spread of loo 0.35, of loo_target 0.35
+      one head's logit, head 00 (unsorted): frame share 0.867, omega 0.033, dist to loo 0.524, dist to closed-form centre med 0.039 (max 0.85; closed form found at 0.96)
+      one head's logit, head 01 (unsorted): frame share 0.800, omega 0.031, dist to loo 0.770, dist to closed-form centre med 0.035 (max 0.8; closed form found at 1.00)
+
+--- nocue 2L2H  (3 seeds)
+  [trained] error variance / best equal-weights estimator: 0.534 [0.521,0.549] (the oracle optimum with the cue: 0.274 [0.272,0.276])
+  [trained] error variance / optimal: 1.952 [1.910,2.017]   network gain vs w*: corr 0.445 [0.432,0.457], rel. err 0.777 [0.769,0.788], sum g 0.947 [0.945,0.949] (opt 0.973)
+      network gain: slope of log g on log precision 3.623 [3.533,3.779]; share g<=0 0.303 [0.299,0.305]
+      profile by position, optimal w*: 0.082 0.080 0.080 0.080 0.080 0.080 0.080 0.082 0.081 0.080 0.085 0.083
+      profile by position, gain g (seed mean): 0.081 0.078 0.078 0.078 0.078 0.079 0.077 0.080 0.080 0.079 0.081 0.079
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.527 [0.525,0.529]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.227 [0.210,0.243]  0.513 [0.509,0.515]  0.018 [0.014,0.022]  0.018 [0.014,0.022]  0.070 [0.061,0.077]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.291 [0.281,0.299], within-sequence CV 0.550 [0.538,0.572], share of the network gain through this head 0.212 [0.179,0.245]
+      L0h1  0.270 [0.240,0.289]  0.517 [0.515,0.519]  0.011 [0.008,0.016]  0.011 [0.008,0.016]  0.065 [0.063,0.067]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.291 [0.289,0.293], within-sequence CV 0.541 [0.527,0.567], share of the network gain through this head 0.250 [0.206,0.287]
+      L1h0  0.411 [0.404,0.419]  0.475 [0.470,0.479]  0.870 [0.850,0.902]  0.870 [0.850,0.902]  0.008 [0.005,0.010]  0.164 [0.161,0.167]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.208 [0.195,0.229], within-sequence CV 0.299 [0.279,0.330], share of the network gain through this head 0.549 [0.469,0.679]
+      L1h1  0.442 [0.408,0.459]  0.434 [0.420,0.454]  0.803 [0.789,0.812]  0.803 [0.789,0.812]  0.006 [0.005,0.008]  0.151 [0.147,0.155]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.210 [0.198,0.227], within-sequence CV 0.307 [0.289,0.332], share of the network gain through this head 0.502 [0.362,0.580]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  1.00 [1.00,1.00]  0.611 [0.314,0.822]  0.233 [0.216,0.242]  0.611 [0.314,0.822]  0.233 [0.216,0.242]  -25.800 [-72.704,-2.071]  13.732 [6.867,24.299]  -1.732 [-2.213,-1.319]
+      L0h0 val  1.00 [1.00,1.00]  0.906 [0.895,0.921]  0.203 [0.183,0.219]  0.906 [0.895,0.921]  0.203 [0.183,0.219]  0.921 [0.909,0.937]  4.085 [3.621,4.566]  -0.819 [-0.916,-0.704]
+      L0h1 out  1.00 [1.00,1.00]  0.753 [0.640,0.847]  0.204 [0.182,0.223]  0.753 [0.640,0.847]  0.204 [0.182,0.223]  -5.524 [-10.568,0.578]  9.109 [5.728,12.906]  -1.326 [-1.630,-1.114]
+      L0h1 val  1.00 [1.00,1.00]  0.920 [0.906,0.930]  0.186 [0.169,0.202]  0.920 [0.906,0.930]  0.186 [0.169,0.202]  0.920 [0.912,0.936]  3.645 [3.160,4.060]  -0.693 [-0.799,-0.556]
+      L1h0 out  1.00 [1.00,1.00]  0.969 [0.968,0.971]  0.113 [0.103,0.119]  0.969 [0.968,0.971]  0.113 [0.103,0.119]  0.995 [0.995,0.996]  1.868 [1.763,1.976]  -0.675 [-0.709,-0.649]
+      L1h0 val  1.00 [1.00,1.00]  0.969 [0.967,0.971]  0.116 [0.103,0.126]  0.969 [0.967,0.971]  0.116 [0.103,0.126]  0.995 [0.994,0.996]  1.894 [1.763,2.039]  -0.688 [-0.741,-0.657]
+      L1h1 out  1.00 [1.00,1.00]  0.943 [0.914,0.970]  0.120 [0.113,0.129]  0.943 [0.914,0.970]  0.120 [0.113,0.129]  0.973 [0.935,0.996]  2.737 [1.939,3.685]  -0.750 [-0.821,-0.612]
+      L1h1 val  1.00 [1.00,1.00]  0.965 [0.960,0.969]  0.122 [0.114,0.133]  0.965 [0.960,0.969]  0.122 [0.114,0.133]  0.995 [0.993,0.996]  2.016 [1.943,2.147]  -0.657 [-0.733,-0.616]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.003 [-0.024,0.038]
+      network-level frame (bias on every logit towards j; 180 sites): frame share 0.983 [0.967,1.000], omega med 0.0091 [0.0069,0.011], dist to loo med 0.091 [0.081,0.112] spreads, within 1/2 spread 0.938 [0.883,0.983], R2(loo) 0.890 [0.738,0.980], calibration log ratio 0.307 [0.163,0.486]
+         kinds: [{'frame': 58, 'wanders': 2}, {'frame': 59, 'wanders': 1}, {'frame': 60}]
+         pooled over seeds (177 frames of 180 sites): median distance to loo 0.101, to loo_target 0.101 spreads; share within 1/2 spread of loo 0.94, of loo_target 0.94
+      one head's logit, head 00 (unsorted): frame share 0.967 [0.950,1.000], omega 0.0026 [0.0022,0.0031], dist to loo 0.220 [0.107,0.340], dist to closed-form centre med 0.014 [0.0043,0.021] (max 0.27 [0.049,0.62]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 01 (unsorted): frame share 0.950 [0.900,1.000], omega 0.00068 [0.00036,0.00085], dist to loo 0.218 [0.145,0.314], dist to closed-form centre med 0.0074 [0.0041,0.011] (max 0.06 [0.028,0.12]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 10 (unsorted): frame share 0.783 [0.700,0.850], omega 1.2e-05 [2.9e-06,2.4e-05], dist to loo 0.119 [0.104,0.143], dist to closed-form centre med 0.025 [0.0085,0.044] (max 0.12 [0.051,0.16]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 11 (unsorted): frame share 0.750 [0.650,0.800], omega 9.3e-06 [5.1e-06,1.5e-05], dist to loo 0.130 [0.095,0.152], dist to closed-form centre med 0.025 [0.01,0.033] (max 0.1 [0.06,0.13]; closed form found at 1.00 [1.00,1.00])
+  [untrained] error variance / best equal-weights estimator: 12.141 [9.898,13.486] (the oracle optimum with the cue: 0.274 [0.272,0.276])
+  [untrained] error variance / optimal: 44.330 [36.369,49.448]   network gain vs w*: corr 0.093 [-0.052,0.327], rel. err 0.969 [0.853,1.091], sum g 0.086 [-0.158,0.361] (opt 0.973)
+      network gain: slope of log g on log precision 0.260 [-0.477,1.258]; share g<=0 0.367 [0.063,0.700]
+      optimal: slope of log w* on log precision 1.000 [1.000,1.000]; KL(w*||uniform) 0.527 [0.525,0.529]; prior share 0.027
+      head   corr(a,w*)  KL(w*||a)      slope s~logprec  slope s~logw*  self(prior)  sat:closed/open   anyopen
+      L0h0  0.131 [-0.020,0.269]  0.530 [0.512,0.557]  0.011 [0.010,0.013]  0.011 [0.010,0.013]  0.061 [0.053,0.069]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.073 [-0.014,0.205], within-sequence CV 0.956 [0.659,1.109], share of the network gain through this head 0.089 [-0.076,0.312]
+      L0h1  -0.005 [-0.069,0.062]  0.550 [0.526,0.595]  0.004 [0.001,0.009]  0.004 [0.001,0.009]  0.076 [0.050,0.092]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.223 [0.189,0.282], within-sequence CV 0.728 [0.566,0.819], share of the network gain through this head 0.557 [0.213,0.758]
+      L1h0  0.225 [0.164,0.306]  0.509 [0.509,0.509]  0.023 [0.022,0.024]  0.023 [0.022,0.024]  0.065 [0.059,0.071]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.128 [-0.011,0.206], within-sequence CV 0.801 [0.456,1.165], share of the network gain through this head -0.610 [-1.954,0.168]
+      L1h1  0.043 [-0.135,0.225]  0.537 [0.510,0.576]  0.003 [-0.014,0.021]  0.003 [-0.014,0.021]  0.074 [0.072,0.076]  0.000 [0.000,0.000]/0.000 [0.000,0.000]  0.000 [0.000,0.000]
+            value gain r.dv/dy: slope on log precision 0.178 [0.072,0.253], within-sequence CV 0.666 [0.572,0.746], share of the network gain through this head 0.153 [-0.376,0.589]
+      knowing (centre mapped to y_j through the head's readout direction = 'out'; value-space LS = 'val'):
+      head  map  found   R2(loo)        dist(spreads)   R2(loo_target)  dist_target   kappa            err/P          calibration log ratio
+      L0h0 out  0.97 [0.93,1.00]  -1.463 [-1.959,-0.730]  0.551 [0.342,0.702]  -1.463 [-1.959,-0.730]  0.551 [0.342,0.702]  -682.330 [-870.657,-321.722]  80.769 [61.296,98.952]  -3.643 [-3.992,-3.449]
+      L0h0 val  1.00 [1.00,1.00]  0.898 [0.855,0.920]  0.205 [0.184,0.235]  0.898 [0.855,0.920]  0.205 [0.184,0.235]  0.925 [0.914,0.930]  4.464 [3.599,5.998]  -0.880 [-1.217,-0.675]
+      L0h1 out  1.00 [1.00,1.00]  -1.099 [-2.290,0.803]  0.449 [0.274,0.565]  -1.099 [-2.290,0.803]  0.449 [0.274,0.565]  -316.286 [-640.168,0.839]  67.114 [7.771,98.334]  -3.056 [-3.917,-1.545]
+      L0h1 val  1.00 [1.00,1.00]  0.857 [0.738,0.921]  0.229 [0.188,0.309]  0.857 [0.738,0.921]  0.229 [0.188,0.309]  0.911 [0.856,0.941]  5.846 [3.712,10.018]  -1.091 [-1.796,-0.701]
+      L1h0 out  0.99 [0.96,1.00]  -0.666 [-1.761,0.861]  0.472 [0.231,0.815]  -0.666 [-1.761,0.861]  0.472 [0.231,0.815]  -313.236 [-585.890,0.889]  56.892 [5.445,93.351]  -2.766 [-3.626,-1.104]
+      L1h0 val  1.00 [1.00,1.00]  0.916 [0.912,0.918]  0.194 [0.187,0.199]  0.916 [0.912,0.918]  0.194 [0.187,0.199]  0.916 [0.875,0.942]  3.830 [3.608,3.984]  -0.752 [-0.782,-0.694]
+      L1h1 out  0.98 [0.95,1.00]  0.280 [-0.255,0.861]  0.334 [0.233,0.395]  0.280 [-0.255,0.861]  0.334 [0.233,0.395]  -4.547 [-15.004,0.857]  23.963 [5.707,39.277]  -2.138 [-2.713,-1.158]
+      L1h1 val  1.00 [1.00,1.00]  0.884 [0.826,0.915]  0.212 [0.190,0.250]  0.884 [0.826,0.915]  0.212 [0.190,0.250]  0.927 [0.916,0.936]  4.895 [3.909,6.862]  -0.974 [-1.353,-0.783]
+      references' kappa: loo 0.999 [0.999,0.999], sm 0.999 [0.999,0.999], uniform 1.000 [1.000,1.000], loo_target 0.999 [0.999,0.999]; optimal's calibration log ratio -0.003 [-0.024,0.038]
+      network-level frame (bias on every logit towards j; 180 sites): frame share 0.939 [0.883,1.000], omega med 0.086 [0.014,0.14], dist to loo med 0.379 [0.234,0.608] spreads, within 1/2 spread 0.603 [0.358,0.768], R2(loo) 0.670 [0.373,0.858], calibration log ratio -3.601 [-5.254,-2.486]
+         kinds: [{'frame': 56, 'wanders': 3, 'unsettled': 1}, {'frame': 60}, {'frame': 53, 'wanders': 5, 'unsettled': 2}]
+         pooled over seeds (169 frames of 180 sites): median distance to loo 0.382, to loo_target 0.382 spreads; share within 1/2 spread of loo 0.61, of loo_target 0.61
+      one head's logit, head 00 (unsorted): frame share 0.950 [0.850,1.000], omega 0.027 [0.018,0.043], dist to loo 0.495 [0.312,0.652], dist to closed-form centre med 0.06 [0.031,0.11] (max 1 [0.099,2.6]; closed form found at 0.98 [0.95,1.00])
+      one head's logit, head 01 (unsorted): frame share 0.983 [0.950,1.000], omega 0.0089 [0.0013,0.013], dist to loo 0.286 [0.257,0.329], dist to closed-form centre med 0.0097 [0.0016,0.016] (max 0.097 [0.0046,0.22]; closed form found at 1.00 [1.00,1.00])
+      one head's logit, head 10 (unsorted): frame share 0.967 [0.900,1.000], omega 0.014 [0.0028,0.02], dist to loo 0.412 [0.090,0.750], dist to closed-form centre med 0.047 [0.011,0.068] (max 1.8 [0.064,4.5]; closed form found at 0.98 [0.94,1.00])
+      one head's logit, head 11 (unsorted): frame share 0.933 [0.800,1.000], omega 0.0044 [0.00036,0.01], dist to loo 0.279 [0.258,0.303], dist to closed-form centre med 0.016 [0.012,0.019] (max 0.63 [0.2,0.87]; closed form found at 1.00 [1.00,1.00])
+
+Reference centres against the best prediction of each token from the others (median distance in
+spreads; R²; error about the latent over the optimum's):
+  static uniform 0.218 / 0.899 / 4.14; sm 0.000 / 1.000 / 1.01; target 0.000 / 1.000 / 1.01; last 0.547 / -0.480 / 45.72; loo 0.000 / 1.000 / 1.01
+  drift  uniform 0.329 / 0.819 / 2.33; sm 0.399 / 0.639 / 3.73; target 0.363 / 0.648 / 3.66; last 0.448 / 0.258 / 6.75; loo 0.000 / 1.000 / 0.96
+  nocue  uniform 0.218 / 0.899 / 4.14; sm 0.000 / 1.000 / 1.01; target 0.000 / 1.000 / 1.01; last 0.547 / -0.480 / 45.72; loo 0.000 / 1.000 / 1.01

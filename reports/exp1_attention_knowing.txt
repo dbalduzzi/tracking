@@ -1,0 +1,206 @@
+The induction head (IH: the second-layer head with the highest induction score), per network and condition.
+Attention: induction score, attention on the newest earlier continuation, prefix matching, attention by age
+against the optimal coefficients (r). Knowing: κ_E, Definition 3 through the value map (off: coverage < 0.1),
+its coverage, κ_E2 (input response from the newest item's replays), κ of the held value decoded from attention;
+κ of the network [the optimum], of the optimal held value; the cell (right items: induction score ≥ 0.5; tracks: κ_E > 0.5).
+network                                        condition   ind  newest  prefix  age r    κ_E  cover  κ_E2  κ dec   κ net [opt]  κ opt held                              cell
+----------------  --------------------------------------  ----  ------  ------  -----  -----  -----  ----  -----  ------------  ----------  --------------------------------
+fixed attn s0                                     intact  1.00    0.17    0.13      —   0.95   0.43  0.90   1.00   1.00 [1.00]        1.00               right items, tracks
+fixed attn s0           induction head's value map blind  1.00    0.17    0.13      —    off   0.00   off   1.00   0.93 [1.00]        1.00  right items, frame off the cause
+fixed attn s0     every induction head's value map blind  1.00    0.17    0.13      —    off   0.00   off   1.00   0.04 [1.00]        1.00  right items, frame off the cause
+fixed attn s0                                  untrained  0.08    0.02    0.02      —   0.13   0.27  0.13   0.13  -0.00 [1.00]        1.00           diffuse, does not track
+fixed attn s0                        no repeat sequences  1.00    0.17    0.13   0.65  -0.65   0.50     –  -0.76  -1.16 [0.91]        0.81       right items, does not track
+fixed attn s0                      alternating sequences  1.00    0.17    0.13   0.23   0.25   0.46     –   0.08   0.11 [1.00]        1.00       right items, does not track
+fixed attn s1                                     intact  0.99    0.13    0.13      —   0.96   0.58  0.93   1.00   1.00 [1.00]        1.00               right items, tracks
+fixed attn s1           induction head's value map blind  0.99    0.13    0.13      —    off   0.00   off   1.00   0.85 [1.00]        1.00  right items, frame off the cause
+fixed attn s1     every induction head's value map blind  0.99    0.13    0.13      —    off   0.00   off   1.00   0.09 [1.00]        1.00  right items, frame off the cause
+fixed attn s1                                  untrained  0.08    0.02    0.02      —   0.13   0.25  0.13   0.13   0.00 [1.00]        1.00           diffuse, does not track
+fixed attn s1                        no repeat sequences  0.99    0.14    0.13   0.55  -0.45   0.56     –  -0.54  -0.28 [0.90]        0.81       right items, does not track
+fixed attn s1                      alternating sequences  0.98    0.14    0.13   0.21   0.19   0.57     –   0.11   0.03 [1.00]        1.00       right items, does not track
+fixed attn s2                                     intact  1.00    0.15    0.15      —   0.96   0.57  0.91   1.00   1.00 [1.00]        1.00               right items, tracks
+fixed attn s2           induction head's value map blind  1.00    0.15    0.15      —    off   0.00   off   1.00   0.86 [1.00]        1.00  right items, frame off the cause
+fixed attn s2     every induction head's value map blind  1.00    0.15    0.15      —    off   0.00   off   1.00   0.02 [1.00]        1.00  right items, frame off the cause
+fixed attn s2                                  untrained  0.08    0.02    0.02      —   0.13   0.25  0.12   0.13   0.00 [1.00]        1.00           diffuse, does not track
+fixed attn s2                        no repeat sequences  0.99    0.16    0.15   0.59  -0.57   0.60     –  -0.69  -1.17 [0.92]        0.81       right items, does not track
+fixed attn s2                      alternating sequences  0.99    0.15    0.15   0.22   0.26   0.58     –   0.22   0.04 [1.00]        1.00       right items, does not track
+noisy attn s0                                     intact  0.88    0.19    0.10  -0.06   0.92   0.47  0.88   0.93   0.96 [1.00]        0.98               right items, tracks
+noisy attn s0           induction head's value map blind  0.88    0.19    0.10  -0.06    off   0.00   off   0.93   0.72 [1.00]        0.98  right items, frame off the cause
+noisy attn s0     every induction head's value map blind  0.88    0.19    0.10  -0.06    off   0.00   off   0.93   0.01 [1.00]        0.98  right items, frame off the cause
+noisy attn s0                                  untrained  0.08    0.02    0.02  -0.26   0.13   0.26  0.13   0.14   0.00 [1.00]        0.97           diffuse, does not track
+noisy attn s0                        no repeat sequences  0.89    0.19    0.10   0.61  -0.84   0.45     –  -0.87  -0.81 [0.91]        0.81       right items, does not track
+noisy attn s0                      alternating sequences  0.89    0.19    0.10   0.28   0.28   0.49     –   0.24   0.43 [1.00]        1.00       right items, does not track
+noisy attn s1                                     intact  0.88    0.17    0.10  -0.25   0.92   0.46  0.90   0.93   0.96 [0.99]        0.98               right items, tracks
+noisy attn s1           induction head's value map blind  0.88    0.17    0.10  -0.25    off   0.00   off   0.93   0.71 [0.99]        0.98  right items, frame off the cause
+noisy attn s1     every induction head's value map blind  0.88    0.17    0.10  -0.25    off   0.00   off   0.93   0.02 [0.99]        0.98  right items, frame off the cause
+noisy attn s1                                  untrained  0.08    0.02    0.02  -0.00   0.14   0.27  0.14   0.14  -0.00 [0.98]        0.95           diffuse, does not track
+noisy attn s1                        no repeat sequences  0.88    0.17    0.10   0.73  -0.60   0.46     –  -0.68  -0.61 [0.90]        0.81       right items, does not track
+noisy attn s1                      alternating sequences  0.88    0.17    0.10   0.10   0.36   0.50     –   0.32   0.40 [1.00]        1.00       right items, does not track
+noisy attn s2                                     intact  0.89    0.18    0.10  -0.05   0.89   0.53  0.85   0.90   0.94 [0.98]        0.97               right items, tracks
+noisy attn s2           induction head's value map blind  0.89    0.18    0.10  -0.05    off   0.00   off   0.90   0.68 [0.98]        0.97  right items, frame off the cause
+noisy attn s2     every induction head's value map blind  0.89    0.18    0.10  -0.05    off   0.00   off   0.90   0.01 [0.98]        0.97  right items, frame off the cause
+noisy attn s2                                  untrained  0.08    0.02    0.02  -0.03   0.13   0.25  0.13   0.13   0.00 [0.96]        0.95           diffuse, does not track
+noisy attn s2                        no repeat sequences  0.89    0.18    0.10   0.75  -0.75   0.47     –  -0.82  -0.79 [0.92]        0.81       right items, does not track
+noisy attn s2                      alternating sequences  0.89    0.18    0.10   0.10   0.37   0.50     –   0.31   0.41 [1.00]        1.00       right items, does not track
+drifting attn s0                                  intact  0.91    0.40    0.08   0.99   0.60   0.46     –   0.58   0.63 [0.67]        0.49               right items, tracks
+drifting attn s0        induction head's value map blind  0.91    0.40    0.08   0.99    off   0.00     –   0.58   0.47 [0.67]        0.49  right items, frame off the cause
+drifting attn s0  every induction head's value map blind  0.91    0.40    0.08   0.99    off   0.00     –   0.58   0.01 [0.67]        0.49  right items, frame off the cause
+drifting attn s0                               untrained  0.08    0.02    0.02   0.14   0.03   0.26     –   0.03  -0.00 [0.66]        0.49           diffuse, does not track
+drifting attn s1                                  intact  0.91    0.39    0.09   0.98   0.54   0.48     –   0.53   0.59 [0.63]        0.49               right items, tracks
+drifting attn s1        induction head's value map blind  0.91    0.39    0.09   0.98    off   0.00     –   0.53   0.43 [0.63]        0.49  right items, frame off the cause
+drifting attn s1  every induction head's value map blind  0.91    0.39    0.09   0.98    off   0.00     –   0.53   0.01 [0.63]        0.49  right items, frame off the cause
+drifting attn s1                               untrained  0.08    0.02    0.02  -0.15   0.03   0.25     –   0.03   0.00 [0.66]        0.45           diffuse, does not track
+drifting attn s2                                  intact  0.90    0.38    0.09   0.98   0.55   0.48     –   0.54   0.64 [0.68]        0.50               right items, tracks
+drifting attn s2        induction head's value map blind  0.90    0.38    0.09   0.98    off   0.00     –   0.54   0.47 [0.68]        0.50  right items, frame off the cause
+drifting attn s2  every induction head's value map blind  0.90    0.38    0.09   0.98    off   0.00     –   0.54   0.01 [0.68]        0.50  right items, frame off the cause
+drifting attn s2                               untrained  0.08    0.02    0.02  -0.10   0.04   0.25     –   0.04   0.00 [0.64]        0.53           diffuse, does not track
+fixed mlp s0                                      intact  0.99    0.14    0.13      —   0.93   0.49  0.86   1.00   1.00 [1.00]        1.00               right items, tracks
+fixed mlp s0            induction head's value map blind  0.99    0.14    0.13      —    off   0.00   off   1.00   0.87 [1.00]        1.00  right items, frame off the cause
+fixed mlp s0      every induction head's value map blind  0.99    0.14    0.13      —    off   0.00   off   1.00   0.03 [1.00]        1.00  right items, frame off the cause
+fixed mlp s0                                   untrained  0.08    0.02    0.02      —   0.12   0.25  0.12   0.13   0.00 [1.00]        1.00           diffuse, does not track
+fixed mlp s0                         no repeat sequences  0.99    0.14    0.13   0.54  -0.44   0.51     –  -0.48  -0.60 [0.91]        0.81       right items, does not track
+fixed mlp s0                       alternating sequences  0.99    0.14    0.13   0.21   0.20   0.52     –   0.15   0.08 [1.00]        1.00       right items, does not track
+noisy mlp s0                                      intact  0.90    0.19    0.10  -0.07   0.90   0.52  0.84   0.91   0.98 [1.00]        0.98               right items, tracks
+noisy mlp s0            induction head's value map blind  0.90    0.19    0.10  -0.07    off   0.00   off   0.91   0.83 [1.00]        0.98  right items, frame off the cause
+noisy mlp s0      every induction head's value map blind  0.90    0.19    0.10  -0.07    off   0.00   off   0.91   0.02 [1.00]        0.98  right items, frame off the cause
+noisy mlp s0                                   untrained  0.08    0.02    0.02  -0.21   0.14   0.26  0.13   0.14   0.00 [1.00]        0.97           diffuse, does not track
+noisy mlp s0                         no repeat sequences  0.91    0.19    0.10   0.60  -0.79   0.54     –  -0.82  -0.91 [0.91]        0.81       right items, does not track
+noisy mlp s0                       alternating sequences  0.91    0.19    0.10   0.13   0.24   0.55     –   0.22   0.37 [1.00]        1.00       right items, does not track
+drifting mlp s0                                   intact  0.94    0.40    0.09   0.99   0.56   0.50     –   0.54   0.62 [0.67]        0.49               right items, tracks
+drifting mlp s0         induction head's value map blind  0.94    0.40    0.09   0.99    off   0.00     –   0.54   0.51 [0.67]        0.49  right items, frame off the cause
+drifting mlp s0   every induction head's value map blind  0.94    0.40    0.09   0.99    off   0.00     –   0.54   0.01 [0.67]        0.49  right items, frame off the cause
+drifting mlp s0                                untrained  0.08    0.02    0.02   0.14   0.03   0.26     –   0.03   0.00 [0.66]        0.49           diffuse, does not track
+
+Value-map surgery: the token-identity subspace (rank) projected out of the value map of the IH ('wv') or of every
+second-layer head with induction score ≥ 0.5 ('wvall'); the largest change of any attention; κ of the network and of
+the IH's decoded held value, intact / wv / wvall; the IH's coverage of the cause, intact / wv / wvall (κ_E2's in brackets).
+network           rank  wvall heads  Δ attention               κ net          κ dec (IH)                                 coverage
+----------------  ----  -----------  -----------  ------------------  ------------------  ---------------------------------------
+fixed attn s0       31      0,1,2,3      0.0e+00  1.00 / 0.93 / 0.04  1.00 / 1.00 / 1.00  0.43 [0.43] / 0.00 [0.03] / 0.00 [0.03]
+fixed attn s1       31      0,1,2,3      0.0e+00  1.00 / 0.85 / 0.09  1.00 / 1.00 / 1.00  0.58 [0.57] / 0.00 [0.04] / 0.00 [0.04]
+fixed attn s2       31      0,1,2,3      0.0e+00  1.00 / 0.86 / 0.02  1.00 / 1.00 / 1.00  0.57 [0.58] / 0.00 [0.04] / 0.00 [0.04]
+noisy attn s0       31      0,1,2,3      0.0e+00  0.96 / 0.72 / 0.01  0.93 / 0.93 / 0.93  0.47 [0.47] / 0.00 [0.03] / 0.00 [0.03]
+noisy attn s1       31      0,1,2,3      0.0e+00  0.96 / 0.71 / 0.02  0.93 / 0.93 / 0.93  0.46 [0.45] / 0.00 [0.03] / 0.00 [0.03]
+noisy attn s2       31      0,1,2,3      0.0e+00  0.94 / 0.68 / 0.01  0.90 / 0.90 / 0.90  0.53 [0.52] / 0.00 [0.03] / 0.00 [0.03]
+drifting attn s0    31      0,1,2,3      0.0e+00  0.63 / 0.47 / 0.01  0.58 / 0.58 / 0.58                       0.46 / 0.00 / 0.00
+drifting attn s1    31      0,1,2,3      0.0e+00  0.59 / 0.43 / 0.01  0.53 / 0.53 / 0.53                       0.48 / 0.00 / 0.00
+drifting attn s2    31      0,1,2,3      0.0e+00  0.64 / 0.47 / 0.01  0.54 / 0.54 / 0.54                       0.48 / 0.00 / 0.00
+fixed mlp s0        31      0,1,2,3      0.0e+00  1.00 / 0.87 / 0.03  1.00 / 1.00 / 1.00  0.49 [0.47] / 0.00 [0.04] / 0.00 [0.04]
+noisy mlp s0        31      0,1,2,3      0.0e+00  0.98 / 0.83 / 0.02  0.91 / 0.91 / 0.91  0.52 [0.53] / 0.00 [0.04] / 0.00 [0.04]
+drifting mlp s0     31      0,1,2,3      0.0e+00  0.62 / 0.51 / 0.01  0.54 / 0.54 / 0.54                       0.50 / 0.00 / 0.00
+
+The shared world (every trigger shares one continuation; each continuation is it with probability 0.3).
+Per network: κ of the network [the optimum]; the test loss at the end of training. Per head: induction score, attention
+on the newest and on other triggers' continuations ('bag'); κ_E and coverage; κ_E2, its coverage, fitted scale and κ
+with that scale; κ of the held value decoded over the trigger's continuations and over every continuation.
+  seed 0, trained: κ net 0.97 [0.99]; test loss 3.043
+  seed 0, untrained: κ net -0.00 [0.99]
+  seed 1, trained: κ net 0.98 [0.99]; test loss 3.043
+  seed 1, untrained: κ net -0.00 [0.99]
+network       head   ind  newest   bag    κ_E  cover   κ_E2  cover2  scale   κ_s  κ dec  κ dec all                     cell
+------------  ----  ----  ------  ----  -----  -----  -----  ------  -----  ----  -----  ---------  -----------------------
+s0 trained     0.0  0.13    0.03  0.61   0.79   0.46   0.79    0.46   0.74  0.80   0.21       0.78          diffuse, tracks
+s0 trained     0.1  0.14    0.03  0.62   0.86   0.53   0.86    0.53   0.79  0.86   0.23       0.83          diffuse, tracks
+s0 trained     0.2  0.14    0.03  0.64   0.85   0.49   0.85    0.49   0.81  0.86   0.23       0.84          diffuse, tracks
+s0 trained     0.3  0.14    0.03  0.62   0.84   0.49   0.84    0.49   0.77  0.85   0.22       0.83          diffuse, tracks
+s0 trained     1.0  0.14    0.04  0.63  -4.39   0.51  -2.32    0.32   2.17  0.71   0.38      -1.94  diffuse, does not track
+s0 trained     1.1  0.13    0.04  0.60  -4.08   0.53  -2.05    0.33   2.09  0.70   0.36      -1.24  diffuse, does not track
+s0 trained     1.2  0.15    0.05  0.68  -4.91   0.41  -2.04    0.29   2.21  0.76   0.45      -1.90  diffuse, does not track
+s0 trained     1.3  0.13    0.04  0.59  -4.21   0.45  -2.12    0.28   2.08  0.69   0.31      -1.25  diffuse, does not track
+s0 untrained   0.0  0.08    0.02  0.35   0.62   0.26   0.61    0.26   0.40  0.87   0.12       0.63          diffuse, tracks
+s0 untrained   0.1  0.08    0.02  0.34   0.64   0.24   0.64    0.23   0.42  0.89   0.13       0.65          diffuse, tracks
+s0 untrained   0.2  0.08    0.02  0.35   0.62   0.24   0.62    0.24   0.40  0.90   0.12       0.63          diffuse, tracks
+s0 untrained   0.3  0.08    0.02  0.34   0.62   0.24   0.62    0.24   0.40  0.89   0.12       0.63          diffuse, tracks
+s0 untrained   1.0  0.08    0.02  0.34   0.63   0.24   0.64    0.24   0.42  0.87   0.12       0.65          diffuse, tracks
+s0 untrained   1.1  0.08    0.02  0.34   0.61   0.23   0.62    0.23   0.41  0.88   0.12       0.63          diffuse, tracks
+s0 untrained   1.2  0.08    0.02  0.34   0.60   0.24   0.62    0.24   0.40  0.88   0.12       0.63          diffuse, tracks
+s0 untrained   1.3  0.08    0.02  0.35   0.61   0.26   0.63    0.26   0.41  0.86   0.13       0.64          diffuse, tracks
+s1 trained     0.0  0.12    0.03  0.54   0.80   0.44   0.80    0.44   0.71  0.82   0.18       0.77          diffuse, tracks
+s1 trained     0.1  0.14    0.03  0.65   0.85   0.46   0.86    0.46   0.82  0.86   0.20       0.83          diffuse, tracks
+s1 trained     0.2  0.13    0.03  0.60   0.86   0.53   0.86    0.52   0.77  0.88   0.20       0.83          diffuse, tracks
+s1 trained     0.3  0.13    0.03  0.59   0.84   0.46   0.84    0.46   0.73  0.86   0.19       0.81          diffuse, tracks
+s1 trained     1.0  0.14    0.05  0.61  -5.95   0.51  -1.70    0.37   2.15  0.77   0.35      -1.94  diffuse, does not track
+s1 trained     1.1  0.16    0.06  0.69  -6.52   0.50  -1.76    0.37   2.29  0.83   0.34      -2.78  diffuse, does not track
+s1 trained     1.2  0.15    0.05  0.67  -6.51   0.47  -1.68    0.35   2.19  0.79   0.37      -2.23  diffuse, does not track
+s1 trained     1.3  0.16    0.06  0.73  -6.81   0.52  -1.54    0.42   2.20  0.82   0.38      -2.87  diffuse, does not track
+s1 untrained   0.0  0.07    0.02  0.34   0.61   0.26   0.61    0.26   0.39  0.88   0.13       0.63          diffuse, tracks
+s1 untrained   0.1  0.08    0.02  0.35   0.63   0.24   0.63    0.24   0.41  0.88   0.13       0.64          diffuse, tracks
+s1 untrained   0.2  0.08    0.02  0.34   0.63   0.28   0.63    0.28   0.41  0.87   0.13       0.63          diffuse, tracks
+s1 untrained   0.3  0.08    0.02  0.34   0.64   0.25   0.63    0.25   0.41  0.89   0.13       0.64          diffuse, tracks
+s1 untrained   1.0  0.08    0.02  0.34   0.63   0.26   0.63    0.26   0.42  0.86   0.13       0.64          diffuse, tracks
+s1 untrained   1.1  0.08    0.02  0.35   0.66   0.28   0.66    0.28   0.44  0.89   0.14       0.66          diffuse, tracks
+s1 untrained   1.2  0.08    0.02  0.35   0.62   0.24   0.63    0.25   0.41  0.88   0.13       0.64          diffuse, tracks
+s1 untrained   1.3  0.08    0.02  0.34   0.61   0.26   0.62    0.26   0.41  0.86   0.12       0.62          diffuse, tracks
+
+Every head, intact, on its own rule (trained and untrained): induction score / κ_E (off: coverage < 0.1) / coverage.
+  fixed attn s0 trained:
+    0.0 0.06/0.12/0.32  0.1 0.09/0.17/0.33  0.2 0.07/0.13/0.30  0.3 0.16/0.17/0.31
+    1.0 1.00/0.96/0.50  1.1 0.99/0.95/0.45  1.2 1.00/0.95/0.43  1.3 0.99/0.96/0.47
+  fixed attn s0 untrained:
+    0.0 0.08/0.13/0.25  0.1 0.08/0.13/0.23  0.2 0.08/0.13/0.26  0.3 0.08/0.13/0.25
+    1.0 0.08/0.13/0.25  1.1 0.07/0.13/0.22  1.2 0.08/0.13/0.24  1.3 0.08/0.13/0.27
+  fixed attn s1 trained:
+    0.0 0.05/0.10/0.34  0.1 0.15/0.11/0.30  0.2 0.09/0.13/0.39  0.3 0.10/0.20/0.34
+    1.0 0.97/0.94/0.41  1.1 0.98/0.96/0.50  1.2 0.99/0.96/0.58  1.3 0.97/0.93/0.36
+  fixed attn s1 untrained:
+    0.0 0.07/0.12/0.25  0.1 0.08/0.13/0.24  0.2 0.07/0.12/0.27  0.3 0.08/0.12/0.26
+    1.0 0.07/0.12/0.25  1.1 0.08/0.13/0.25  1.2 0.08/0.13/0.24  1.3 0.08/0.13/0.25
+  fixed attn s2 trained:
+    0.0 0.09/0.20/0.33  0.1 0.03/0.05/0.26  0.2 0.16/0.15/0.27  0.3 0.06/0.11/0.34
+    1.0 1.00/0.96/0.57  1.1 0.99/0.95/0.44  1.2 0.99/0.94/0.45  1.3 0.99/0.93/0.42
+  fixed attn s2 untrained:
+    0.0 0.08/0.13/0.26  0.1 0.07/0.13/0.24  0.2 0.07/0.13/0.23  0.3 0.08/0.13/0.26
+    1.0 0.08/0.12/0.28  1.1 0.08/0.13/0.25  1.2 0.08/0.13/0.25  1.3 0.07/0.13/0.28
+  noisy attn s0 trained:
+    0.0 0.08/0.12/0.31  0.1 0.10/0.16/0.35  0.2 0.09/0.18/0.32  0.3 0.14/0.10/0.19
+    1.0 0.88/0.92/0.47  1.1 0.87/0.92/0.47  1.2 0.85/0.91/0.39  1.3 0.88/0.91/0.46
+  noisy attn s0 untrained:
+    0.0 0.08/0.13/0.27  0.1 0.08/0.13/0.23  0.2 0.08/0.14/0.25  0.3 0.08/0.14/0.24
+    1.0 0.08/0.13/0.24  1.1 0.08/0.13/0.23  1.2 0.08/0.13/0.24  1.3 0.08/0.13/0.26
+  noisy attn s1 trained:
+    0.0 0.07/0.13/0.31  0.1 0.13/0.15/0.26  0.2 0.07/0.13/0.38  0.3 0.08/0.17/0.32
+    1.0 0.88/0.92/0.46  1.1 0.87/0.91/0.44  1.2 0.87/0.92/0.46  1.3 0.86/0.92/0.42
+  noisy attn s1 untrained:
+    0.0 0.07/0.13/0.26  0.1 0.08/0.14/0.24  0.2 0.08/0.13/0.28  0.3 0.07/0.13/0.25
+    1.0 0.07/0.13/0.26  1.1 0.08/0.14/0.27  1.2 0.08/0.13/0.26  1.3 0.08/0.14/0.26
+  noisy attn s2 trained:
+    0.0 0.09/0.19/0.33  0.1 0.07/0.14/0.32  0.2 0.14/0.15/0.22  0.3 0.08/0.16/0.35
+    1.0 0.86/0.89/0.46  1.1 0.89/0.89/0.53  1.2 0.87/0.89/0.46  1.3 0.85/0.88/0.45
+  noisy attn s2 untrained:
+    0.0 0.08/0.13/0.26  0.1 0.07/0.12/0.24  0.2 0.07/0.13/0.24  0.3 0.08/0.13/0.26
+    1.0 0.08/0.12/0.27  1.1 0.08/0.13/0.25  1.2 0.08/0.12/0.25  1.3 0.07/0.12/0.28
+  drifting attn s0 trained:
+    0.0 0.15/0.03/0.24  0.1 0.11/0.07/0.29  0.2 0.07/0.04/0.37  0.3 0.08/0.05/0.32
+    1.0 0.91/0.60/0.46  1.1 0.91/0.62/0.47  1.2 0.89/0.59/0.43  1.3 0.91/0.59/0.49
+  drifting attn s0 untrained:
+    0.0 0.08/0.03/0.26  0.1 0.08/0.03/0.23  0.2 0.08/0.03/0.24  0.3 0.08/0.03/0.25
+    1.0 0.08/0.03/0.25  1.1 0.08/0.03/0.23  1.2 0.08/0.03/0.24  1.3 0.08/0.03/0.26
+  drifting attn s1 trained:
+    0.0 0.08/0.05/0.34  0.1 0.14/0.02/0.31  0.2 0.07/0.05/0.39  0.3 0.08/0.05/0.30
+    1.0 0.91/0.57/0.49  1.1 0.91/0.54/0.48  1.2 0.90/0.57/0.42  1.3 0.91/0.56/0.47
+  drifting attn s1 untrained:
+    0.0 0.07/0.03/0.27  0.1 0.08/0.03/0.24  0.2 0.08/0.03/0.25  0.3 0.08/0.03/0.25
+    1.0 0.07/0.03/0.25  1.1 0.08/0.03/0.24  1.2 0.08/0.03/0.25  1.3 0.08/0.03/0.26
+  drifting attn s2 trained:
+    0.0 0.09/0.06/0.37  0.1 0.09/0.06/0.28  0.2 0.10/0.05/0.34  0.3 0.11/0.04/0.30
+    1.0 0.89/0.54/0.50  1.1 0.90/0.55/0.48  1.2 0.89/0.57/0.42  1.3 0.88/0.58/0.46
+  drifting attn s2 untrained:
+    0.0 0.08/0.04/0.26  0.1 0.07/0.03/0.25  0.2 0.08/0.03/0.24  0.3 0.08/0.04/0.27
+    1.0 0.08/0.03/0.25  1.1 0.08/0.04/0.25  1.2 0.07/0.03/0.25  1.3 0.08/0.03/0.29
+  fixed mlp s0 trained:
+    0.0 0.07/0.15/0.34  0.1 0.14/0.18/0.38  0.2 0.09/0.17/0.36  0.3 0.11/0.20/0.41
+    1.0 0.98/0.93/0.50  1.1 0.99/0.93/0.45  1.2 0.99/0.93/0.49  1.3 0.98/0.93/0.45
+  fixed mlp s0 untrained:
+    0.0 0.08/0.13/0.25  0.1 0.08/0.13/0.23  0.2 0.08/0.13/0.26  0.3 0.08/0.13/0.25
+    1.0 0.08/0.12/0.26  1.1 0.08/0.12/0.25  1.2 0.08/0.13/0.26  1.3 0.08/0.13/0.24
+  noisy mlp s0 trained:
+    0.0 0.07/0.12/0.33  0.1 0.14/0.14/0.26  0.2 0.09/0.17/0.33  0.3 0.08/0.17/0.35
+    1.0 0.90/0.90/0.52  1.1 0.90/0.91/0.53  1.2 0.90/0.91/0.50  1.3 0.83/0.89/0.53
+  noisy mlp s0 untrained:
+    0.0 0.08/0.13/0.27  0.1 0.08/0.13/0.23  0.2 0.08/0.14/0.25  0.3 0.08/0.14/0.24
+    1.0 0.08/0.13/0.26  1.1 0.08/0.14/0.26  1.2 0.07/0.13/0.25  1.3 0.07/0.13/0.24
+  drifting mlp s0 trained:
+    0.0 0.08/0.06/0.35  0.1 0.10/0.05/0.35  0.2 0.08/0.05/0.38  0.3 0.14/0.04/0.30
+    1.0 0.93/0.58/0.55  1.1 0.94/0.56/0.50  1.2 0.92/0.56/0.53  1.3 0.92/0.51/0.56
+  drifting mlp s0 untrained:
+    0.0 0.08/0.03/0.26  0.1 0.08/0.03/0.23  0.2 0.08/0.03/0.24  0.3 0.08/0.03/0.25
+    1.0 0.08/0.03/0.26  1.1 0.08/0.03/0.26  1.2 0.08/0.03/0.26  1.3 0.07/0.03/0.25

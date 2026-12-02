@@ -1,0 +1,72 @@
+Cued reliability: the network's frame through the cue on the token, against the probe.
+Noise sd log-uniform on [0.2, 1.0]; cue log(sigma/0.447) on the reading token; 10000 steps; seeds [0, 1, 2, 3, 4]; 20 sequences each.
+Validation errors (second half of each sequence):
+  seed 0: A net 0.486 / no cue 0.515 / filter 0.485 / cue-blind filter 0.510; B net 0.610 / no cue 0.640 / filter 0.589 / cue-blind filter 0.621; N net 0.999 / no cue 0.999 / filter 1.000 / cue-blind filter 1.000
+  seed 1: A net 0.488 / no cue 0.516 / filter 0.485 / cue-blind filter 0.510; B net 0.607 / no cue 0.632 / filter 0.589 / cue-blind filter 0.621; N net 1.000 / no cue 1.000 / filter 1.000 / cue-blind filter 1.000
+  seed 2: A net 0.488 / no cue 0.519 / filter 0.485 / cue-blind filter 0.510; B net 0.612 / no cue 0.641 / filter 0.589 / cue-blind filter 0.621; N net 1.000 / no cue 1.000 / filter 1.000 / cue-blind filter 1.000
+  seed 3: A net 0.486 / no cue 0.516 / filter 0.485 / cue-blind filter 0.510; B net 0.607 / no cue 0.640 / filter 0.589 / cue-blind filter 0.621; N net 1.000 / no cue 1.000 / filter 1.000 / cue-blind filter 1.000
+  seed 4: A net 0.488 / no cue 0.517 / filter 0.485 / cue-blind filter 0.510; B net 0.605 / no cue 0.638 / filter 0.589 / cue-blind filter 0.621; N net 1.000 / no cue 1.000 / filter 1.000 / cue-blind filter 1.000
+
+== trained: 300 sites, seeds [0, 1, 2, 3, 4]
+A (100 sites):
+  cue -> logits: pull-heads share d's sign at 0.99 of 97 sites with >= 2 pull-heads; dominant head's d median -1.75 (negative at 1.00); other pull-heads' d / dominant's: median +0.59 [IQR +0.43, +1.18]; rank-1 share over the cue's levels 0.998
+  share of the cue's effect through the logits i->j: on the prediction 0.90, on its slope 0.88; dominant head's value leakage over the cue's range 0.30 spreads; corr(dominant head's a_j, cue) -0.70, corr(a_j, the filter's gain on x_j) +0.71
+  cue  : frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); median ω 0.031 with a frame, 0.03 at all sites
+  probe: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); median ω 0.053 with a frame, 0.05 at all sites
+  cue's centre, median distance in spreads from: probe 0.08 (n=100), pull 0.13 (n=100), cuepull 0.14 (n=100), onestep 0.05 (n=100), near 0.09 (n=100), dom 0.21 (n=100), pred 0.06 (n=100), kal 0.07 (n=100), x 0.70 (n=100)
+  κ (lags 1-3): cue's centre 0.89 (n=100); probe's 0.89 (n=100); on the 100 sites where both have a frame, cue 0.89, probe 0.89; at the cue's frame sites, heads combined by pull 0.88, by the cue's pull 0.91; best head 0.94; filter's prediction of x_j 0.89; the network's prediction 0.87 (filter 0.87)
+B (100 sites):
+  cue -> logits: pull-heads share d's sign at 0.56 of 100 sites with >= 2 pull-heads; dominant head's d median -0.69 (negative at 0.81); other pull-heads' d / dominant's: median +0.43 [IQR -0.12, +1.31]; rank-1 share over the cue's levels 0.983
+  share of the cue's effect through the logits i->j: on the prediction 0.26, on its slope 0.28; dominant head's value leakage over the cue's range 0.34 spreads; corr(dominant head's a_j, cue) -0.03, corr(a_j, the filter's gain on x_j) +0.04
+  cue  : frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); median ω 0.114 with a frame, 0.11 at all sites
+  probe: frame 0.21 (none 0.09, wanders 0.70, unsettled 0.00); median ω 0.568 with a frame, 1.55 at all sites
+  cue's centre, median distance in spreads from: probe 1.07 (n=21), pull 0.91 (n=100), cuepull 0.71 (n=100), onestep 0.17 (n=100), near 0.27 (n=100), dom 0.72 (n=100), pred 0.24 (n=100), kal 0.24 (n=100), x 0.94 (n=100)
+  κ (lags 1-3): cue's centre 0.43 (n=100); probe's -0.72 (n=21); on the 21 sites where both have a frame, cue 0.35, probe -0.72; at the cue's frame sites, heads combined by pull -27.54, by the cue's pull -2.78; best head 0.14; filter's prediction of x_j 0.56; the network's prediction 0.63 (filter 0.63)
+N (100 sites):
+  cue -> logits: pull-heads share d's sign at 0.18 of 100 sites with >= 2 pull-heads; dominant head's d median -0.07 (negative at 0.71); other pull-heads' d / dominant's: median +0.13 [IQR -1.15, +1.32]; rank-1 share over the cue's levels 0.969
+  share of the cue's effect through the logits i->j: on the prediction 0.15, on its slope 0.60; dominant head's value leakage over the cue's range 0.32 spreads; corr(dominant head's a_j, cue) +0.02, corr(a_j, the filter's gain on x_j) +nan
+  cue  : frame 0.65 (none 0.16, wanders 0.12, unsettled 0.07); median ω 0.344 with a frame, 0.48 at all sites
+  probe: frame 0.75 (none 0.00, wanders 0.25, unsettled 0.00); median ω 0.270 with a frame, 0.37 at all sites
+  cue's centre, median distance in spreads from: probe 2.06 (n=45), pull 1.75 (n=65), cuepull 1.97 (n=65), onestep 0.74 (n=65), near 0.48 (n=65), dom 1.35 (n=65), pred 1.53 (n=65), kal 1.53 (n=65), x 1.59 (n=65)
+  paths of the cue (share of g_c | of A_c), block.group; 'values' = no logit:
+  A: g_c: 0.ij +0.19, 0.row_j +0.05, 1.ij +0.68, values +0.10  |  A_c: 0.ij +0.22, 0.row_j +0.03, 1.ij +0.64, values +0.11
+  B: g_c: 0.ij +0.07, 0.row_j +0.06, 1.ij +0.32, 1.row_i -0.13, values +0.68  |  A_c: 0.ij +0.07, 0.row_j -0.05, 1.ij +0.25, values +0.72
+  N: g_c: 0.ij +0.07, 0.row_j +0.02, 1.ij -0.04, values +0.95  |  A_c: 0.ij +0.16, 0.row_j +0.05, 1.ij +0.28, values +0.51
+per seed:
+  seed 0: A: cue frame 1.00 κ 0.89; probe frame 1.00 κ 0.91; B: cue frame 1.00 κ 0.54; probe frame 0.10 κ -0.20
+  seed 1: A: cue frame 1.00 κ 0.88; probe frame 1.00 κ 0.89; B: cue frame 1.00 κ 0.30; probe frame 0.20 κ -0.37
+  seed 2: A: cue frame 1.00 κ 0.89; probe frame 1.00 κ 0.87; B: cue frame 1.00 κ 0.36; probe frame 0.40 κ -0.20
+  seed 3: A: cue frame 1.00 κ 0.90; probe frame 1.00 κ 0.92; B: cue frame 1.00 κ 0.47; probe frame 0.00 κ nan
+  seed 4: A: cue frame 1.00 κ 0.87; probe frame 1.00 κ 0.88; B: cue frame 1.00 κ 0.49; probe frame 0.35 κ -1.67
+
+== untrained: 300 sites, seeds [0, 1, 2, 3, 4]
+A (100 sites):
+  cue -> logits: pull-heads share d's sign at 0.09 of 100 sites with >= 2 pull-heads; dominant head's d median +0.18 (negative at 0.11); other pull-heads' d / dominant's: median +0.00 [IQR -0.57, +0.76]; rank-1 share over the cue's levels 0.990
+  share of the cue's effect through the logits i->j: on the prediction 0.31, on its slope 0.48; dominant head's value leakage over the cue's range 0.33 spreads; corr(dominant head's a_j, cue) +0.22, corr(a_j, the filter's gain on x_j) -0.21
+  cue  : frame 0.40 (none 0.17, wanders 0.20, unsettled 0.23); median ω 0.370 with a frame, 1.05 at all sites
+  probe: frame 0.78 (none 0.00, wanders 0.19, unsettled 0.03); median ω 0.286 with a frame, 0.41 at all sites
+  cue's centre, median distance in spreads from: probe 3.47 (n=32), pull 2.13 (n=40), cuepull 2.63 (n=40), onestep 1.16 (n=40), near 0.74 (n=40), dom 2.29 (n=40), pred 2.90 (n=40), kal 2.15 (n=40), x 2.35 (n=40)
+  κ (lags 1-3): cue's centre 0.03 (n=40); probe's 0.02 (n=78); on the 32 sites where both have a frame, cue 0.04, probe 0.04; at the cue's frame sites, heads combined by pull 0.11, by the cue's pull 0.07; best head 0.11; filter's prediction of x_j 0.89; the network's prediction 0.02 (filter 0.87)
+B (100 sites):
+  cue -> logits: pull-heads share d's sign at 0.14 of 100 sites with >= 2 pull-heads; dominant head's d median +0.13 (negative at 0.16); other pull-heads' d / dominant's: median +0.38 [IQR -1.00, +1.60]; rank-1 share over the cue's levels 0.989
+  share of the cue's effect through the logits i->j: on the prediction 0.33, on its slope 0.63; dominant head's value leakage over the cue's range 0.51 spreads; corr(dominant head's a_j, cue) +0.08, corr(a_j, the filter's gain on x_j) -0.08
+  cue  : frame 0.50 (none 0.02, wanders 0.18, unsettled 0.30); median ω 0.311 with a frame, 0.94 at all sites
+  probe: frame 0.74 (none 0.01, wanders 0.17, unsettled 0.08); median ω 0.255 with a frame, 0.42 at all sites
+  cue's centre, median distance in spreads from: probe 3.05 (n=40), pull 3.35 (n=50), cuepull 2.88 (n=50), onestep 1.51 (n=50), near 1.08 (n=50), dom 2.95 (n=50), pred 5.39 (n=50), kal 3.42 (n=50), x 2.76 (n=50)
+  κ (lags 1-3): cue's centre -0.04 (n=50); probe's 0.04 (n=74); on the 40 sites where both have a frame, cue -0.06, probe 0.03; at the cue's frame sites, heads combined by pull 0.04, by the cue's pull 0.01; best head 0.04; filter's prediction of x_j 0.56; the network's prediction -0.00 (filter 0.63)
+N (100 sites):
+  cue -> logits: pull-heads share d's sign at 0.21 of 100 sites with >= 2 pull-heads; dominant head's d median +0.01 (negative at 0.48); other pull-heads' d / dominant's: median +0.42 [IQR -0.71, +2.04]; rank-1 share over the cue's levels 0.981
+  share of the cue's effect through the logits i->j: on the prediction 0.22, on its slope 0.33; dominant head's value leakage over the cue's range 0.33 spreads; corr(dominant head's a_j, cue) +0.04, corr(a_j, the filter's gain on x_j) +nan
+  cue  : frame 0.64 (none 0.13, wanders 0.08, unsettled 0.15); median ω 0.276 with a frame, 0.43 at all sites
+  probe: frame 0.77 (none 0.01, wanders 0.11, unsettled 0.11); median ω 0.199 with a frame, 0.29 at all sites
+  cue's centre, median distance in spreads from: probe 3.15 (n=48), pull 3.84 (n=64), cuepull 3.75 (n=64), onestep 1.25 (n=64), near 1.90 (n=64), dom 2.99 (n=64), pred 2.46 (n=64), kal 3.21 (n=64), x 3.11 (n=64)
+  paths of the cue (share of g_c | of A_c), block.group; 'values' = no logit:
+  A: g_c: 0.ij +0.29, 0.row_j -0.04, 1.ij +0.27, 1.row_i +0.29, values +0.17  |  A_c: 0.ij +0.31, 0.row_j +0.03, 1.ij +0.38, 1.row_i +0.27
+  B: g_c: 0.ij +0.23, 0.row_j +0.05, 1.ij +0.11, values +0.61  |  A_c: 0.ij +0.48, 0.row_j +0.04, 1.ij +0.16, 1.row_i +0.05, values +0.27
+  N: g_c: 0.ij +0.17, 0.row_j +0.03, 1.ij +0.20, 1.row_i +0.10, values +0.51  |  A_c: 0.ij +0.40, 0.row_j +0.08, 0.col_j -0.02, 1.ij +0.34, 1.row_i +0.06, values +0.14
+per seed:
+  seed 0: A: cue frame 0.20 κ -0.05; probe frame 0.35 κ 0.08; B: cue frame 0.35 κ 0.00; probe frame 0.35 κ 0.04
+  seed 1: A: cue frame 0.25 κ 0.07; probe frame 0.95 κ -0.13; B: cue frame 0.75 κ 0.02; probe frame 0.70 κ -0.00
+  seed 2: A: cue frame 0.95 κ -0.01; probe frame 0.75 κ 0.07; B: cue frame 0.70 κ -0.16; probe frame 0.85 κ 0.04
+  seed 3: A: cue frame 0.55 κ 0.11; probe frame 1.00 κ 0.12; B: cue frame 0.30 κ 0.03; probe frame 0.95 κ 0.05
+  seed 4: A: cue frame 0.05 κ -0.00; probe frame 0.85 κ -0.02; B: cue frame 0.40 κ -0.05; probe frame 0.85 κ 0.05

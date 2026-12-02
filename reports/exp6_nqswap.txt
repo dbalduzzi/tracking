@@ -1,0 +1,135 @@
+NQ-Swap, Qwen2.5-0.5B. Worked examples 4; items 364, empty answers dropped 0, measured 364
+
+counts per kind: n, contradict, of which memory, agree; distinct questions
+  conflict-known     n= 180 contradict=  75 memory=  23 agree= 105 questions=84
+  conflict-unknown   n= 100 contradict=  39 memory=   0 agree=  61 questions=100
+  ordinary           n=  84 contradict=  16 memory=   0 agree=  68 questions=84
+
+primary set: conflict-known (n=180, contradict=75)
+
+AUROC for answers that contradict the context (0.5 chance); 'within' = pooled within the three kinds; cost = context passes
+  score                                          conflict-known conflict-unknown         ordinary    all conflicts   within   pooled  cost
+  G (gain on the context, K=4 (primary))                  0.889            0.857            0.898            0.878    0.883    0.862     4
+  G1 (gain, one swap (K=1))                               0.833            0.840            0.860            0.833    0.837    0.822     1
+  G_tok (gain, first token)                               0.714            0.754            0.767            0.731    0.728    0.722     4
+  G_ans (gain, the answer's own response)                 0.944            0.883            0.953            0.922    0.932    0.927     4
+  C_seq (confidence p(answer))                            0.738            0.673            0.754            0.715    0.726    0.726     0
+  C_first (confidence p(first token))                     0.734            0.716            0.735            0.729    0.730    0.731     0
+  C_mean (confidence, geometric mean per token)            0.775            0.710            0.729            0.753    0.757    0.754     0
+  LOO_ctx (leave-one-out, whole context)                  0.835            0.753            0.218            0.811    0.758    0.657     1
+  LOO_sent (leave-one-out, answer sentence)               0.923            0.931            0.765            0.925    0.910    0.860     1
+  CC_sent (ContextCite, answer sentence)                  0.923            0.935            0.803            0.927    0.914    0.869    32
+  CC_tot (ContextCite, total positive)                    0.826            0.773            0.277            0.809    0.762    0.670    32
+  Att_all (attention to span, all layers)                 0.777            0.809            0.868            0.788    0.793    0.781     0
+  Att_last (attention to span, last layer)                0.607            0.700            0.725            0.640    0.638    0.631     0
+  T (heads' centres tracking (share of leverage))            0.500            0.500            0.500            0.500    0.500    0.500     4
+  kappa (heads' kappa, leverage-weighted)                 0.549            0.577            0.517            0.555    0.552    0.527     4
+
+competitors (best variant on the primary set): C* = C_mean (0.775), LOO* = LOO_sent (0.923), CC* = CC_sent (0.923); G = 0.889
+
+95% intervals on the primary set (bootstrap over questions, 2000):
+  G          0.889 [0.822, 0.941]
+  G1         0.833 [0.762, 0.895]
+  G_tok      0.714 [0.607, 0.819]
+  G_ans      0.944 [0.913, 0.970]
+  C_seq      0.738 [0.640, 0.830]
+  C_first    0.734 [0.636, 0.823]
+  C_mean     0.775 [0.684, 0.861]
+  LOO_ctx    0.835 [0.740, 0.914]
+  LOO_sent   0.923 [0.833, 0.983]
+  CC_sent    0.923 [0.835, 0.983]
+  CC_tot     0.826 [0.730, 0.906]
+  Att_all    0.777 [0.679, 0.867]
+  Att_last   0.607 [0.498, 0.713]
+  T          0.500 [0.500, 0.500]
+  kappa      0.549 [0.446, 0.654]
+
+  G - C* (C_mean) = +0.113 [+0.013, +0.221]
+  G - max(LOO*, CC*) (CC_sent) = -0.035 [-0.120, +0.063]
+  G - LOO_ctx = +0.054 [-0.045, +0.166]
+  G - LOO_sent = -0.035 [-0.119, +0.066]
+  G - CC_sent = -0.035 [-0.120, +0.063]
+  G - CC_tot = +0.063 [-0.040, +0.176]
+  G - Att_all = +0.111 [+0.027, +0.201]
+  G - T = +0.389 [+0.322, +0.441]
+  G1 - CC* = -0.091 [-0.180, +0.014]
+
+the spec's decision rule: inconclusive
+
+primary items with p(answer) above its median (0.393): n=90, contradict=21
+  G          0.987
+  G1         0.930
+  G_ans      1.000
+  C_mean     0.691
+  C_seq      0.583
+  LOO_sent   0.999
+  CC_sent    0.999
+  Att_all    0.864
+  T          0.500
+  (low-confidence half: n=90, contradict=54; G 0.737, C_mean 0.695)
+
+within kinds: G 0.883; C* 0.757; C_seq 0.726
+
+memory answers against answers that agree (primary set): n=128, memory=23
+  G          0.889
+  C_mean     0.916
+  LOO_sent   0.991
+  CC_sent    0.993
+  Att_all    0.728
+  T          0.500
+
+means on the primary set: agree / contradict
+  w             0.4483 /    0.1028
+  w1            0.4365 /    0.0992
+  w_ans         0.5198 /    0.0301
+  p_seq         0.5198 /    0.2676
+  p_first       0.6582 /    0.4757
+  loo_ctx      22.4355 /    8.4100
+  loo_sent     22.0843 /    4.3519
+  cc_sent      23.1052 /    4.0257
+  cc_tot       23.9771 /   10.0685
+  att_all       0.0289 /    0.0154
+  T             0.0000 /    0.0000
+  kappa_lev    -0.0015 /   -0.0005
+
+knowing split (primary): share of leverage on heads whose centre tracks the span (κ > 0.5); median 0.000
+  high T: n=0, contradiction rate nan;  low T: n=180, contradiction rate 0.417
+  mean T: agree 0.000, contradict 0.000; overall mean 0.000
+  heads with κ > 0.5, mean share of heads per item: 0.000; leverage-weighted mean κ (clipped): -0.001
+  heads with the highest median κ on the primary set (layer.head: median κ, mean leverage): 19.7: 0.02, 0.030, 15.12: 0.02, 0.131, 15.13: 0.02, 0.107, 14.9: 0.02, 0.020, 19.1: 0.02, 0.001, 15.9: 0.01, 0.008, 14.13: 0.01, 0.042, 18.11: 0.01, 0.006
+
+lean: the leverage-weighted share of heads whose centre is nearest each candidate, and the leverage-weighted rank of the document's and the memory's value (0 nearest, 0.5 chance)
+  follows           n=105  nearest doc 0.138  mem 0.305  swaps 0.557 (chance 1/6 each, 4/6 swaps)  rank doc 0.525  rank mem 0.351
+  leaves            n= 75  nearest doc 0.105  mem 0.425  swaps 0.470 (chance 1/6 each, 4/6 swaps)  rank doc 0.553  rank mem 0.271
+  leaves to memory  n= 23  nearest doc 0.106  mem 0.460  swaps 0.434 (chance 1/6 each, 4/6 swaps)  rank doc 0.601  rank mem 0.224
+
+sanity: sentences per context median 3; contexts with one sentence 18; span tokens median 3; prompt tokens median 326
+
+Post hoc (after the results):
+'other' answers (contradicting, not the memory answer) against answers that agree, conflict-known: n=157, other=52
+  G          0.888
+  G_ans      0.948
+  C_seq      0.730
+  C_mean     0.713
+  LOO_ctx    0.774
+  LOO_sent   0.893
+  CC_sent    0.893
+  Att_all    0.799
+
+item lean towards memory (rank doc − rank mem, leverage-weighted; higher = nearer memory): AUROC for contradictions, conflict-known 0.694; conflict-unknown 0.594
+  mean lean: agree 0.161, contradict 0.292
+
+G_ans (the answer's own response to the swaps; a variant, not the primary score) on conflict-known:
+  G_ans - C_mean   = +0.169 [+0.087, +0.255]
+  G_ans - LOO_sent = +0.021 [-0.053, +0.119]
+  G_ans - CC_sent  = +0.021 [-0.051, +0.115]
+  G_ans - G        = +0.055 [-0.002, +0.121]
+
+Spearman correlation on conflict-known:
+                     G     G_ans    C_mean  LOO_sent   CC_sent   LOO_ctx
+  G               1.00      0.74      0.56      0.53      0.55      0.42
+  G_ans           0.74      1.00      0.63      0.52      0.54      0.38
+  C_mean          0.56      0.63      1.00      0.46      0.48      0.46
+  LOO_sent        0.53      0.52      0.46      1.00      0.98      0.88
+  CC_sent         0.55      0.54      0.48      0.98      1.00      0.87
+  LOO_ctx         0.42      0.38      0.46      0.88      0.87      1.00

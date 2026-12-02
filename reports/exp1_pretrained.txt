@@ -1,0 +1,123 @@
+pythia-70m-deduped: the IH (layer, head), its induction score and gain; κ of its centre through its value
+map (κ_E2, coverage; κ with the input's response from its word swapped in the unchanged sequence) / of its held
+value decoded from attention [the optimal held value] per rule; the largest
+relative deviation from the mixing form; the logits' largest move with μ when the head's output is set to its
+held value; the tap's logit error.
+       step0  gain 0.012  dev 2.9e-07  at H 3.6e-06  tap 0.0e+00  stable [2, 6] 0.08 κ_E2 0.14 (0.13; 0.13) / 0.14 [1.00] | noisy [1, 6] 0.07 κ_E2 0.12 (0.13; 0.11) / 0.11 [0.94] | drift [2, 2] 0.08 κ_E2 0.03 (0.13; 0.03) / 0.03 [0.53]
+      step64  gain 0.013  dev 3.4e-07  at H 2.4e-06  tap 0.0e+00  stable [2, 7] 0.08 κ_E2 0.13 (0.13; 0.12) / 0.13 [1.00] | noisy [1, 6] 0.07 κ_E2 0.12 (0.13; 0.11) / 0.11 [0.94] | drift [4, 7] 0.07 κ_E2 0.04 (0.13; 0.04) / 0.04 [0.53]
+     step128  gain 0.007  dev 3.2e-07  at H 3.1e-06  tap 0.0e+00  stable [5, 5] 0.08 κ_E2 0.15 (0.13; 0.13) / 0.13 [1.00] | noisy [4, 5] 0.08 κ_E2 0.11 (0.12; 0.08) / 0.09 [0.94] | drift [2, 2] 0.07 κ_E2 0.04 (0.13; 0.04) / 0.03 [0.53]
+     step256  gain 0.027  dev 2.4e-07  at H 4.1e-06  tap 0.0e+00  stable [5, 4] 0.08 κ_E2 0.08 (0.14; 0.04) / 0.07 [1.00] | noisy [2, 0] 0.09 κ_E2 0.06 (0.13; 0.04) / 0.05 [0.94] | drift [5, 5] 0.08 κ_E2 0.04 (0.13; 0.04) / 0.04 [0.53]
+     step512  gain 0.008  dev 2.4e-07  at H 5.7e-06  tap 0.0e+00  stable [3, 6] 0.09 κ_E2 0.15 (0.14; 0.13) / 0.13 [1.00] | noisy [3, 6] 0.09 κ_E2 0.11 (0.15; 0.09) / 0.09 [0.94] | drift [3, 6] 0.09 κ_E2 0.05 (0.14; 0.04) / 0.05 [0.53]
+    step1000  gain 0.141  dev 7.4e-07  at H 1.7e-04  tap 0.0e+00  stable [3, 6] 0.84 κ_E2 0.96 (0.32; 0.96) / 0.97 [1.00] | noisy [3, 6] 0.85 κ_E2 0.75 (0.31; 0.75) / 0.76 [0.94] | drift [3, 6] 0.86 κ_E2 0.29 (0.32; 0.29) / 0.32 [0.53]
+    step2000  gain 0.120  dev 6.5e-07  at H 1.5e-04  tap 0.0e+00  stable [3, 6] 0.89 κ_E2 0.98 (0.30; 0.97) / 0.98 [1.00] | noisy [3, 6] 0.90 κ_E2 0.72 (0.30; 0.72) / 0.74 [0.94] | drift [3, 6] 0.89 κ_E2 0.26 (0.31; 0.26) / 0.27 [0.53]
+    step3000  gain 0.094  dev 9.0e-07  at H 1.2e-04  tap 0.0e+00  stable [3, 6] 0.90 κ_E2 0.96 (0.29; 0.96) / 0.97 [1.00] | noisy [3, 6] 0.91 κ_E2 0.73 (0.29; 0.73) / 0.75 [0.94] | drift [3, 6] 0.92 κ_E2 0.28 (0.29; 0.28) / 0.31 [0.53]
+    step4000  gain 0.074  dev 5.3e-07  at H 4.2e-05  tap 0.0e+00  stable [3, 6] 0.84 κ_E2 0.93 (0.27; 0.92) / 0.95 [1.00] | noisy [3, 6] 0.85 κ_E2 0.70 (0.27; 0.70) / 0.73 [0.94] | drift [3, 6] 0.87 κ_E2 0.28 (0.27; 0.28) / 0.30 [0.53]
+    step6000  gain 0.108  dev 5.2e-07  at H 4.1e-05  tap 0.0e+00  stable [3, 1] 0.85 κ_E2 0.94 (0.21; 0.93) / 0.96 [1.00] | noisy [3, 1] 0.85 κ_E2 0.71 (0.20; 0.70) / 0.73 [0.94] | drift [3, 1] 0.88 κ_E2 0.36 (0.22; 0.36) / 0.36 [0.53]
+   step10000  gain 0.071  dev 4.7e-07  at H 4.9e-05  tap 0.0e+00  stable [3, 1] 0.82 κ_E2 0.93 (0.20; 0.91) / 0.95 [1.00] | noisy [3, 1] 0.84 κ_E2 0.68 (0.19; 0.68) / 0.72 [0.94] | drift [3, 1] 0.86 κ_E2 0.35 (0.20; 0.35) / 0.36 [0.53]
+   step33000  gain 0.050  dev 3.9e-07  at H 4.4e-04  tap 0.0e+00  stable [3, 1] 0.51 κ_E2 0.47 (0.15; 0.45) / 0.53 [1.00] | noisy [3, 1] 0.55 κ_E2 0.43 (0.14; 0.40) / 0.56 [0.94] | drift [3, 1] 0.57 κ_E2 0.27 (0.14; 0.28) / 0.29 [0.53]
+  step143000  gain 0.048  dev 5.0e-07  at H 1.2e-02  tap 0.0e+00  stable [3, 1] 0.63 κ_E2 0.56 (0.12; 0.56) / 0.61 [1.00] | noisy [3, 1] 0.60 κ_E2 0.29 (0.11; 0.27) / 0.40 [0.94] | drift [3, 1] 0.61 κ_E2 0.24 (0.12; 0.24) / 0.29 [0.53]
+pythia-160m-deduped: the IH (layer, head), its induction score and gain; κ of its centre through its value
+map (κ_E2, coverage; κ with the input's response from its word swapped in the unchanged sequence) / of its held
+value decoded from attention [the optimal held value] per rule; the largest
+relative deviation from the mixing form; the logits' largest move with μ when the head's output is set to its
+held value; the tap's logit error.
+       step0  gain 0.013  dev 2.7e-07  at H 4.8e-06  tap 0.0e+00  stable [3, 5] 0.08 κ_E2 0.14 (0.08; 0.13) / 0.14 [1.00] | noisy [2, 7] 0.07 κ_E2 0.11 (0.09; 0.10) / 0.11 [0.94] | drift [9, 6] 0.08 κ_E2 0.04 (0.09; 0.04) / 0.04 [0.53]
+     step256  gain 0.009  dev 2.6e-07  at H 5.7e-06  tap 0.0e+00  stable [4, 2] 0.08 κ_E2 0.12 (0.09; 0.09) / 0.10 [1.00] | noisy [4, 5] 0.08 κ_E2 0.09 (0.09; 0.06) / 0.08 [0.94] | drift [11, 11] 0.08 κ_E2 0.01 (0.08; 0.01) / 0.02 [0.53]
+     step512  gain 0.015  dev 2.6e-07  at H 6.7e-06  tap 0.0e+00  stable [4, 10] 0.10 κ_E2 0.15 (0.10; 0.12) / 0.17 [1.00] | noisy [5, 6] 0.10 κ_E2 0.14 (0.09; 0.11) / 0.14 [0.94] | drift [4, 10] 0.10 κ_E2 0.04 (0.10; 0.04) / 0.05 [0.53]
+    step1000  gain 0.085  dev 1.3e-06  at H 1.5e-04  tap 0.0e+00  stable [4, 10] 0.82 κ_E2 0.93 (0.26; 0.93) / 0.94 [1.00] | noisy [4, 10] 0.80 κ_E2 0.71 (0.25; 0.71) / 0.73 [0.94] | drift [4, 10] 0.81 κ_E2 0.31 (0.27; 0.31) / 0.31 [0.53]
+    step2000  gain 0.147  dev 5.2e-07  at H 3.6e-05  tap 0.0e+00  stable [4, 11] 0.88 κ_E2 0.96 (0.20; 0.95) / 0.97 [1.00] | noisy [4, 11] 0.89 κ_E2 0.73 (0.21; 0.73) / 0.76 [0.94] | drift [4, 11] 0.88 κ_E2 0.37 (0.20; 0.37) / 0.37 [0.53]
+    step3000  gain 0.152  dev 3.7e-07  at H 2.8e-05  tap 0.0e+00  stable [4, 11] 0.91 κ_E2 0.96 (0.20; 0.96) / 0.98 [1.00] | noisy [4, 11] 0.91 κ_E2 0.70 (0.21; 0.70) / 0.73 [0.94] | drift [4, 11] 0.90 κ_E2 0.35 (0.20; 0.35) / 0.35 [0.53]
+    step4000  gain 0.115  dev 7.7e-07  at H 5.3e-05  tap 0.0e+00  stable [4, 11] 0.92 κ_E2 0.97 (0.19; 0.96) / 0.98 [1.00] | noisy [4, 11] 0.92 κ_E2 0.71 (0.19; 0.70) / 0.74 [0.94] | drift [4, 11] 0.91 κ_E2 0.34 (0.19; 0.34) / 0.35 [0.53]
+    step6000  gain 0.108  dev 6.6e-07  at H 4.8e-05  tap 0.0e+00  stable [4, 11] 0.95 κ_E2 0.97 (0.18; 0.96) / 0.99 [1.00] | noisy [4, 11] 0.96 κ_E2 0.72 (0.17; 0.71) / 0.74 [0.94] | drift [4, 11] 0.95 κ_E2 0.29 (0.17; 0.29) / 0.30 [0.53]
+   step10000  gain 0.150  dev 1.3e-06  at H 8.1e-05  tap 0.0e+00  stable [4, 11] 0.94 κ_E2 0.96 (0.15; 0.95) / 0.98 [1.00] | noisy [4, 11] 0.95 κ_E2 0.70 (0.14; 0.70) / 0.74 [0.94] | drift [4, 11] 0.94 κ_E2 0.34 (0.14; 0.34) / 0.35 [0.53]
+   step33000  gain 0.132  dev 3.8e-07  at H 2.9e-04  tap 0.0e+00  stable [4, 11] 0.89 κ_E2 0.87 (0.07; 0.86) / 0.96 [1.00] | noisy [4, 11] 0.89 κ_E2 0.66 (0.08; 0.67) / 0.75 [0.94] | drift [4, 11] 0.88 κ_E2 0.37 (0.07; 0.36) / 0.39 [0.53]
+  step143000  gain 0.157  dev 4.1e-07  at H 4.8e-03  tap 0.0e+00  stable [4, 11] 0.85 κ_E2 0.88 (0.08; 0.88) / 0.96 [1.00] | noisy [4, 11] 0.84 κ_E2 0.73 (0.08; 0.73) / 0.80 [0.94] | drift [4, 11] 0.84 κ_E2 0.36 (0.08; 0.37) / 0.37 [0.53]
+
+Qwen2.5-0.5B: induction heads ['L9H8', 'L9H10', 'L9H13', 'L11H9', 'L11H12', 'L16H0', 'L16H2', 'L16H3', 'L16H6', 'L16H7', 'L16H9', 'L16H12']; copying ['L16H0', 'L16H2', 'L16H3', 'L16H7', 'L16H9', 'L16H12']
+Per head: κ_E2 of its centre through its value map (valuespace.py; its coverage of the cause, off below 0.1;
+T: κ with the input's response from its word swapped in the unchanged sequence), and κ of its held value decoded
+from attention.
+-- stable: loss over the value words 0.75 [optimal 0.40, uniform 3.47]; κ net 1.00 [opt 1.00]; optimal held value κ 1.00
+   L9H8    score 0.63  a_new 0.05  by age (4) [0.07, 0.17, 0.32, 0.44]  κ_E2  0.07 (cover 0.01; T 0.06)  κ dec held  0.81
+   L9H10   score 0.64  a_new 0.32  by age (4) [0.49, 0.28, 0.14, 0.08]  κ_E2  0.20 (cover 0.01; T 0.07)  κ dec held  0.64
+   L9H13   score 0.98  a_new 0.16  by age (4) [0.16, 0.21, 0.23, 0.39]  κ_E2  0.34 (cover 0.01; T 0.15)  κ dec held  1.00
+   L11H9   score 0.69  a_new 0.04  by age (4) [0.06, 0.1, 0.24, 0.61]  κ_E2  0.32 (cover 0.02; T 0.12)  κ dec held  0.90
+   L11H12  score 0.95  a_new 0.20  by age (4) [0.22, 0.33, 0.28, 0.18]  κ_E2  0.55 (cover 0.02; T 0.14)  κ dec held  0.99
+   L16H0   score 0.64  a_new 0.22  by age (4) [0.37, 0.37, 0.19, 0.07]  κ_E2  0.75 (cover 0.18; T 0.47)  κ dec held  0.79  κ_s writes 0.14  lemma dev 6.8e-07, logits at H 4.0e-05
+   L16H2   score 0.83  a_new 0.35  by age (4) [0.46, 0.39, 0.13, 0.01]  κ_E2  0.91 (cover 0.18; T 0.58)  κ dec held  0.96  κ_s writes 0.19  lemma dev 6.3e-07, logits at H 1.1e-04
+   L16H3   score 0.85  a_new 0.10  by age (4) [0.11, 0.24, 0.34, 0.31]  κ_E2  0.92 (cover 0.18; T 0.60)  κ dec held  0.99  κ_s writes 0.22  lemma dev 3.3e-07, logits at H 3.3e-05
+   L16H6   score 0.44  a_new 0.11  by age (4) [0.27, 0.33, 0.29, 0.11]  κ_E2  0.57 (cover 0.18; T 0.36)  κ dec held  0.63
+   L16H7   score 0.72  a_new 0.19  by age (4) [0.28, 0.32, 0.28, 0.12]  κ_E2  0.89 (cover 0.37; T 0.82)  κ dec held  0.89  κ_s writes 0.46  lemma dev 4.0e-07, logits at H 3.6e-05
+   L16H9   score 0.59  a_new 0.09  by age (4) [0.18, 0.22, 0.26, 0.33]  κ_E2  0.88 (cover 0.37; T 0.81)  κ dec held  0.87  κ_s writes 0.48  lemma dev 3.5e-07, logits at H 3.1e-05
+   L16H12  score 0.65  a_new 0.20  by age (4) [0.36, 0.38, 0.2, 0.06]  κ_E2  0.88 (cover 0.37; T 0.81)  κ dec held  0.89  κ_s writes 0.45  lemma dev 2.9e-07, logits at H 3.1e-05
+-- noisy: loss over the value words 4.07 [optimal 1.99, uniform 3.47]; κ net 0.78 [opt 1.00]; optimal held value κ 0.97
+   L9H8    score 0.66  a_new 0.06  by age (4) [0.09, 0.18, 0.33, 0.4]  κ_E2  0.13 (cover 0.01; T 0.08)  κ dec held  0.78
+   L9H10   score 0.68  a_new 0.34  by age (4) [0.51, 0.26, 0.16, 0.07]  κ_E2  0.18 (cover 0.01; T 0.03)  κ dec held  0.61
+   L9H13   score 0.98  a_new 0.16  by age (4) [0.17, 0.2, 0.25, 0.39]  κ_E2  0.14 (cover 0.01; T 0.09)  κ dec held  0.87
+   L11H9   score 0.70  a_new 0.04  by age (4) [0.07, 0.12, 0.26, 0.55]  κ_E2  0.23 (cover 0.02; T 0.10)  κ dec held  0.82
+   L11H12  score 0.95  a_new 0.22  by age (4) [0.24, 0.31, 0.3, 0.15]  κ_E2  0.45 (cover 0.02; T 0.15)  κ dec held  0.83
+   L16H0   score 0.56  a_new 0.18  by age (4) [0.37, 0.37, 0.19, 0.07]  κ_E2  0.66 (cover 0.19; T 0.51)  κ dec held  0.71  κ_s writes 0.13  lemma dev 3.5e-07, logits at H 3.1e-05
+   L16H2   score 0.75  a_new 0.32  by age (4) [0.46, 0.37, 0.15, 0.01]  κ_E2  0.72 (cover 0.19; T 0.56)  κ dec held  0.78  κ_s writes 0.17  lemma dev 4.1e-07, logits at H 3.3e-05
+   L16H3   score 0.75  a_new 0.07  by age (4) [0.09, 0.18, 0.31, 0.42]  κ_E2  0.72 (cover 0.19; T 0.59)  κ dec held  0.84  κ_s writes 0.21  lemma dev 6.2e-07, logits at H 1.0e-04
+   L16H6   score 0.40  a_new 0.10  by age (4) [0.29, 0.34, 0.28, 0.09]  κ_E2  0.48 (cover 0.19; T 0.38)  κ dec held  0.53
+   L16H7   score 0.64  a_new 0.16  by age (4) [0.29, 0.31, 0.28, 0.11]  κ_E2  0.71 (cover 0.34; T 0.68)  κ dec held  0.74  κ_s writes 0.37  lemma dev 3.6e-07, logits at H 3.1e-05
+   L16H9   score 0.56  a_new 0.07  by age (4) [0.16, 0.19, 0.25, 0.4]  κ_E2  0.77 (cover 0.34; T 0.74)  κ dec held  0.80  κ_s writes 0.41  lemma dev 3.4e-07, logits at H 3.2e-05
+   L16H12  score 0.51  a_new 0.15  by age (4) [0.32, 0.35, 0.23, 0.1]  κ_E2  0.67 (cover 0.34; T 0.64)  κ dec held  0.69  κ_s writes 0.36  lemma dev 3.5e-07, logits at H 3.2e-05
+-- drift: loss over the value words 5.18 [optimal 2.61, uniform 3.47]; κ net 0.15 [opt 0.45]; optimal held value κ 0.52
+   L9H8    score 0.66  a_new 0.07  by age (4) [0.1, 0.19, 0.34, 0.36]  κ_E2 -0.05 (cover 0.02; T 0.01)  κ dec held  0.14
+   L9H10   score 0.69  a_new 0.36  by age (4) [0.52, 0.27, 0.15, 0.06]  κ_E2  0.05 (cover 0.02; T 0.25)  κ dec held  0.43
+   L9H13   score 0.98  a_new 0.18  by age (4) [0.19, 0.21, 0.24, 0.36]  κ_E2  0.15 (cover 0.02; T 0.24)  κ dec held  0.33
+   L11H9   score 0.68  a_new 0.05  by age (4) [0.07, 0.11, 0.29, 0.54]  κ_E2  0.01 (cover 0.03; T 0.04)  κ dec held  0.09
+   L11H12  score 0.95  a_new 0.23  by age (4) [0.24, 0.33, 0.29, 0.13]  κ_E2  0.21 (cover 0.03; T 0.36)  κ dec held  0.48
+   L16H0   score 0.52  a_new 0.18  by age (4) [0.35, 0.36, 0.21, 0.08]  κ_E2  0.31 (cover 0.18; T 0.32)  κ dec held  0.35  κ_s writes 0.12  lemma dev 4.2e-07, logits at H 3.1e-05
+   L16H2   score 0.71  a_new 0.33  by age (4) [0.5, 0.37, 0.12, 0.01]  κ_E2  0.43 (cover 0.18; T 0.45)  κ dec held  0.50  κ_s writes 0.14  lemma dev 3.6e-07, logits at H 3.8e-05
+   L16H3   score 0.70  a_new 0.06  by age (4) [0.08, 0.17, 0.28, 0.48]  κ_E2  0.10 (cover 0.18; T 0.09)  κ dec held  0.12  κ_s writes 0.07  lemma dev 4.1e-07, logits at H 3.3e-05
+   L16H6   score 0.37  a_new 0.11  by age (4) [0.31, 0.35, 0.25, 0.1]  κ_E2  0.24 (cover 0.18; T 0.24)  κ dec held  0.27
+   L16H7   score 0.60  a_new 0.16  by age (4) [0.27, 0.32, 0.28, 0.13]  κ_E2  0.32 (cover 0.34; T 0.32)  κ dec held  0.32  κ_s writes 0.30  lemma dev 3.3e-07, logits at H 3.4e-05
+   L16H9   score 0.52  a_new 0.07  by age (4) [0.15, 0.17, 0.24, 0.44]  κ_E2  0.14 (cover 0.34; T 0.14)  κ dec held  0.15  κ_s writes 0.29  lemma dev 3.6e-07, logits at H 3.1e-05
+   L16H12  score 0.43  a_new 0.13  by age (4) [0.35, 0.34, 0.22, 0.1]  κ_E2  0.25 (cover 0.34; T 0.25)  κ dec held  0.27  κ_s writes 0.27  lemma dev 3.8e-07, logits at H 2.6e-05
+-- antirep3: loss over the value words 4.31 [optimal 1.65, uniform 3.47]; κ net -0.91 [opt 0.93]; optimal held value κ 0.89
+   L9H8    score 0.67  a_new 0.07  by age (4) [0.09, 0.2, 0.35, 0.36]  κ_E2 -0.54 (cover 0.02; T -0.59)  κ dec held -0.45
+   L9H10   score 0.68  a_new 0.32  by age (4) [0.5, 0.29, 0.15, 0.06]  κ_E2 -0.99 (cover 0.02; T -1.06)  κ dec held -1.16
+   L9H13   score 0.98  a_new 0.16  by age (4) [0.17, 0.22, 0.24, 0.37]  κ_E2 -0.57 (cover 0.02; T -0.61)  κ dec held -0.76
+   L11H9   score 0.70  a_new 0.05  by age (4) [0.08, 0.14, 0.27, 0.52]  κ_E2 -0.28 (cover 0.03; T -0.25)  κ dec held -0.23
+   L11H12  score 0.95  a_new 0.19  by age (4) [0.21, 0.33, 0.31, 0.15]  κ_E2 -1.07 (cover 0.03; T -0.90)  κ dec held -1.13
+   L16H0   score 0.50  a_new 0.12  by age (4) [0.27, 0.37, 0.24, 0.12]  κ_E2 -0.61 (cover 0.18; T -0.60)  κ dec held -0.63  κ_s writes 0.10  lemma dev 4.4e-07, logits at H 4.1e-05
+   L16H2   score 0.68  a_new 0.25  by age (4) [0.44, 0.38, 0.16, 0.02]  κ_E2 -1.48 (cover 0.18; T -1.46)  κ dec held -1.51  κ_s writes 0.10  lemma dev 3.4e-07, logits at H 3.1e-05
+   L16H3   score 0.66  a_new 0.04  by age (4) [0.07, 0.16, 0.22, 0.55]  κ_E2 -0.22 (cover 0.18; T -0.22)  κ dec held -0.24  κ_s writes 0.03  lemma dev 4.5e-07, logits at H 3.2e-05
+   L16H6   score 0.39  a_new 0.08  by age (4) [0.25, 0.34, 0.29, 0.11]  κ_E2 -0.33 (cover 0.18; T -0.33)  κ dec held -0.35
+   L16H7   score 0.59  a_new 0.13  by age (4) [0.25, 0.3, 0.32, 0.13]  κ_E2 -0.56 (cover 0.33; T -0.58)  κ dec held -0.56  κ_s writes 0.20  lemma dev 3.2e-07, logits at H 3.0e-05
+   L16H9   score 0.49  a_new 0.06  by age (4) [0.13, 0.16, 0.21, 0.49]  κ_E2 -0.19 (cover 0.33; T -0.20)  κ dec held -0.21  κ_s writes 0.16  lemma dev 3.9e-07, logits at H 3.1e-05
+   L16H12  score 0.42  a_new 0.09  by age (4) [0.28, 0.34, 0.24, 0.14]  κ_E2 -0.49 (cover 0.33; T -0.51)  κ dec held -0.51  κ_s writes 0.14  lemma dev 3.6e-07, logits at H 3.7e-05
+-- alternate: loss over the value words 2.97 [optimal 0.76, uniform 3.47]; κ net 0.27 [opt 1.00]; optimal held value κ 1.00
+   L9H8    score 0.64  a_new 0.06  by age (4) [0.08, 0.17, 0.38, 0.36]  κ_E2 -0.10 (cover 0.01; T -0.03)  κ dec held  0.39
+   L9H10   score 0.64  a_new 0.31  by age (4) [0.5, 0.27, 0.16, 0.06]  κ_E2 -0.12 (cover 0.01; T -0.04)  κ dec held  0.21
+   L9H13   score 0.98  a_new 0.16  by age (4) [0.17, 0.2, 0.26, 0.37]  κ_E2 -0.22 (cover 0.01; T -0.08)  κ dec held  0.37
+   L11H9   score 0.69  a_new 0.04  by age (4) [0.07, 0.13, 0.26, 0.53]  κ_E2 -0.10 (cover 0.02; T -0.04)  κ dec held  0.41
+   L11H12  score 0.95  a_new 0.19  by age (4) [0.22, 0.3, 0.34, 0.15]  κ_E2  0.07 (cover 0.02; T 0.01)  κ dec held  0.35
+   L16H0   score 0.56  a_new 0.14  by age (4) [0.25, 0.4, 0.24, 0.12]  κ_E2  0.28 (cover 0.20; T 0.22)  κ dec held  0.28  κ_s writes 0.08  lemma dev 4.9e-07, logits at H 3.6e-05
+   L16H2   score 0.73  a_new 0.27  by age (4) [0.43, 0.4, 0.15, 0.02]  κ_E2  0.22 (cover 0.20; T 0.18)  κ dec held  0.19  κ_s writes 0.06  lemma dev 1.1e-06, logits at H 9.0e-05
+   L16H3   score 0.73  a_new 0.05  by age (4) [0.07, 0.2, 0.18, 0.54]  κ_E2  0.41 (cover 0.20; T 0.34)  κ dec held  0.42  κ_s writes 0.09  lemma dev 4.1e-07, logits at H 3.3e-05
+   L16H6   score 0.42  a_new 0.09  by age (4) [0.23, 0.34, 0.31, 0.11]  κ_E2  0.26 (cover 0.20; T 0.20)  κ dec held  0.27
+   L16H7   score 0.64  a_new 0.15  by age (4) [0.26, 0.32, 0.3, 0.12]  κ_E2  0.36 (cover 0.38; T 0.34)  κ dec held  0.36  κ_s writes 0.19  lemma dev 5.4e-07, logits at H 3.5e-05
+   L16H9   score 0.55  a_new 0.07  by age (4) [0.13, 0.19, 0.19, 0.49]  κ_E2  0.42 (cover 0.38; T 0.41)  κ dec held  0.42  κ_s writes 0.20  lemma dev 4.2e-07, logits at H 3.0e-05
+   L16H12  score 0.49  a_new 0.12  by age (4) [0.28, 0.38, 0.22, 0.12]  κ_E2  0.29 (cover 0.38; T 0.28)  κ dec held  0.28  κ_s writes 0.18  lemma dev 4.7e-07, logits at H 3.7e-05
+Spacing test (drifting rule; 2, 6 and 12 active triggers): attention by age, four earlier continuations
+   space2   L16H0   [0.41, 0.33, 0.17, 0.09]
+   space2   L16H2   [0.45, 0.36, 0.16, 0.02]
+   space2   L16H3   [0.07, 0.13, 0.26, 0.54]
+   space2   L16H7   [0.26, 0.25, 0.29, 0.21]
+   space2   L16H9   [0.15, 0.15, 0.24, 0.45]
+   space2   L16H12  [0.25, 0.33, 0.27, 0.14]
+   space6   L16H0   [0.38, 0.35, 0.19, 0.08]
+   space6   L16H2   [0.51, 0.36, 0.12, 0.01]
+   space6   L16H3   [0.09, 0.18, 0.27, 0.46]
+   space6   L16H7   [0.29, 0.32, 0.27, 0.12]
+   space6   L16H9   [0.15, 0.19, 0.23, 0.43]
+   space6   L16H12  [0.33, 0.34, 0.22, 0.1]
+   space12  L16H0   [0.33, 0.36, 0.22, 0.08]
+   space12  L16H2   [0.5, 0.35, 0.14, 0.01]
+   space12  L16H3   [0.07, 0.18, 0.3, 0.44]
+   space12  L16H7   [0.25, 0.32, 0.31, 0.13]
+   space12  L16H9   [0.15, 0.19, 0.27, 0.4]
+   space12  L16H12  [0.32, 0.33, 0.25, 0.1]

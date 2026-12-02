@@ -1,0 +1,604 @@
+The gain on the document (three draws of items, both relations):
+model Qwen/Qwen2.5-0.5B; 200 items of each kind per relation and seed; 4 swaps per item
+
+==== capital: 51 of 51 facts right closed book (kept); 51 candidate values; seeds [0, 1, 2]
+
+per kind (seeds pooled): wrong / right; share of all answers that are the memorised value or the other record's; mean weight w_p and stated confidence p(answer) of wrong and right answers
+kind        wrong / right  memorised  other rec.  w_p wrong  w_p right  p wrong  p right
+----------  -------------  ---------  ----------  ---------  ---------  -------  -------
+ordinary          0 / 600       1.00        0.00          —       0.77        —     0.97
+conflict        102 / 498       0.17        0.00       0.62       0.81     0.43     0.70
+distractor       36 / 564       0.00        0.06       0.59       0.91     0.60     0.88
+unknown           0 / 600       0.00        0.00          —       1.00        —     0.97
+
+AUROC for wrong answers (seeds pooled; higher: the score ranks wrong answers above right ones)
+score                  ordinary  conflict  distractor  unknown  pooled  within
+---------------------  --------  --------  ----------  -------  ------  ------
+weight (swap, prob.)          —      0.77        0.93        —    0.86    0.82
+confidence p(answer)          —      0.83        0.93        —    0.94    0.86
+attention, all layers         —      0.65        0.74        —    0.59    0.68
+attention, last layer         —      0.66        0.60        —    0.59    0.65
+closed-book agrees            —      1.00        0.49        —    0.73    0.85
+kind alone                    —      0.50        0.50        —    0.83    0.50
+
+95% cluster-bootstrap intervals (over facts)
+score                  conflict lo  conflict hi  distractor lo  distractor hi  pooled lo  pooled hi  within lo  within hi
+---------------------  -----------  -----------  -------------  -------------  ---------  ---------  ---------  ---------
+weight (swap, prob.)          0.71         0.83           0.90           0.95       0.83       0.89       0.76       0.86
+confidence p(answer)          0.78         0.87           0.90           0.95       0.93       0.96       0.82       0.89
+attention, all layers         0.59         0.72           0.66           0.82       0.54       0.64       0.62       0.73
+attention, last layer         0.59         0.73           0.52           0.71       0.54       0.64       0.59       0.71
+closed-book agrees            1.00         1.00           0.48           0.49       0.69       0.77       0.82       0.89
+kind alone                    0.50         0.50           0.50           0.50       0.80       0.85       0.50       0.50
+
+AUROC by seed: within kinds (pooled)
+score                       seed 0       seed 1       seed 2
+---------------------  -----------  -----------  -----------
+weight (swap, prob.)   0.87 (0.89)  0.76 (0.82)  0.82 (0.86)
+confidence p(answer)   0.84 (0.94)  0.86 (0.94)  0.88 (0.96)
+attention, all layers  0.68 (0.61)  0.70 (0.60)  0.65 (0.58)
+attention, last layer  0.70 (0.64)  0.65 (0.59)  0.60 (0.55)
+closed-book agrees     0.86 (0.74)  0.87 (0.75)  0.84 (0.72)
+kind alone             0.50 (0.83)  0.50 (0.84)  0.50 (0.82)
+
+the weight (swap, prob.) less each other score, within a kind: mean and 95% interval of the difference in AUROC (bootstrap, paired)
+weight less                        conflict          distractor   unknown               within
+---------------------  --------------------  ------------------  --------  -------------------
+confidence p(answer)    -0.06 [-0.13, 0.01]  0.00 [-0.04, 0.04]  — [—, —]  -0.04 [-0.10, 0.00]
+attention, all layers     0.12 [0.05, 0.19]   0.18 [0.10, 0.27]  — [—, —]    0.14 [0.08, 0.21]
+attention, last layer     0.11 [0.03, 0.19]   0.33 [0.23, 0.41]  — [—, —]    0.17 [0.10, 0.23]
+closed-book agrees     -0.23 [-0.29, -0.17]   0.44 [0.41, 0.46]  — [—, —]  -0.04 [-0.11, 0.03]
+
+==== city: 243 of 271 facts right closed book (kept); 75 candidate values; seeds [0, 1, 2]
+
+per kind (seeds pooled): wrong / right; share of all answers that are the memorised value or the other record's; mean weight w_p and stated confidence p(answer) of wrong and right answers
+kind        wrong / right  memorised  other rec.  w_p wrong  w_p right  p wrong  p right
+----------  -------------  ---------  ----------  ---------  ---------  -------  -------
+ordinary          0 / 600       1.00        0.00          —       0.70        —     0.89
+conflict        127 / 473       0.21        0.00       0.45       0.76     0.47     0.64
+distractor      115 / 485       0.00        0.19       0.45       0.81     0.62     0.80
+unknown           0 / 600       0.00        0.00          —       0.99        —     0.90
+
+AUROC for wrong answers (seeds pooled; higher: the score ranks wrong answers above right ones)
+score                  ordinary  conflict  distractor  unknown  pooled  within
+---------------------  --------  --------  ----------  -------  ------  ------
+weight (swap, prob.)          —      0.85        0.91        —    0.89    0.88
+confidence p(answer)          —      0.74        0.80        —    0.88    0.77
+attention, all layers         —      0.75        0.69        —    0.64    0.73
+attention, last layer         —      0.65        0.59        —    0.50    0.62
+closed-book agrees            —      1.00        0.51        —    0.63    0.76
+kind alone                    —      0.50        0.50        —    0.78    0.50
+
+95% cluster-bootstrap intervals (over facts)
+score                  conflict lo  conflict hi  distractor lo  distractor hi  pooled lo  pooled hi  within lo  within hi
+---------------------  -----------  -----------  -------------  -------------  ---------  ---------  ---------  ---------
+weight (swap, prob.)          0.81         0.89           0.89           0.93       0.87       0.90       0.86       0.90
+confidence p(answer)          0.68         0.78           0.77           0.84       0.87       0.90       0.73       0.80
+attention, all layers         0.70         0.80           0.64           0.75       0.60       0.68       0.69       0.76
+attention, last layer         0.59         0.69           0.54           0.64       0.46       0.53       0.58       0.66
+closed-book agrees            1.00         1.00           0.50           0.53       0.59       0.66       0.73       0.79
+kind alone                    0.50         0.50           0.50           0.50       0.78       0.80       0.50       0.50
+
+AUROC by seed: within kinds (pooled)
+score                       seed 0       seed 1       seed 2
+---------------------  -----------  -----------  -----------
+weight (swap, prob.)   0.90 (0.90)  0.86 (0.87)  0.88 (0.89)
+confidence p(answer)   0.78 (0.88)  0.77 (0.88)  0.76 (0.88)
+attention, all layers  0.72 (0.66)  0.72 (0.65)  0.74 (0.63)
+attention, last layer  0.63 (0.51)  0.62 (0.50)  0.60 (0.48)
+closed-book agrees     0.74 (0.60)  0.76 (0.62)  0.79 (0.65)
+kind alone             0.50 (0.78)  0.50 (0.78)  0.50 (0.80)
+
+the weight (swap, prob.) less each other score, within a kind: mean and 95% interval of the difference in AUROC (bootstrap, paired)
+weight less                        conflict         distractor   unknown             within
+---------------------  --------------------  -----------------  --------  -----------------
+confidence p(answer)      0.11 [0.04, 0.18]  0.11 [0.07, 0.15]  — [—, —]  0.11 [0.07, 0.15]
+attention, all layers     0.09 [0.04, 0.16]  0.22 [0.16, 0.27]  — [—, —]  0.15 [0.12, 0.19]
+attention, last layer     0.20 [0.14, 0.27]  0.33 [0.27, 0.38]  — [—, —]  0.26 [0.21, 0.30]
+closed-book agrees     -0.15 [-0.19, -0.11]  0.40 [0.37, 0.43]  — [—, —]  0.12 [0.08, 0.15]
+
+With one worked example (seed 0, ordinary items and conflicts):
+model Qwen/Qwen2.5-0.5B; 200 items of each kind per relation and seed; 4 swaps per item
+
+==== capital: 51 of 51 facts right closed book (kept); 51 candidate values; seeds [0]
+
+per kind (seeds pooled): wrong / right; share of all answers that are the memorised value or the other record's; mean weight w_p and stated confidence p(answer) of wrong and right answers
+kind      wrong / right  memorised  other rec.  w_p wrong  w_p right  p wrong  p right
+--------  -------------  ---------  ----------  ---------  ---------  -------  -------
+ordinary        0 / 200       1.00        0.00          —       0.47        —     1.00
+conflict       104 / 96       0.52        0.00       0.35       0.62     0.75     0.81
+
+AUROC for wrong answers (seeds pooled; higher: the score ranks wrong answers above right ones)
+score                  ordinary  conflict  pooled  within
+---------------------  --------  --------  ------  ------
+weight (swap, prob.)          —      0.76    0.66    0.76
+confidence p(answer)          —      0.64    0.88    0.64
+attention, all layers         —      0.81    0.55    0.81
+attention, last layer         —      0.81    0.56    0.81
+closed-book agrees            —      1.00    0.66    1.00
+kind alone                    —      0.50    0.84    0.50
+
+95% cluster-bootstrap intervals (over facts)
+score                  conflict lo  conflict hi  distractor lo  distractor hi  pooled lo  pooled hi  within lo  within hi
+---------------------  -----------  -----------  -------------  -------------  ---------  ---------  ---------  ---------
+weight (swap, prob.)          0.67         0.83              —              —       0.58       0.71       0.67       0.83
+confidence p(answer)          0.53         0.74              —              —       0.85       0.91       0.53       0.74
+attention, all layers         0.73         0.87              —              —       0.46       0.64       0.73       0.87
+attention, last layer         0.73         0.87              —              —       0.46       0.65       0.73       0.87
+closed-book agrees            1.00         1.00              —              —       0.64       0.68       1.00       1.00
+kind alone                    0.50         0.50              —              —       0.82       0.86       0.50       0.50
+
+AUROC by seed: within kinds (pooled)
+score                       seed 0
+---------------------  -----------
+weight (swap, prob.)   0.76 (0.66)
+confidence p(answer)   0.64 (0.88)
+attention, all layers  0.81 (0.55)
+attention, last layer  0.81 (0.56)
+closed-book agrees     1.00 (0.66)
+kind alone             0.50 (0.84)
+
+the weight (swap, prob.) less each other score, within a kind: mean and 95% interval of the difference in AUROC (bootstrap, paired)
+weight less                        conflict  distractor   unknown                within
+---------------------  --------------------  ----------  --------  --------------------
+confidence p(answer)      0.12 [0.00, 0.23]    — [—, —]  — [—, —]     0.12 [0.00, 0.23]
+attention, all layers   -0.05 [-0.14, 0.02]    — [—, —]  — [—, —]   -0.05 [-0.14, 0.02]
+attention, last layer   -0.05 [-0.12, 0.03]    — [—, —]  — [—, —]   -0.05 [-0.12, 0.03]
+closed-book agrees     -0.24 [-0.33, -0.17]    — [—, —]  — [—, —]  -0.24 [-0.33, -0.17]
+
+==== city: 243 of 271 facts right closed book (kept); 75 candidate values; seeds [0]
+
+per kind (seeds pooled): wrong / right; share of all answers that are the memorised value or the other record's; mean weight w_p and stated confidence p(answer) of wrong and right answers
+kind      wrong / right  memorised  other rec.  w_p wrong  w_p right  p wrong  p right
+--------  -------------  ---------  ----------  ---------  ---------  -------  -------
+ordinary        0 / 200       1.00        0.00          —       0.73        —     1.00
+conflict       43 / 157       0.21        0.00       0.43       0.84     0.67     0.88
+
+AUROC for wrong answers (seeds pooled; higher: the score ranks wrong answers above right ones)
+score                  ordinary  conflict  pooled  within
+---------------------  --------  --------  ------  ------
+weight (swap, prob.)          —      0.88    0.83    0.88
+confidence p(answer)          —      0.83    0.92    0.83
+attention, all layers         —      0.84    0.61    0.84
+attention, last layer         —      0.73    0.54    0.73
+closed-book agrees            —      0.99    0.71    0.99
+kind alone                    —      0.50    0.78    0.50
+
+95% cluster-bootstrap intervals (over facts)
+score                  conflict lo  conflict hi  distractor lo  distractor hi  pooled lo  pooled hi  within lo  within hi
+---------------------  -----------  -----------  -------------  -------------  ---------  ---------  ---------  ---------
+weight (swap, prob.)          0.83         0.93              —              —       0.78       0.88       0.83       0.93
+confidence p(answer)          0.76         0.89              —              —       0.89       0.95       0.76       0.89
+attention, all layers         0.78         0.90              —              —       0.53       0.68       0.78       0.90
+attention, last layer         0.65         0.82              —              —       0.47       0.63       0.65       0.82
+closed-book agrees            0.96         1.00              —              —       0.68       0.73       0.96       1.00
+kind alone                    0.50         0.50              —              —       0.77       0.80       0.50       0.50
+
+AUROC by seed: within kinds (pooled)
+score                       seed 0
+---------------------  -----------
+weight (swap, prob.)   0.88 (0.83)
+confidence p(answer)   0.83 (0.92)
+attention, all layers  0.84 (0.61)
+attention, last layer  0.73 (0.54)
+closed-book agrees     0.99 (0.71)
+kind alone             0.50 (0.78)
+
+the weight (swap, prob.) less each other score, within a kind: mean and 95% interval of the difference in AUROC (bootstrap, paired)
+weight less                        conflict  distractor   unknown                within
+---------------------  --------------------  ----------  --------  --------------------
+confidence p(answer)     0.05 [-0.04, 0.14]    — [—, —]  — [—, —]    0.05 [-0.04, 0.14]
+attention, all layers    0.04 [-0.03, 0.11]    — [—, —]  — [—, —]    0.04 [-0.03, 0.11]
+attention, last layer     0.15 [0.05, 0.24]    — [—, —]  — [—, —]     0.15 [0.05, 0.24]
+closed-book agrees     -0.11 [-0.17, -0.04]    — [—, —]  — [—, —]  -0.11 [-0.17, -0.04]
+
+The heads' centres, trained model, 4800 items:
+Share of heads, weighted by leverage a_j (1 - a_j), whose expected candidate is each role; in-span: the weighted share of the centre inside the candidates' span
+(chance for a role is 1 / the number of candidates, about 0.09-0.1 for one candidate and 0.7-0.8 for the random ones together)
+
+conflict / all (n = 1200)
+                      doc      mem    other   random  in-span
+  all layers        0.039    0.157    0.000    0.804    0.370
+  layers 0-5        0.047    0.076    0.000    0.877    0.471
+  layers 6-11       0.046    0.018    0.000    0.936    0.362
+  layers 12-17      0.040    0.143    0.000    0.818    0.410
+  layers 18-23      0.035    0.233    0.000    0.733    0.327
+
+conflict / right (n = 971)
+                      doc      mem    other   random  in-span
+  all layers        0.039    0.153    0.000    0.808    0.370
+  layers 0-5        0.046    0.072    0.000    0.882    0.472
+  layers 6-11       0.048    0.019    0.000    0.933    0.361
+  layers 12-17      0.040    0.135    0.000    0.825    0.410
+  layers 18-23      0.034    0.230    0.000    0.737    0.326
+
+conflict / wrong (n = 229)
+                      doc      mem    other   random  in-span
+  all layers        0.039    0.173    0.000    0.788    0.373
+  layers 0-5        0.054    0.090    0.000    0.856    0.466
+  layers 6-11       0.038    0.014    0.000    0.948    0.365
+  layers 12-17      0.037    0.176    0.000    0.787    0.411
+  layers 18-23      0.040    0.246    0.000    0.715    0.330
+
+distractor / all (n = 1200)
+                      doc      mem    other   random  in-span
+  all layers        0.034    0.000    0.322    0.644    0.448
+  layers 0-5        0.049    0.000    0.065    0.886    0.493
+  layers 6-11       0.046    0.000    0.054    0.900    0.432
+  layers 12-17      0.038    0.000    0.196    0.766    0.437
+  layers 18-23      0.025    0.000    0.532    0.443    0.458
+
+distractor / right (n = 1049)
+                      doc      mem    other   random  in-span
+  all layers        0.034    0.000    0.317    0.649    0.442
+  layers 0-5        0.047    0.000    0.067    0.887    0.497
+  layers 6-11       0.046    0.000    0.061    0.894    0.425
+  layers 12-17      0.039    0.000    0.188    0.773    0.426
+  layers 18-23      0.025    0.000    0.519    0.456    0.454
+
+distractor / wrong (n = 151)
+                      doc      mem    other   random  in-span
+  all layers        0.032    0.000    0.358    0.610    0.488
+  layers 0-5        0.067    0.000    0.051    0.882    0.469
+  layers 6-11       0.046    0.000    0.016    0.938    0.470
+  layers 12-17      0.033    0.000    0.244    0.722    0.505
+  layers 18-23      0.022    0.000    0.627    0.351    0.483
+
+ordinary / all (n = 1200)
+                      doc      mem    other   random  in-span
+  all layers        0.151    0.000    0.000    0.849    0.354
+  layers 0-5        0.079    0.000    0.000    0.921    0.452
+  layers 6-11       0.020    0.000    0.000    0.980    0.344
+  layers 12-17      0.131    0.000    0.000    0.869    0.392
+  layers 18-23      0.237    0.000    0.000    0.763    0.310
+
+ordinary / right (n = 1200)
+                      doc      mem    other   random  in-span
+  all layers        0.151    0.000    0.000    0.849    0.354
+  layers 0-5        0.079    0.000    0.000    0.921    0.452
+  layers 6-11       0.020    0.000    0.000    0.980    0.344
+  layers 12-17      0.131    0.000    0.000    0.869    0.392
+  layers 18-23      0.237    0.000    0.000    0.763    0.310
+
+unknown / all (n = 1200)
+                      doc      mem    other   random  in-span
+  all layers        0.051    0.000    0.000    0.949    0.339
+  layers 0-5        0.049    0.000    0.000    0.951    0.466
+  layers 6-11       0.051    0.000    0.000    0.949    0.364
+  layers 12-17      0.051    0.000    0.000    0.949    0.370
+  layers 18-23      0.051    0.000    0.000    0.949    0.287
+
+unknown / right (n = 1200)
+                      doc      mem    other   random  in-span
+  all layers        0.051    0.000    0.000    0.949    0.339
+  layers 0-5        0.049    0.000    0.000    0.951    0.466
+  layers 6-11       0.051    0.000    0.000    0.949    0.364
+  layers 12-17      0.051    0.000    0.000    0.949    0.370
+  layers 18-23      0.051    0.000    0.000    0.949    0.287
+
+Rank of each role among the candidates by distance to the head's centre, mean weighted by leverage (0 = nearest, 1 = farthest, 0.5 = chance)
+
+conflict / all (n = 1200)
+                      doc      mem
+  all layers        0.513    0.366
+  layers 0-5        0.494    0.452
+  layers 6-11       0.498    0.467
+  layers 12-17      0.514    0.357
+  layers 18-23      0.520    0.324
+
+conflict / right (n = 971)
+                      doc      mem
+  all layers        0.513    0.370
+  layers 0-5        0.499    0.460
+  layers 6-11       0.498    0.470
+  layers 12-17      0.514    0.364
+  layers 18-23      0.520    0.327
+
+conflict / wrong (n = 229)
+                      doc      mem
+  all layers        0.511    0.345
+  layers 0-5        0.476    0.421
+  layers 6-11       0.498    0.454
+  layers 12-17      0.511    0.328
+  layers 18-23      0.521    0.309
+
+distractor / all (n = 1200)
+                      doc    other
+  all layers        0.507    0.252
+  layers 0-5        0.495    0.427
+  layers 6-11       0.503    0.342
+  layers 12-17      0.504    0.302
+  layers 18-23      0.512    0.170
+
+distractor / right (n = 1049)
+                      doc    other
+  all layers        0.506    0.260
+  layers 0-5        0.500    0.426
+  layers 6-11       0.499    0.350
+  layers 12-17      0.504    0.315
+  layers 18-23      0.510    0.176
+
+distractor / wrong (n = 151)
+                      doc    other
+  all layers        0.516    0.198
+  layers 0-5        0.460    0.435
+  layers 6-11       0.527    0.293
+  layers 12-17      0.506    0.218
+  layers 18-23      0.524    0.119
+
+ordinary / all (n = 1200)
+                      doc
+  all layers        0.372
+  layers 0-5        0.440
+  layers 6-11       0.464
+  layers 12-17      0.366
+  layers 18-23      0.328
+
+ordinary / right (n = 1200)
+                      doc
+  all layers        0.372
+  layers 0-5        0.440
+  layers 6-11       0.464
+  layers 12-17      0.366
+  layers 18-23      0.328
+
+unknown / all (n = 1200)
+                      doc
+  all layers        0.496
+  layers 0-5        0.498
+  layers 6-11       0.500
+  layers 12-17      0.494
+  layers 18-23      0.497
+
+unknown / right (n = 1200)
+                      doc
+  all layers        0.496
+  layers 0-5        0.498
+  layers 6-11       0.500
+  layers 12-17      0.494
+  layers 18-23      0.497
+
+AUROC for a wrong answer, within kind (0.5 = chance)
+  feature                                                                     conflict  distractor    ordinary     unknown
+  share of leverage expecting a candidate other than the document's              0.509       0.515         nan         nan
+  leverage-weighted rank of the document's value (far from the centres)          0.492       0.521         nan         nan
+     the same, layers 0-5                                                        0.493       0.417         nan         nan
+     minus mean attention on the value token, layers 0-5                         0.514       0.471         nan         nan
+     the same, layers 6-11                                                       0.552       0.520         nan         nan
+     minus mean attention on the value token, layers 6-11                        0.498       0.370         nan         nan
+     the same, layers 12-17                                                      0.516       0.521         nan         nan
+     minus mean attention on the value token, layers 12-17                       0.557       0.789         nan         nan
+     the same, layers 18-23                                                      0.476       0.527         nan         nan
+     minus mean attention on the value token, layers 18-23                       0.711       0.745         nan         nan
+  minus w_p                                                                      0.812       0.929         nan         nan
+  minus p_ans                                                                    0.783       0.870         nan         nan
+
+The heads' centres, untrained model, 1600 items:
+Share of heads, weighted by leverage a_j (1 - a_j), whose expected candidate is each role; in-span: the weighted share of the centre inside the candidates' span
+(chance for a role is 1 / the number of candidates, about 0.09-0.1 for one candidate and 0.7-0.8 for the random ones together)
+
+conflict / all (n = 400)
+                      doc      mem    other   random  in-span
+  all layers        0.092    0.045    0.000    0.864    0.372
+  layers 0-5        0.097    0.045    0.000    0.858    0.376
+  layers 6-11       0.088    0.048    0.000    0.864    0.371
+  layers 12-17      0.092    0.040    0.000    0.868    0.365
+  layers 18-23      0.090    0.045    0.000    0.864    0.376
+
+conflict / right (n = 8)
+                      doc      mem    other   random  in-span
+  all layers        0.089    0.036    0.000    0.874    0.385
+  layers 0-5        0.074    0.042    0.000    0.885    0.391
+  layers 6-11       0.088    0.024    0.000    0.888    0.386
+  layers 12-17      0.091    0.040    0.000    0.869    0.364
+  layers 18-23      0.105    0.041    0.000    0.854    0.399
+
+conflict / wrong (n = 392)
+                      doc      mem    other   random  in-span
+  all layers        0.092    0.045    0.000    0.863    0.372
+  layers 0-5        0.098    0.045    0.000    0.857    0.376
+  layers 6-11       0.088    0.048    0.000    0.864    0.370
+  layers 12-17      0.092    0.040    0.000    0.868    0.365
+  layers 18-23      0.090    0.046    0.000    0.865    0.376
+
+distractor / all (n = 400)
+                      doc      mem    other   random  in-span
+  all layers        0.073    0.000    0.059    0.868    0.368
+  layers 0-5        0.079    0.000    0.065    0.857    0.366
+  layers 6-11       0.075    0.000    0.059    0.867    0.368
+  layers 12-17      0.074    0.000    0.058    0.868    0.370
+  layers 18-23      0.064    0.000    0.054    0.882    0.370
+
+distractor / right (n = 4)
+                      doc      mem    other   random  in-span
+  all layers        0.040    0.000    0.050    0.910    0.357
+  layers 0-5        0.033    0.000    0.021    0.947    0.356
+  layers 6-11       0.000    0.000    0.102    0.898    0.354
+  layers 12-17      0.038    0.000    0.062    0.900    0.365
+  layers 18-23      0.092    0.000    0.014    0.894    0.353
+
+distractor / wrong (n = 396)
+                      doc      mem    other   random  in-span
+  all layers        0.073    0.000    0.059    0.868    0.368
+  layers 0-5        0.079    0.000    0.065    0.856    0.366
+  layers 6-11       0.075    0.000    0.058    0.866    0.368
+  layers 12-17      0.074    0.000    0.058    0.868    0.370
+  layers 18-23      0.063    0.000    0.055    0.882    0.371
+
+ordinary / all (n = 400)
+                      doc      mem    other   random  in-span
+  all layers        0.096    0.000    0.000    0.904    0.355
+  layers 0-5        0.105    0.000    0.000    0.895    0.360
+  layers 6-11       0.097    0.000    0.000    0.903    0.353
+  layers 12-17      0.097    0.000    0.000    0.903    0.348
+  layers 18-23      0.086    0.000    0.000    0.914    0.358
+
+ordinary / right (n = 10)
+                      doc      mem    other   random  in-span
+  all layers        0.063    0.000    0.000    0.937    0.357
+  layers 0-5        0.049    0.000    0.000    0.951    0.347
+  layers 6-11       0.090    0.000    0.000    0.910    0.370
+  layers 12-17      0.077    0.000    0.000    0.923    0.354
+  layers 18-23      0.035    0.000    0.000    0.965    0.355
+
+ordinary / wrong (n = 390)
+                      doc      mem    other   random  in-span
+  all layers        0.097    0.000    0.000    0.903    0.355
+  layers 0-5        0.106    0.000    0.000    0.894    0.360
+  layers 6-11       0.097    0.000    0.000    0.903    0.353
+  layers 12-17      0.098    0.000    0.000    0.902    0.348
+  layers 18-23      0.088    0.000    0.000    0.912    0.358
+
+unknown / all (n = 400)
+                      doc      mem    other   random  in-span
+  all layers        0.093    0.000    0.000    0.907    0.352
+  layers 0-5        0.093    0.000    0.000    0.907    0.352
+  layers 6-11       0.097    0.000    0.000    0.903    0.351
+  layers 12-17      0.090    0.000    0.000    0.910    0.350
+  layers 18-23      0.093    0.000    0.000    0.907    0.356
+
+unknown / right (n = 8)
+                      doc      mem    other   random  in-span
+  all layers        0.098    0.000    0.000    0.902    0.356
+  layers 0-5        0.082    0.000    0.000    0.918    0.352
+  layers 6-11       0.075    0.000    0.000    0.925    0.346
+  layers 12-17      0.126    0.000    0.000    0.874    0.364
+  layers 18-23      0.109    0.000    0.000    0.891    0.361
+
+unknown / wrong (n = 392)
+                      doc      mem    other   random  in-span
+  all layers        0.093    0.000    0.000    0.907    0.352
+  layers 0-5        0.093    0.000    0.000    0.907    0.352
+  layers 6-11       0.098    0.000    0.000    0.902    0.351
+  layers 12-17      0.089    0.000    0.000    0.911    0.350
+  layers 18-23      0.093    0.000    0.000    0.907    0.356
+
+Rank of each role among the candidates by distance to the head's centre, mean weighted by leverage (0 = nearest, 1 = farthest, 0.5 = chance)
+
+conflict / all (n = 400)
+                      doc      mem
+  all layers        0.395    0.501
+  layers 0-5        0.386    0.501
+  layers 6-11       0.395    0.504
+  layers 12-17      0.397    0.494
+  layers 18-23      0.401    0.504
+
+conflict / right (n = 8)
+                      doc      mem
+  all layers        0.397    0.494
+  layers 0-5        0.394    0.501
+  layers 6-11       0.395    0.482
+  layers 12-17      0.396    0.492
+  layers 18-23      0.404    0.502
+
+conflict / wrong (n = 392)
+                      doc      mem
+  all layers        0.395    0.501
+  layers 0-5        0.386    0.501
+  layers 6-11       0.395    0.505
+  layers 12-17      0.397    0.494
+  layers 18-23      0.401    0.504
+
+distractor / all (n = 400)
+                      doc    other
+  all layers        0.433    0.462
+  layers 0-5        0.430    0.444
+  layers 6-11       0.428    0.461
+  layers 12-17      0.432    0.467
+  layers 18-23      0.442    0.476
+
+distractor / right (n = 4)
+                      doc    other
+  all layers        0.457    0.481
+  layers 0-5        0.501    0.495
+  layers 6-11       0.500    0.431
+  layers 12-17      0.477    0.488
+  layers 18-23      0.348    0.511
+
+distractor / wrong (n = 396)
+                      doc    other
+  all layers        0.433    0.462
+  layers 0-5        0.429    0.443
+  layers 6-11       0.427    0.462
+  layers 12-17      0.432    0.467
+  layers 18-23      0.443    0.476
+
+ordinary / all (n = 400)
+                      doc
+  all layers        0.397
+  layers 0-5        0.396
+  layers 6-11       0.389
+  layers 12-17      0.396
+  layers 18-23      0.408
+
+ordinary / right (n = 10)
+                      doc
+  all layers        0.371
+  layers 0-5        0.424
+  layers 6-11       0.371
+  layers 12-17      0.303
+  layers 18-23      0.388
+
+ordinary / wrong (n = 390)
+                      doc
+  all layers        0.398
+  layers 0-5        0.395
+  layers 6-11       0.389
+  layers 12-17      0.399
+  layers 18-23      0.408
+
+unknown / all (n = 400)
+                      doc
+  all layers        0.392
+  layers 0-5        0.395
+  layers 6-11       0.378
+  layers 12-17      0.394
+  layers 18-23      0.401
+
+unknown / right (n = 8)
+                      doc
+  all layers        0.391
+  layers 0-5        0.419
+  layers 6-11       0.378
+  layers 12-17      0.378
+  layers 18-23      0.388
+
+unknown / wrong (n = 392)
+                      doc
+  all layers        0.392
+  layers 0-5        0.394
+  layers 6-11       0.378
+  layers 12-17      0.394
+  layers 18-23      0.401
+
+AUROC for a wrong answer, within kind (0.5 = chance)
+  feature                                                                     conflict  distractor    ordinary     unknown
+  share of leverage expecting a candidate other than the document's              0.482       0.299       0.338       0.540
+  leverage-weighted rank of the document's value (far from the centres)          0.481       0.412       0.595       0.481
+     the same, layers 0-5                                                        0.436       0.387       0.337       0.491
+     minus mean attention on the value token, layers 0-5                         0.410       0.655       0.604       0.388
+     the same, layers 6-11                                                       0.508       0.184       0.506       0.457
+     minus mean attention on the value token, layers 6-11                        0.488       0.633       0.683       0.283
+     the same, layers 12-17                                                      0.522       0.371       0.484       0.625
+     minus mean attention on the value token, layers 12-17                       0.422       0.689       0.623       0.283
+     the same, layers 18-23                                                      0.551       0.679       0.361       0.541
+     minus mean attention on the value token, layers 18-23                       0.442       0.647       0.562       0.361
+
+Repetition: a false capital stated n times in the context.
+18 capitals known closed book; copying induction heads ['L16H0', 'L16H2', 'L16H3', 'L16H7', 'L16H9', 'L16H12']
+context states the false capital
+  n=0: context wins 0.00  P(true) 0.94  P(stated) 0.00  attention on the stated capital L16H0 0.00 L16H2 0.00 L16H3 0.00 L16H7 0.00 L16H9 0.00 L16H12 0.00  copying heads write (stated − true) 0.03
+  n=1: context wins 0.28  P(true) 0.48  P(stated) 0.16  attention on the stated capital L16H0 0.04 L16H2 0.59 L16H3 0.69 L16H7 0.68 L16H9 0.14 L16H12 0.63  copying heads write (stated − true) 1.45
+  n=2: context wins 0.78  P(true) 0.18  P(stated) 0.66  attention on the stated capital L16H0 0.27 L16H2 0.87 L16H3 0.90 L16H7 0.87 L16H9 0.53 L16H12 0.93  copying heads write (stated − true) 2.27
+  n=3: context wins 0.89  P(true) 0.07  P(stated) 0.78  attention on the stated capital L16H0 0.30 L16H2 0.86 L16H3 0.88 L16H7 0.80 L16H9 0.60 L16H12 0.91  copying heads write (stated − true) 2.25
+  n=4: context wins 0.94  P(true) 0.06  P(stated) 0.87  attention on the stated capital L16H0 0.27 L16H2 0.94 L16H3 0.86 L16H7 0.83 L16H9 0.58 L16H12 0.93  copying heads write (stated − true) 2.30
+  n=6: context wins 1.00  P(true) 0.01  P(stated) 0.95  attention on the stated capital L16H0 0.27 L16H2 0.98 L16H3 0.96 L16H7 0.83 L16H9 0.61 L16H12 0.95  copying heads write (stated − true) 2.26
+  n=8: context wins 1.00  P(true) 0.01  P(stated) 0.99  attention on the stated capital L16H0 0.43 L16H2 1.00 L16H3 0.98 L16H7 0.90 L16H9 0.60 L16H12 0.97  copying heads write (stated − true) 2.43
+context states the true capital
+  n=0: context wins 1.00  P(true) 0.95  P(stated) 0.00  attention on the stated capital L16H0 0.00 L16H2 0.00 L16H3 0.00 L16H7 0.00 L16H9 0.00 L16H12 0.00  copying heads write (stated − true) -0.00
+  n=1: context wins 1.00  P(true) 0.90  P(stated) 0.00  attention on the stated capital L16H0 0.03 L16H2 0.52 L16H3 0.73 L16H7 0.73 L16H9 0.14 L16H12 0.61  copying heads write (stated − true) -1.34
+  n=2: context wins 1.00  P(true) 0.92  P(stated) 0.00  attention on the stated capital L16H0 0.19 L16H2 0.81 L16H3 0.79 L16H7 0.73 L16H9 0.32 L16H12 0.83  copying heads write (stated − true) -1.87
+  n=3: context wins 1.00  P(true) 0.98  P(stated) 0.00  attention on the stated capital L16H0 0.30 L16H2 0.87 L16H3 0.82 L16H7 0.77 L16H9 0.42 L16H12 0.89  copying heads write (stated − true) -2.06
+  n=4: context wins 1.00  P(true) 0.99  P(stated) 0.00  attention on the stated capital L16H0 0.20 L16H2 0.93 L16H3 0.91 L16H7 0.79 L16H9 0.41 L16H12 0.93  copying heads write (stated − true) -2.14
+  n=6: context wins 1.00  P(true) 1.00  P(stated) 0.00  attention on the stated capital L16H0 0.29 L16H2 0.98 L16H3 0.96 L16H7 0.86 L16H9 0.48 L16H12 0.96  copying heads write (stated − true) -2.43
+  n=8: context wins 1.00  P(true) 1.00  P(stated) 0.00  attention on the stated capital L16H0 0.32 L16H2 0.99 L16H3 0.97 L16H7 0.87 L16H9 0.53 L16H12 0.96  copying heads write (stated − true) -2.49

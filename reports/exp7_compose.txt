@@ -1,0 +1,156 @@
+Network-level frames. Per source: the share of sites with a frame (none, wanders, unsettled); the
+median wander ω; distances in spreads of the network's centre from its own earlier prediction, the
+filter's and the arriving value; from the first-order composition and the leverage-weighted average of
+the heads' centres; the heads with leverage and the share of leverage of the opposite sign; κ of the
+network's centre, of the composed heads' centres and of the best head (pooled over sites with a frame).
+== frames_base_s0_final_heads.json (60 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.031; |x^-pred_j| 0.13, |x^-kal| 0.13, |x^-x_j| 0.47; to first order 0.012, to A-wavg of heads 0.03, nearest head 0.06, dominant head 0.06, head spread 0.45, heads with leverage 1, neg weight share 0.01; network centre kappa 0.884 (n=20); composed heads' kappa 0.880; best head kappa 0.905
+q   B: frame 0.10 (none 0.35, wanders 0.55, unsettled 0.00); omega 0.558; |x^-pred_j| 3.11, |x^-kal| 3.19, |x^-x_j| 1.95; to first order 6.090, to A-wavg of heads 0.59, nearest head 3.00, dominant head 3.07, head spread 0.52, heads with leverage 2, neg weight share 0.42; network centre kappa 0.011 (n=2); composed heads' kappa -1.332; best head kappa 0.215
+q   N: frame 0.65 (none 0.00, wanders 0.35, unsettled 0.00); omega 0.420; |x^-pred_j| 0.81, |x^-kal| 0.80, |x^-x_j| 1.32; to first order 0.291, to A-wavg of heads 2.52, nearest head 0.33, dominant head 1.31, head spread 0.54, heads with leverage 5, neg weight share 0.38
+all A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.062; |x^-pred_j| 0.17, |x^-kal| 0.17, |x^-x_j| 0.47; to first order 0.016, to A-wavg of heads 0.05, nearest head 0.04, dominant head 0.04, head spread 0.45, heads with leverage 1, neg weight share 0.01; network centre kappa 0.892 (n=20); composed heads' kappa 0.880; best head kappa 0.905
+all B: frame 0.10 (none 0.05, wanders 0.85, unsettled 0.00); omega 0.596; |x^-pred_j| 1.69, |x^-kal| 1.68, |x^-x_j| 2.39; to first order 0.692, to A-wavg of heads 2.90, nearest head 0.35, dominant head 0.54, head spread 0.19, heads with leverage 2, neg weight share 0.46; network centre kappa -0.218 (n=2); composed heads' kappa -5.433; best head kappa 0.122
+all N: frame 0.60 (none 0.00, wanders 0.40, unsettled 0.00); omega 0.293; |x^-pred_j| 0.89, |x^-kal| 0.93, |x^-x_j| 1.13; to first order 0.342, to A-wavg of heads 2.41, nearest head 0.35, dominant head 1.47, head spread 0.53, heads with leverage 6, neg weight share 0.37
+per-head output frames, head off-curve in [0,0.25) token units: n=5, frame 1.00, |output centre - closed form| median 0.04 sd (q90 0.07)
+per-head output frames, head off-curve in [0.25,1) token units: n=57, frame 0.96, |output centre - closed form| median 0.06 sd (q90 0.19)
+per-head output frames, head off-curve in [1,1000000000.0) token units: n=258, frame 0.07, |output centre - closed form| median 3.51 sd (q90 6.35)
+== frames_base_s1_final_heads.json (60 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.063; |x^-pred_j| 0.05, |x^-kal| 0.07, |x^-x_j| 0.50; to first order 0.035, to A-wavg of heads 0.05, nearest head 0.14, dominant head 0.25, head spread 0.18, heads with leverage 2, neg weight share 0.00; network centre kappa 0.845 (n=20); composed heads' kappa 0.859; best head kappa 0.942
+q   B: frame 0.25 (none 0.15, wanders 0.60, unsettled 0.00); omega 0.724; |x^-pred_j| 0.71, |x^-kal| 0.96, |x^-x_j| 1.20; to first order 0.992, to A-wavg of heads 0.48, nearest head 0.33, dominant head 0.80, head spread 0.21, heads with leverage 4, neg weight share 0.25; network centre kappa -0.165 (n=5); composed heads' kappa 0.123; best head kappa 0.262
+q   N: frame 0.65 (none 0.00, wanders 0.35, unsettled 0.00); omega 0.285; |x^-pred_j| 0.69, |x^-kal| 0.68, |x^-x_j| 1.38; to first order 0.465, to A-wavg of heads 0.73, nearest head 0.29, dominant head 0.73, head spread 0.39, heads with leverage 4, neg weight share 0.22
+all A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.045; |x^-pred_j| 0.09, |x^-kal| 0.13, |x^-x_j| 0.47; to first order 0.036, to A-wavg of heads 0.05, nearest head 0.12, dominant head 0.19, head spread 0.18, heads with leverage 2, neg weight share 0.00; network centre kappa 0.883 (n=20); composed heads' kappa 0.859; best head kappa 0.942
+all B: frame 0.20 (none 0.15, wanders 0.65, unsettled 0.00); omega 0.514; |x^-pred_j| 0.53, |x^-kal| 0.68, |x^-x_j| 1.38; to first order 1.166, to A-wavg of heads 0.37, nearest head 0.30, dominant head 0.80, head spread 0.36, heads with leverage 4, neg weight share 0.31; network centre kappa -0.121 (n=4); composed heads' kappa -0.473; best head kappa 0.296
+all N: frame 0.70 (none 0.00, wanders 0.30, unsettled 0.00); omega 0.323; |x^-pred_j| 0.57, |x^-kal| 0.57, |x^-x_j| 0.93; to first order 0.394, to A-wavg of heads 0.82, nearest head 0.10, dominant head 0.65, head spread 0.42, heads with leverage 4, neg weight share 0.23
+per-head output frames, head off-curve in [0.25,1) token units: n=95, frame 0.62, |output centre - closed form| median 0.06 sd (q90 0.30)
+per-head output frames, head off-curve in [1,1000000000.0) token units: n=225, frame 0.09, |output centre - closed form| median 0.64 sd (q90 1.24)
+== frames_base_s2_final_heads.json (60 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.068; |x^-pred_j| 0.07, |x^-kal| 0.09, |x^-x_j| 0.68; to first order 0.028, to A-wavg of heads 0.09, nearest head 0.07, dominant head 0.21, head spread 0.31, heads with leverage 5, neg weight share 0.00; network centre kappa 0.802 (n=20); composed heads' kappa 0.813; best head kappa 0.898
+q   B: frame 0.10 (none 0.25, wanders 0.60, unsettled 0.05); omega 0.768; |x^-pred_j| 0.80, |x^-kal| 0.87, |x^-x_j| 1.58; to first order 0.686, to A-wavg of heads 0.42, nearest head 0.24, dominant head 0.29, head spread 0.53, heads with leverage 4, neg weight share 0.19; network centre kappa -0.274 (n=2); composed heads' kappa 0.019; best head kappa 0.293
+q   N: frame 0.90 (none 0.00, wanders 0.10, unsettled 0.00); omega 0.056; |x^-pred_j| 0.51, |x^-kal| 0.53, |x^-x_j| 0.85; to first order 0.092, to A-wavg of heads 3.05, nearest head 0.64, dominant head 1.53, head spread 1.83, heads with leverage 3, neg weight share 0.25
+all A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.047; |x^-pred_j| 0.10, |x^-kal| 0.10, |x^-x_j| 0.60; to first order 0.031, to A-wavg of heads 0.09, nearest head 0.02, dominant head 0.19, head spread 0.31, heads with leverage 5, neg weight share 0.00; network centre kappa 0.844 (n=20); composed heads' kappa 0.813; best head kappa 0.898
+all B: frame 0.05 (none 0.25, wanders 0.65, unsettled 0.05); omega 0.743; |x^-pred_j| 0.59, |x^-kal| 0.65, |x^-x_j| 0.88; to first order 0.704, to A-wavg of heads 0.54, nearest head 0.06, dominant head 0.17, head spread 0.62, heads with leverage 5, neg weight share 0.16; network centre kappa -0.130 (n=1); composed heads' kappa -0.124; best head kappa 0.034
+all N: frame 0.85 (none 0.00, wanders 0.15, unsettled 0.00); omega 0.061; |x^-pred_j| 0.56, |x^-kal| 0.58, |x^-x_j| 0.99; to first order 0.112, to A-wavg of heads 3.00, nearest head 0.60, dominant head 1.57, head spread 1.85, heads with leverage 3, neg weight share 0.25
+per-head output frames, head off-curve in [0.25,1) token units: n=106, frame 0.61, |output centre - closed form| median 0.10 sd (q90 0.26)
+per-head output frames, head off-curve in [1,1000000000.0) token units: n=214, frame 0.07, |output centre - closed form| median 1.88 sd (q90 3.42)
+== frames_base_s0_init.json (48 sites)
+q   A: frame 0.31 (none 0.00, wanders 0.44, unsettled 0.25); omega 0.558; |x^-pred_j| 3.30, |x^-kal| 4.52, |x^-x_j| 5.00; to first order 11.635, to A-wavg of heads 1.87, nearest head 2.73, dominant head 3.94, head spread 1.88, heads with leverage 5, neg weight share 0.39; network centre kappa 0.074 (n=5); composed heads' kappa -0.003; best head kappa 0.067
+q   B: frame 0.38 (none 0.06, wanders 0.38, unsettled 0.19); omega 0.620; |x^-pred_j| 3.41, |x^-kal| 3.78, |x^-x_j| 4.60; to first order 5.826, to A-wavg of heads 5.48, nearest head 3.61, dominant head 5.15, head spread 0.87, heads with leverage 4, neg weight share 0.42; network centre kappa 0.073 (n=6); composed heads' kappa 0.016; best head kappa 0.036
+q   N: frame 0.62 (none 0.00, wanders 0.38, unsettled 0.00); omega 0.425; |x^-pred_j| 1.82, |x^-kal| 1.03, |x^-x_j| 0.73; to first order 1.064, to A-wavg of heads 2.85, nearest head 0.27, dominant head 2.30, head spread 0.89, heads with leverage 4, neg weight share 0.34
+== frames_walks_s0_final.json (60 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.029; |x^-pred_j| 0.14, |x^-kal| 0.11, |x^-x_j| 0.43; to first order 0.012, to A-wavg of heads 0.04, nearest head 0.04, dominant head 0.04, head spread 0.30, heads with leverage 1, neg weight share 0.00; network centre kappa 0.876 (n=20); composed heads' kappa 0.872; best head kappa 0.889
+q   B: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.058; |x^-pred_j| 0.17, |x^-kal| 0.16, |x^-x_j| 0.80; to first order 0.026, to A-wavg of heads 0.07, nearest head 0.05, dominant head 0.05, head spread 0.19, heads with leverage 2, neg weight share 0.00; network centre kappa 0.967 (n=20); composed heads' kappa 0.974; best head kappa 0.960
+q   N: frame 0.85 (none 0.00, wanders 0.15, unsettled 0.00); omega 0.312; |x^-pred_j| 1.22, |x^-kal| 1.23, |x^-x_j| 1.32; to first order 0.387, to A-wavg of heads 3.01, nearest head 0.55, dominant head 1.53, head spread 0.52, heads with leverage 5, neg weight share 0.40
+all A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.025; |x^-pred_j| 0.16, |x^-kal| 0.13, |x^-x_j| 0.45; to first order 0.013, to A-wavg of heads 0.04, nearest head 0.03, dominant head 0.03, head spread 0.30, heads with leverage 1, neg weight share 0.00; network centre kappa 0.885 (n=20); composed heads' kappa 0.872; best head kappa 0.889
+all B: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.032; |x^-pred_j| 0.18, |x^-kal| 0.15, |x^-x_j| 0.80; to first order 0.011, to A-wavg of heads 0.05, nearest head 0.02, dominant head 0.02, head spread 0.19, heads with leverage 2, neg weight share 0.00; network centre kappa 0.966 (n=20); composed heads' kappa 0.974; best head kappa 0.960
+all N: frame 0.80 (none 0.00, wanders 0.20, unsettled 0.00); omega 0.407; |x^-pred_j| 1.13, |x^-kal| 1.13, |x^-x_j| 1.37; to first order 0.266, to A-wavg of heads 2.66, nearest head 0.52, dominant head 1.54, head spread 0.51, heads with leverage 5, neg weight share 0.39
+== frames_walks_s1_final.json (48 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.038; |x^-pred_j| 0.06, |x^-kal| 0.05, |x^-x_j| 0.44; to first order 0.016, to A-wavg of heads 0.04, nearest head 0.06, dominant head 0.10, head spread 0.13, heads with leverage 2, neg weight share 0.00; network centre kappa 0.831 (n=16); composed heads' kappa 0.830; best head kappa 0.930
+q   B: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.036; |x^-pred_j| 0.20, |x^-kal| 0.20, |x^-x_j| 0.80; to first order 0.035, to A-wavg of heads 0.07, nearest head 0.11, dominant head 0.18, head spread 0.17, heads with leverage 2, neg weight share 0.02; network centre kappa 0.924 (n=16); composed heads' kappa 0.884; best head kappa 0.900
+q   N: frame 0.94 (none 0.00, wanders 0.06, unsettled 0.00); omega 0.289; |x^-pred_j| 0.69, |x^-kal| 0.70, |x^-x_j| 0.71; to first order 0.884, to A-wavg of heads 1.23, nearest head 0.19, dominant head 0.60, head spread 0.58, heads with leverage 6, neg weight share 0.42
+== frames_lownoise_s0_final.json (48 sites)
+q   A: frame 0.06 (none 0.88, wanders 0.06, unsettled 0.00); omega 0.502; |x^-pred_j| 3.46, |x^-kal| 3.55, |x^-x_j| 2.80; to first order 1.096, to A-wavg of heads 4.63, nearest head 4.56, dominant head 4.90, head spread 0.17, heads with leverage 2, neg weight share 0.25; network centre kappa 0.146 (n=1); composed heads' kappa 0.747; best head kappa 0.633
+q   B: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.067; |x^-pred_j| 1.51, |x^-kal| 1.56, |x^-x_j| 1.72; to first order 0.049, to A-wavg of heads 0.16, nearest head 0.12, dominant head 0.12, head spread 0.55, heads with leverage 2, neg weight share 0.01; network centre kappa 0.139 (n=16); composed heads' kappa 0.206; best head kappa 0.148
+q   N: frame 0.69 (none 0.00, wanders 0.31, unsettled 0.00); omega 0.225; |x^-pred_j| 0.58, |x^-kal| 0.60, |x^-x_j| 0.94; to first order 0.475, to A-wavg of heads 0.59, nearest head 0.14, dominant head 0.49, head spread 0.67, heads with leverage 6, neg weight share 0.35
+== frames_lownoise_s1_final.json (48 sites)
+q   A: frame 0.06 (none 0.94, wanders 0.00, unsettled 0.00); omega 0.085; |x^-pred_j| 0.04, |x^-kal| 0.05, |x^-x_j| 0.17; to first order 0.020, to A-wavg of heads 0.03, nearest head 0.13, dominant head 0.13, head spread 0.57, heads with leverage 3, neg weight share 0.08; network centre kappa 0.995 (n=1); composed heads' kappa 0.975; best head kappa 0.999
+q   B: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.177; |x^-pred_j| 1.37, |x^-kal| 1.41, |x^-x_j| 1.65; to first order 0.114, to A-wavg of heads 0.86, nearest head 0.22, dominant head 1.31, head spread 0.75, heads with leverage 3, neg weight share 0.00; network centre kappa 0.202 (n=16); composed heads' kappa 0.042; best head kappa 0.062
+q   N: frame 0.69 (none 0.00, wanders 0.31, unsettled 0.00); omega 0.302; |x^-pred_j| 1.91, |x^-kal| 1.90, |x^-x_j| 1.68; to first order 0.265, to A-wavg of heads 0.76, nearest head 1.50, dominant head 1.50, head spread 0.54, heads with leverage 5, neg weight share 0.17
+== frames_noln_s0_final.json (48 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.022; |x^-pred_j| 0.10, |x^-kal| 0.09, |x^-x_j| 0.60; to first order 0.011, to A-wavg of heads 0.09, nearest head 0.04, dominant head 0.05, head spread 0.23, heads with leverage 4, neg weight share 0.00; network centre kappa 0.867 (n=16); composed heads' kappa 0.863; best head kappa 0.923
+q   B: frame 0.12 (none 0.12, wanders 0.75, unsettled 0.00); omega 0.841; |x^-pred_j| 0.18, |x^-kal| 0.24, |x^-x_j| 0.35; to first order 1.072, to A-wavg of heads 0.04, nearest head 0.23, dominant head 0.23, head spread 0.11, heads with leverage 2, neg weight share 0.42; network centre kappa -0.185 (n=2); composed heads' kappa -2.051; best head kappa 0.190
+q   N: frame 0.81 (none 0.00, wanders 0.19, unsettled 0.00); omega 0.093; |x^-pred_j| 0.59, |x^-kal| 0.58, |x^-x_j| 0.82; to first order 0.139, to A-wavg of heads 0.92, nearest head 0.07, dominant head 0.79, head spread 0.25, heads with leverage 6, neg weight share 0.41
+== frames_nomlp_s0_final.json (48 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.045; |x^-pred_j| 0.18, |x^-kal| 0.17, |x^-x_j| 0.58; to first order 0.025, to A-wavg of heads 0.05, nearest head 0.03, dominant head 0.03, head spread 0.60, heads with leverage 1, neg weight share 0.01; network centre kappa 0.873 (n=16); composed heads' kappa 0.869; best head kappa 0.878
+q   B: frame 0.25 (none 0.06, wanders 0.69, unsettled 0.00); omega 0.532; |x^-pred_j| 0.42, |x^-kal| 0.48, |x^-x_j| 1.18; to first order 0.180, to A-wavg of heads 0.23, nearest head 0.08, dominant head 0.11, head spread 0.07, heads with leverage 2, neg weight share 0.41; network centre kappa -0.125 (n=4); composed heads' kappa -1.902; best head kappa 0.274
+q   N: frame 0.75 (none 0.00, wanders 0.25, unsettled 0.00); omega 0.267; |x^-pred_j| 1.52, |x^-kal| 1.51, |x^-x_j| 1.92; to first order 0.397, to A-wavg of heads 1.29, nearest head 0.65, dominant head 1.27, head spread 0.63, heads with leverage 6, neg weight share 0.38
+== frames_L1_s0_final.json (48 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.025; |x^-pred_j| 0.07, |x^-kal| 0.09, |x^-x_j| 0.67; to first order 0.018, to A-wavg of heads 0.09, nearest head 0.09, dominant head 0.12, head spread 0.23, heads with leverage 2, neg weight share 0.00; network centre kappa 0.823 (n=16); composed heads' kappa 0.824; best head kappa 0.919
+q   B: frame 0.94 (none 0.00, wanders 0.06, unsettled 0.00); omega 0.086; |x^-pred_j| 0.86, |x^-kal| 1.02, |x^-x_j| 0.57; to first order 0.130, to A-wavg of heads 0.30, nearest head 0.13, dominant head 0.13, head spread 0.22, heads with leverage 2, neg weight share 0.08; network centre kappa 0.102 (n=15); composed heads' kappa 0.089; best head kappa 0.385
+q   N: frame 0.38 (none 0.00, wanders 0.62, unsettled 0.00); omega 0.325; |x^-pred_j| 1.01, |x^-kal| 1.02, |x^-x_j| 0.66; to first order 0.441, to A-wavg of heads 0.66, nearest head 0.32, dominant head 0.87, head spread 0.26, heads with leverage 4, neg weight share 0.38
+== frames_L1_s1_final.json (48 sites)
+q   A: frame 0.94 (none 0.00, wanders 0.06, unsettled 0.00); omega 0.059; |x^-pred_j| 0.11, |x^-kal| 0.19, |x^-x_j| 1.02; to first order 0.046, to A-wavg of heads 0.05, nearest head 0.07, dominant head 0.07, head spread 0.26, heads with leverage 1, neg weight share 0.02; network centre kappa 0.802 (n=15); composed heads' kappa 0.803; best head kappa 0.816
+q   B: frame 0.88 (none 0.00, wanders 0.12, unsettled 0.00); omega 0.058; |x^-pred_j| 0.94, |x^-kal| 1.24, |x^-x_j| 0.96; to first order 0.110, to A-wavg of heads 0.24, nearest head 0.11, dominant head 0.31, head spread 0.32, heads with leverage 3, neg weight share 0.02; network centre kappa 0.135 (n=14); composed heads' kappa 0.127; best head kappa 0.186
+q   N: frame 0.94 (none 0.00, wanders 0.06, unsettled 0.00); omega 0.057; |x^-pred_j| 0.32, |x^-kal| 0.33, |x^-x_j| 0.96; to first order 0.061, to A-wavg of heads 0.38, nearest head 0.22, dominant head 0.28, head spread 0.17, heads with leverage 4, neg weight share 0.36
+== frames_L3_s0_final.json (48 sites)
+q   A: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.022; |x^-pred_j| 0.10, |x^-kal| 0.09, |x^-x_j| 0.64; to first order 0.013, to A-wavg of heads 0.07, nearest head 0.09, dominant head 0.13, head spread 0.27, heads with leverage 3, neg weight share 0.01; network centre kappa 0.877 (n=16); composed heads' kappa 0.850; best head kappa 0.957
+q   B: frame 0.31 (none 0.00, wanders 0.69, unsettled 0.00); omega 0.420; |x^-pred_j| 0.78, |x^-kal| 0.80, |x^-x_j| 0.83; to first order 0.317, to A-wavg of heads 0.27, nearest head 0.15, dominant head 0.20, head spread 0.22, heads with leverage 2, neg weight share 0.27; network centre kappa -0.009 (n=5); composed heads' kappa -0.312; best head kappa 0.142
+q   N: frame 1.00 (none 0.00, wanders 0.00, unsettled 0.00); omega 0.173; |x^-pred_j| 0.78, |x^-kal| 0.76, |x^-x_j| 0.86; to first order 0.181, to A-wavg of heads 0.88, nearest head 0.28, dominant head 0.99, head spread 0.67, heads with leverage 6, neg weight share 0.35
+
+With the heads whose centre tracks the walk zeroed (weight q), against none removed:
+  base s0, without 1.1: A: frame 1.00 -> 0.75; network centre κ 0.88 (n=20) -> 0.41 (n=15)
+  base s0, without 1.1: B: frame 0.10 -> 0.85; network centre κ 0.01 (n=2) -> -0.10 (n=17)
+  base s1, without 0.0+1.0: A: frame 1.00 -> 0.80; network centre κ 0.85 (n=20) -> 0.23 (n=16)
+  base s1, without 0.0+1.0: B: frame 0.25 -> 0.50; network centre κ -0.16 (n=5) -> -0.23 (n=10)
+  base s2, without 0.2+0.3+1.0+1.2+1.3: A: frame 1.00 -> 1.00; network centre κ 0.80 (n=20) -> 0.10 (n=20)
+  base s2, without 0.2+0.3+1.0+1.2+1.3: B: frame 0.10 -> 0.15; network centre κ -0.27 (n=2) -> -0.03 (n=3)
+
+The conditions (weight q, pooled over the seeds): per source, sites, frame share, none, median ω,
+|centre − own earlier prediction|, |centre − first order|, the share with the dominant head reachable
+and little cancellation, the share with the weight closed at the output, the largest attention,
+and κ of the network's centre / the composed heads / the best head.
+variant   seeds  src   n  frame  none      ω  |x̂−pred|  |x̂−1st|  clean  closed  max a  κ net / composed / best
+--------  -----  ---  --  -----  ----  -----  ---------  --------  -----  ------  -----  -----------------------
+base      0,1,2    A  60   1.00  0.00  0.041       0.07     0.025   0.98    0.00   0.53       0.84 / 0.85 / 0.92
+base      0,1,2    B  60   0.15  0.25  0.743       0.71     0.733   0.03    0.27   0.85     -0.15 / -0.22 / 0.22
+base      0,1,2    N  60   0.73  0.00  0.120       0.71     0.269   0.00    0.00   0.01
+walks       0,1    A  36   1.00  0.00  0.033       0.09     0.014   1.00    0.00   0.50       0.86 / 0.85 / 0.91
+walks       0,1    B  36   1.00  0.00  0.055       0.19     0.027   1.00    0.00   0.73       0.95 / 0.93 / 0.93
+walks       0,1    N  36   0.89  0.00  0.297       0.83     0.422   0.00    0.00   0.02
+lownoise    0,1    A  32   0.06  0.91  0.294       1.75     0.558   0.16    0.94   0.99       0.57 / 0.86 / 1.00
+lownoise    0,1    B  32   1.00  0.00  0.084       1.37     0.092   0.50    0.00   1.00       0.17 / 0.12 / 0.10
+lownoise    0,1    N  32   0.69  0.00  0.254       0.82     0.370   0.00    0.00   0.02
+noln          0    A  16   1.00  0.00  0.022       0.10     0.011   1.00    0.00   0.57       0.87 / 0.86 / 0.92
+noln          0    B  16   0.12  0.12  0.841       0.18     1.072   0.00    0.19   0.70     -0.18 / -2.05 / 0.15
+noln          0    N  16   0.81  0.00  0.093       0.59     0.139   0.00    0.00   0.01
+nomlp         0    A  16   1.00  0.00  0.045       0.18     0.025   1.00    0.00   0.43       0.87 / 0.87 / 0.88
+nomlp         0    B  16   0.25  0.06  0.532       0.42     0.180   0.00    0.06   0.72     -0.13 / -1.90 / 0.25
+nomlp         0    N  16   0.75  0.00  0.267       1.52     0.397   0.00    0.06   0.02
+L1          0,1    A  32   0.97  0.00  0.026       0.09     0.026   0.94    0.00   0.48       0.81 / 0.81 / 0.87
+L1          0,1    B  32   0.91  0.00  0.075       0.93     0.130   0.44    0.00   0.99       0.12 / 0.11 / 0.33
+L1          0,1    N  32   0.66  0.00  0.098       0.51     0.095   0.00    0.00   0.01
+L3            0    A  16   1.00  0.00  0.022       0.10     0.013   1.00    0.00   0.42       0.88 / 0.85 / 0.96
+L3            0    B  16   0.31  0.00  0.420       0.78     0.317   0.00    0.00   0.61     -0.01 / -0.31 / 0.14
+L3            0    N  16   1.00  0.00  0.173       0.78     0.181   0.00    0.00   0.01
+base (180 sites, weight q): network frame share by the heads' condition at the output
+   dominant head reachable (off<1), little cancellation (neg<0.1): n=61, frame 0.97, wanders 0.03, none 0.00, median omega 0.05, |centre - first order| 0.025 sd
+   dominant head reachable, cancellation (neg>=0.1): n=35, frame 0.17, wanders 0.43, none 0.37, median omega 2.18, |centre - first order| 0.448 sd
+   dominant head unreachable (off>=1), little cancellation: n=14, frame 0.50, wanders 0.50, none 0.00, median omega 1.16, |centre - first order| 0.051 sd
+   dominant head unreachable, cancellation: n=70, frame 0.59, wanders 0.39, none 0.03, median omega 0.81, |centre - first order| 0.426 sd
+   dominant head saturated (a_j>0.95): n=1, frame 0.00, wanders 1.00, none 0.00, median omega 1.66, |centre - first order| nan sd
+   weight closed at the output (|A|/|J| < 0.05 at the arriving value): n=16, frame 0.00, wanders 0.25, none 0.75, median omega 2.44, |centre - first order| nan sd
+   weight open at the output (|A|/|J| >= 0.05): n=164, frame 0.69, wanders 0.29, none 0.02, median omega 0.17, |centre - first order| 0.052 sd
+walks (108 sites, weight q): network frame share by the heads' condition at the output
+   dominant head reachable (off<1), little cancellation (neg<0.1): n=72, frame 1.00, wanders 0.00, none 0.00, median omega 0.04, |centre - first order| 0.017 sd
+   dominant head unreachable, cancellation: n=36, frame 0.89, wanders 0.11, none 0.00, median omega 0.31, |centre - first order| 0.422 sd
+   weight open at the output (|A|/|J| >= 0.05): n=108, frame 0.96, wanders 0.04, none 0.00, median omega 0.06, |centre - first order| 0.030 sd
+lownoise (96 sites, weight q): network frame share by the heads' condition at the output
+   dominant head reachable (off<1), little cancellation (neg<0.1): n=21, frame 0.81, wanders 0.00, none 0.19, median omega 0.07, |centre - first order| 0.043 sd
+   dominant head reachable, cancellation (neg>=0.1): n=16, frame 0.06, wanders 0.06, none 0.88, median omega 0.84, |centre - first order| 1.096 sd
+   dominant head unreachable (off>=1), little cancellation: n=18, frame 0.94, wanders 0.06, none 0.00, median omega 0.15, |centre - first order| 0.132 sd
+   dominant head unreachable, cancellation: n=41, frame 0.51, wanders 0.22, none 0.27, median omega 0.63, |centre - first order| 0.475 sd
+   dominant head saturated (a_j>0.95): n=6, frame 0.00, wanders 0.00, none 1.00, median omega nan, |centre - first order| nan sd
+   weight closed at the output (|A|/|J| < 0.05 at the arriving value): n=30, frame 0.03, wanders 0.00, none 0.97, median omega 0.50, |centre - first order| 1.096 sd
+   weight open at the output (|A|/|J| >= 0.05): n=66, frame 0.83, wanders 0.17, none 0.00, median omega 0.20, |centre - first order| 0.171 sd
+noln (48 sites, weight q): network frame share by the heads' condition at the output
+   dominant head reachable (off<1), little cancellation (neg<0.1): n=16, frame 1.00, wanders 0.00, none 0.00, median omega 0.02, |centre - first order| 0.011 sd
+   dominant head reachable, cancellation (neg>=0.1): n=16, frame 0.12, wanders 0.75, none 0.12, median omega 2.07, |centre - first order| 1.072 sd
+   dominant head unreachable, cancellation: n=16, frame 0.81, wanders 0.19, none 0.00, median omega 0.22, |centre - first order| 0.139 sd
+   weight closed at the output (|A|/|J| < 0.05 at the arriving value): n=3, frame 0.00, wanders 0.33, none 0.67, median omega 7.14, |centre - first order| nan sd
+   weight open at the output (|A|/|J| >= 0.05): n=45, frame 0.69, wanders 0.31, none 0.00, median omega 0.11, |centre - first order| 0.040 sd
+nomlp (48 sites, weight q): network frame share by the heads' condition at the output
+   dominant head reachable (off<1), little cancellation (neg<0.1): n=16, frame 1.00, wanders 0.00, none 0.00, median omega 0.04, |centre - first order| 0.025 sd
+   dominant head reachable, cancellation (neg>=0.1): n=16, frame 0.25, wanders 0.69, none 0.06, median omega 2.12, |centre - first order| 0.180 sd
+   dominant head unreachable, cancellation: n=16, frame 0.75, wanders 0.25, none 0.00, median omega 0.30, |centre - first order| 0.397 sd
+   weight closed at the output (|A|/|J| < 0.05 at the arriving value): n=2, frame 0.00, wanders 1.00, none 0.00, median omega 2.80, |centre - first order| nan sd
+   weight open at the output (|A|/|J| >= 0.05): n=46, frame 0.70, wanders 0.28, none 0.02, median omega 0.27, |centre - first order| 0.034 sd
+L1 (96 sites, weight q): network frame share by the heads' condition at the output
+   dominant head reachable (off<1), little cancellation (neg<0.1): n=44, frame 1.00, wanders 0.00, none 0.00, median omega 0.04, |centre - first order| 0.030 sd
+   dominant head reachable, cancellation (neg>=0.1): n=14, frame 0.79, wanders 0.21, none 0.00, median omega 0.50, |centre - first order| 0.113 sd
+   dominant head unreachable (off>=1), little cancellation: n=5, frame 0.80, wanders 0.20, none 0.00, median omega 0.06, |centre - first order| 0.113 sd
+   dominant head unreachable, cancellation: n=33, frame 0.67, wanders 0.33, none 0.00, median omega 0.33, |centre - first order| 0.122 sd
+   dominant head saturated (a_j>0.95): n=1, frame 1.00, wanders 0.00, none 0.00, median omega 0.54, |centre - first order| 1.789 sd
+   weight open at the output (|A|/|J| >= 0.05): n=96, frame 0.84, wanders 0.16, none 0.00, median omega 0.08, |centre - first order| 0.055 sd
+L3 (48 sites, weight q): network frame share by the heads' condition at the output
+   dominant head reachable (off<1), little cancellation (neg<0.1): n=16, frame 1.00, wanders 0.00, none 0.00, median omega 0.02, |centre - first order| 0.013 sd
+   dominant head reachable, cancellation (neg>=0.1): n=16, frame 0.31, wanders 0.69, none 0.00, median omega 1.38, |centre - first order| 0.317 sd
+   dominant head unreachable, cancellation: n=16, frame 1.00, wanders 0.00, none 0.00, median omega 0.17, |centre - first order| 0.181 sd
+   weight open at the output (|A|/|J| >= 0.05): n=48, frame 0.77, wanders 0.23, none 0.00, median omega 0.15, |centre - first order| 0.047 sd

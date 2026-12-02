@@ -1,0 +1,319 @@
+Per noisy seed (k = 3, p = 0.2): recipe; two-hop accuracy [Bayes]; T1, how often the answer follows
+the intermediate moved alone [optimum]; route; the second hop head on that route (q: at the question
+over B's copies; br: at the bridge over B's earlier copies), its weigh share, κ_E [ceiling], κ_X
+[ceiling], untrained κ_E, and κ_E on clean-repeat contexts; one-hop accuracy:
+seed                                    recipe         acc2           T1                  route    head  weigh          κ_E          κ_X  untr.  clean ctx  acc1
+----  ----------------------------------------  -----------  -----------  ---------------------  ------  -----  -----------  -----------  -----  ---------  ----
+0     26k + continued to 50k (fresh optimiser)  0.25 [0.90]  0.23 [0.91]                   none       –   0.05  0.20 [0.84]  0.16 [0.68]   0.06          –  0.27
+1     26k + continued to 50k (fresh optimiser)  0.87 [0.90]  0.88 [0.91]  chain at the question   q 2.2   0.89  0.78 [0.88]  0.67 [0.72]   0.05       0.98  0.94
+2     26k + continued to 50k (fresh optimiser)  0.81 [0.90]  0.82 [0.91]    carried back from B  br 1.3   0.76  0.64 [0.84]  0.52 [0.68]   0.06       0.89  0.94
+3                              straight to 50k  0.79 [0.90]  0.78 [0.91]    carried back from B  br 1.0   0.78  0.66 [0.84]  0.53 [0.68]   0.07       0.95  0.94
+4                              straight to 50k  0.34 [0.90]  0.31 [0.91]                   none       –   0.01  0.09 [0.84]  0.07 [0.68]   0.07          –  0.93
+5                              straight to 50k  0.90 [0.90]  0.89 [0.91]  chain at the question   q 2.1   0.79  0.76 [0.88]  0.62 [0.72]   0.05       0.96  0.93
+
+Pooled over the 4 of 6 noisy seeds that answer two hops (routes: carried back from B, chain at the question):
+  two-hop accuracy: mean 0.84, range 0.79-0.90
+  Bayes optimum: mean 0.90, range 0.90-0.90
+  T1 (follows b): mean 0.84, range 0.78-0.89
+  second hop head, weigh share: mean 0.80, range 0.76-0.89
+  its κ_E: mean 0.71, range 0.64-0.78
+  ceiling (κ_E): mean 0.86, range 0.84-0.88
+  its κ_X: mean 0.58, range 0.52-0.67
+  untrained κ_E: mean 0.06, range 0.05-0.07
+  κ_E on clean contexts: mean 0.94, range 0.89-0.98
+  κ_E as a share of its ceiling: mean 0.82, range 0.76-0.89
+  weighing second hop heads with κ_E > 0.5: 4 of 4
+
+Networks and recipes: func_k3_p0.2_attn3_s0_n50000: 26k + continued to 50k (fresh optimiser); func_k3_p0.2_attn3_s1_n50000: 26k + continued to 50k (fresh optimiser); func_k3_p0.2_attn3_s2_n50000: 26k + continued to 50k (fresh optimiser); func_k3_p0.2_attn3_s3_n50000: straight to 50k; func_k3_p0.2_attn3_s4_n50000: straight to 50k; func_k3_p0.2_attn3_s5_n50000: straight to 50k; func_k3_p0.0_attn3_s0_n50000: straight to 50k; func_k3_p0.0_attn3_s1_n50000: straight to 50k
+
+Accuracy against the optima, T1 (the answer follows the intermediate moved alone, b) against the
+optimum's, the cause moved (a), the route, and one-hop accuracy against its optimum:
+network                       acc2  Bayes   maj  follow b  opt b  follow a                  route  acc1  opt1
+----------------------------  ----  -----  ----  --------  -----  --------  ---------------------  ----  ----
+func_k3_p0.2_attn3_s0_n50000  0.25   0.90  0.89      0.23   0.91      0.20                   none  0.27  0.94
+func_k3_p0.2_attn3_s1_n50000  0.87   0.90  0.89      0.88   0.91      0.91  chain at the question  0.94  0.94
+func_k3_p0.2_attn3_s2_n50000  0.81   0.90  0.89      0.82   0.91      0.83    carried back from B  0.94  0.94
+func_k3_p0.2_attn3_s3_n50000  0.79   0.90  0.89      0.78   0.91      0.74    carried back from B  0.94  0.94
+func_k3_p0.2_attn3_s4_n50000  0.34   0.90  0.89      0.31   0.91      0.34                   none  0.93  0.94
+func_k3_p0.2_attn3_s5_n50000  0.90   0.90  0.89      0.89   0.91      0.89  chain at the question  0.93  0.94
+func_k3_p0.0_attn3_s0_n50000  0.24   1.00  1.00      0.23   1.00      0.26                   none  0.29  1.00
+func_k3_p0.0_attn3_s1_n50000  0.35   1.00  1.00      0.33   1.00      0.29                   none  1.00  1.00
+exp8 chain_attn3_s0           0.93   1.00  1.00      0.94   1.00      0.88    carried back from B  1.00  1.00
+exp8 chain_attn3_s1           1.00   1.00  1.00      1.00   1.00      1.00  chain at the question  1.00  1.00
+exp8 chain_attn3_s2           0.80   1.00  1.00      0.80   1.00      0.80    carried back from B  1.00  1.00
+exp8 chain_attn4_s0           1.00   1.00  1.00      1.00   1.00      1.00  chain at the question  1.00  1.00
+exp8 chain_attn4_s1           1.00   1.00  1.00      1.00   1.00      1.00  chain at the question  1.00  1.00
+exp8 chain_mlp3_s0            1.00   1.00  1.00      1.00   1.00      1.00  chain at the question  1.00  1.00
+exp8 chain_mlp3_s1            0.74   1.00  1.00      0.71   1.00      0.64    carried back from B  1.00  1.00
+
+The second hop at the bridge: the head at the copies of A's statement (token B) with the most
+attention on B's earlier copies; weigh share and concentrated share by the paper's rule over those
+copies (sites with at least two earlier copies; one for k = 1); κ_E of its centre for B's statement
+moved alone, the input's response generative (E) or replayed at τ (X), coverage; [untrained]:
+network                       head   att  weigh  conc    κ_E    κ_X   cov   ceil E/X  [att  weigh   κ_E]
+----------------------------  ----  ----  -----  ----  -----  -----  ----  ---------  ----  -----  -----
+func_k3_p0.2_attn3_s0_n50000   2.0  0.11   0.05  0.00   0.20   0.16  0.34  0.84/0.68  0.05   0.00   0.06
+func_k3_p0.2_attn3_s1_n50000   2.1  0.53   0.62  0.00   0.57   0.47  0.54  0.84/0.68  0.05   0.00   0.06
+func_k3_p0.2_attn3_s2_n50000   1.3  0.61   0.76  0.00   0.64   0.52  0.62  0.84/0.68  0.05   0.00   0.06
+func_k3_p0.2_attn3_s3_n50000   1.0  0.67   0.78  0.00   0.66   0.53  0.64  0.84/0.68  0.05   0.00   0.07
+func_k3_p0.2_attn3_s4_n50000   0.3  0.08   0.01  0.00   0.09   0.07  0.36  0.84/0.68  0.05   0.00   0.07
+func_k3_p0.2_attn3_s5_n50000   2.3  0.13   0.01  0.00   0.18   0.14  0.53  0.84/0.68  0.05   0.00   0.06
+func_k3_p0.0_attn3_s0_n50000   0.3  0.09   0.01  0.00   0.11   0.11  0.52  1.00/1.00  0.05   0.00   0.06
+func_k3_p0.0_attn3_s1_n50000   2.2  0.90   0.81  0.10   0.91   0.91  0.63  1.00/1.00  0.05   0.00   0.06
+exp8 chain_attn3_s0            1.3  0.94   0.00  0.79   0.01   0.01  0.52  0.00/0.00  0.07   0.00  -0.08
+exp8 chain_attn3_s1            2.0  0.88   0.00  0.72  -0.29  -0.25  0.23  0.00/0.00  0.07   0.00  -0.09
+exp8 chain_attn3_s2            1.0  0.96   0.00  0.90  -0.13  -0.14  0.45  0.00/0.00  0.06   0.00  -0.08
+exp8 chain_attn4_s0            3.0  0.95   0.00  0.90  -0.26  -0.19  0.35  0.00/0.00  0.06   0.00  -0.08
+exp8 chain_attn4_s1            2.3  0.31   0.00  0.10  -0.14  -0.14  0.54  0.00/0.00  0.07   0.00  -0.08
+exp8 chain_mlp3_s0             2.1  0.80   0.00  0.58  -0.11  -0.11  0.40  0.00/0.00  0.07   0.00  -0.08
+exp8 chain_mlp3_s1             1.3  0.99   0.00  1.00  -0.21  -0.22  0.72  0.00/0.00  0.07   0.00  -0.08
+
+At the question, two-hop items: the head with the most attention on A's copies (it reads what the
+bridge carried), its weigh share over them and κ of its centre for B's statement moved alone (X,
+replayed input at A's copies) and for A's moved (Xa); and the head with the most attention on B's
+copies (a chain at the question), its weigh and concentrated shares, κ_E and κ_X; ceilings E/X:
+network                       A-head   att  weigh     κ_X b  κ_X a  B-head   att  weigh  conc    κ_E    κ_X   ceil E/X
+----------------------------  ------  ----  -----  --------  -----  ------  ----  -----  ----  -----  -----  ---------
+func_k3_p0.2_attn3_s0_n50000     2.1  0.13   0.04     -1.54   0.16     1.0  0.13   0.06  0.01   0.23   0.18  0.88/0.72
+func_k3_p0.2_attn3_s1_n50000     1.1  0.94   1.00     -0.87   0.70     2.2  0.80   0.89  0.00   0.78   0.67  0.88/0.72
+func_k3_p0.2_attn3_s2_n50000     2.2  0.95   0.98      0.40   0.33     2.3  0.16   0.04  0.00   0.02   0.00  0.88/0.72
+func_k3_p0.2_attn3_s3_n50000     2.0  0.91   1.00      0.45   0.39     0.3  0.12   0.04  0.00   0.12   0.10  0.88/0.72
+func_k3_p0.2_attn3_s4_n50000     0.1  0.13   0.04         –   0.09     2.2  0.19   0.07  0.00   0.20   0.15  0.88/0.72
+func_k3_p0.2_attn3_s5_n50000     1.3  0.94   1.00     -5.03   0.69     2.1  0.71   0.79  0.00   0.76   0.62  0.88/0.72
+func_k3_p0.0_attn3_s0_n50000     2.0  0.14   0.07     -3.33   0.17     1.0  0.18   0.14  0.00   0.27   0.26  1.00/1.00
+func_k3_p0.0_attn3_s1_n50000     0.0  0.09   0.07         –   0.07     2.3  0.22   0.16  0.00   0.27   0.27  1.00/1.00
+exp8 chain_attn3_s0              2.3  0.65   0.00     -0.66  -0.49     0.3  0.14   0.00  0.00  -0.36  -0.36  0.00/0.00
+exp8 chain_attn3_s1              1.1  0.99   0.00  -1141.40  -0.31     2.3  1.00   0.00  1.00  -0.21  -0.21  0.00/0.00
+exp8 chain_attn3_s2              2.1  0.84   0.00     -0.55  -0.44     0.1  0.12   0.00  0.00  -0.33  -0.32  0.00/0.00
+exp8 chain_attn4_s0              1.2  0.99   0.00   -692.69  -0.22     3.2  0.96   0.00  0.92  -0.22  -0.22  0.00/0.00
+exp8 chain_attn4_s1              1.2  0.99   0.00   -294.57  -0.13     2.0  1.00   0.00  1.00  -0.23  -0.22  0.00/0.00
+exp8 chain_mlp3_s0               1.3  1.00   0.00  -2878.84  -0.28     2.0  1.00   0.00  0.99  -0.25  -0.25  0.00/0.00
+exp8 chain_mlp3_s1               2.2  0.99   0.00     -0.41  -0.26     2.1  0.13   0.00  0.00  -0.33  -0.20  0.00/0.00
+
+One hop (Q1 items on the same contexts): the head with the most attention on A's copies, its weigh
+share, and κ_E of its centre for A's statement moved:
+network                       head   att  weigh    κ_E
+----------------------------  ----  ----  -----  -----
+func_k3_p0.2_attn3_s0_n50000   2.1  0.11   0.03   0.20
+func_k3_p0.2_attn3_s1_n50000   2.1  0.93   1.00   0.87
+func_k3_p0.2_attn3_s2_n50000   1.3  0.95   1.00   0.88
+func_k3_p0.2_attn3_s3_n50000   1.0  0.96   1.00   0.87
+func_k3_p0.2_attn3_s4_n50000   2.0  0.84   1.00   0.83
+func_k3_p0.2_attn3_s5_n50000   1.2  0.91   0.99   0.73
+func_k3_p0.0_attn3_s0_n50000   2.0  0.15   0.09   0.22
+func_k3_p0.0_attn3_s1_n50000   2.2  0.99   0.97   0.98
+exp8 chain_attn3_s0            1.3  0.99   0.00  -0.08
+exp8 chain_attn3_s1            1.2  0.98   0.00  -0.33
+exp8 chain_attn3_s2            1.2  0.99   0.00  -0.14
+exp8 chain_attn4_s0            1.0  0.98   0.00  -0.20
+exp8 chain_attn4_s1            1.2  0.99   0.00  -0.11
+exp8 chain_mlp3_s0             1.3  1.00   0.00  -0.24
+exp8 chain_mlp3_s1             1.1  0.99   0.00  -0.22
+
+Every head that weighs, by site, at the bridge or at the question, and whether its centre tracks
+(κ_E > 0.5): counts per network (weighing heads / of which track):
+network                       bridge (κ_E)  q, B's copies (κ_E)  q, A's copies (κ_X b)                                   bridge heads: κ_E
+----------------------------  ------------  -------------------  ---------------------  --------------------------------------------------
+func_k3_p0.2_attn3_s0_n50000           0/0                  0/0                    0/0
+func_k3_p0.2_attn3_s1_n50000           1/1                  3/3                    1/0                                            2.1:0.57
+func_k3_p0.2_attn3_s2_n50000           3/2                  0/0                    1/0                       1.1:0.57, 1.3:0.64, 2.2:-3.07
+func_k3_p0.2_attn3_s3_n50000           5/3                  0/0                    2/0  1.0:0.66, 1.1:0.65, 1.3:0.52, 2.0:-1.67, 2.1:-1.29
+func_k3_p0.2_attn3_s4_n50000           0/0                  0/0                    0/0
+func_k3_p0.2_attn3_s5_n50000           0/0                  4/4                    1/0
+func_k3_p0.0_attn3_s0_n50000           0/0                  0/0                    0/0
+func_k3_p0.0_attn3_s1_n50000           1/1                  0/0                    0/0                                            2.2:0.91
+
+Formation (the final network's bridge head, and its question heads over A's and over B's copies,
+by checkpoint):
+-- func_k3_p0.2_attn3_s0_n50000 (bridge 2.0, question over A's copies 2.1, over B's 1.0)
+       0  acc1 0.01  acc2 0.01  follow b 0.03  bridge att 0.05 weigh 0.00 κ_E 0.06 κ_X 0.05  q att→A 0.04 κ_X b -5.88  q att→B 0.04 weigh 0.00 κ_E 0.06
+     250  acc1 0.23  acc2 0.27  follow b 0.20  bridge att 0.09 weigh 0.00 κ_E 0.21 κ_X 0.19  q att→A 0.10 κ_X b -1.38  q att→B 0.12 weigh 0.04 κ_E 0.16
+     500  acc1 0.26  acc2 0.24  follow b 0.24  bridge att 0.08 weigh 0.00 κ_E 0.20 κ_X 0.18  q att→A 0.10 κ_X b -0.94  q att→B 0.12 weigh 0.04 κ_E 0.19
+    1000  acc1 0.23  acc2 0.32  follow b 0.29  bridge att 0.07 weigh 0.00 κ_E 0.18 κ_X 0.17  q att→A 0.10 κ_X b -1.56  q att→B 0.12 weigh 0.04 κ_E 0.18
+    2000  acc1 0.26  acc2 0.34  follow b 0.28  bridge att 0.06 weigh 0.00 κ_E 0.18 κ_X 0.17  q att→A 0.11 κ_X b -1.10  q att→B 0.13 weigh 0.04 κ_E 0.19
+    3000  acc1 0.29  acc2 0.30  follow b 0.23  bridge att 0.06 weigh 0.00 κ_E 0.16 κ_X 0.15  q att→A 0.12 κ_X b -1.34  q att→B 0.13 weigh 0.04 κ_E 0.21
+    4000  acc1 0.27  acc2 0.32  follow b 0.24  bridge att 0.06 weigh 0.00 κ_E 0.16 κ_X 0.15  q att→A 0.12 κ_X b -1.12  q att→B 0.13 weigh 0.04 κ_E 0.21
+    6000  acc1 0.25  acc2 0.36  follow b 0.26  bridge att 0.08 weigh 0.01 κ_E 0.17 κ_X 0.15  q att→A 0.12 κ_X b -0.95  q att→B 0.13 weigh 0.06 κ_E 0.22
+    8000  acc1 0.29  acc2 0.31  follow b 0.26  bridge att 0.07 weigh 0.01 κ_E 0.15 κ_X 0.13  q att→A 0.12 κ_X b -1.06  q att→B 0.14 weigh 0.05 κ_E 0.23
+   10000  acc1 0.29  acc2 0.28  follow b 0.24  bridge att 0.08 weigh 0.01 κ_E 0.17 κ_X 0.16  q att→A 0.12 κ_X b -1.15  q att→B 0.14 weigh 0.06 κ_E 0.22
+   14000  acc1 0.27  acc2 0.33  follow b 0.23  bridge att 0.11 weigh 0.03 κ_E 0.19 κ_X 0.17  q att→A 0.12 κ_X b -0.80  q att→B 0.14 weigh 0.05 κ_E 0.23
+   20000  acc1 0.27  acc2 0.30  follow b 0.22  bridge att 0.10 weigh 0.03 κ_E 0.18 κ_X 0.16  q att→A 0.12 κ_X b -0.96  q att→B 0.14 weigh 0.05 κ_E 0.23
+   26000  acc1 0.28  acc2 0.29  follow b 0.22  bridge att 0.10 weigh 0.04 κ_E 0.18 κ_X 0.14  q att→A 0.12 κ_X b -1.31  q att→B 0.14 weigh 0.06 κ_E 0.23
+   32000  acc1 0.28  acc2 0.30  follow b 0.20  bridge att 0.10 weigh 0.04 κ_E 0.17 κ_X 0.14  q att→A 0.13 κ_X b -1.30  q att→B 0.14 weigh 0.04 κ_E 0.23
+   40000  acc1 0.26  acc2 0.30  follow b 0.22  bridge att 0.11 weigh 0.04 κ_E 0.18 κ_X 0.15  q att→A 0.13 κ_X b -1.65  q att→B 0.14 weigh 0.07 κ_E 0.24
+   50000  acc1 0.27  acc2 0.25  follow b 0.23  bridge att 0.11 weigh 0.05 κ_E 0.20 κ_X 0.16  q att→A 0.13 κ_X b -1.54  q att→B 0.13 weigh 0.06 κ_E 0.23
+-- func_k3_p0.2_attn3_s1_n50000 (bridge 2.1, question over A's copies 1.1, over B's 2.2)
+       0  acc1 0.02  acc2 0.01  follow b 0.01  bridge att 0.05 weigh 0.00 κ_E 0.06 κ_X 0.05  q att→A 0.04 κ_X b -11.97  q att→B 0.04 weigh 0.00 κ_E 0.05
+     250  acc1 0.23  acc2 0.28  follow b 0.21  bridge att 0.10 weigh 0.02 κ_E 0.21 κ_X 0.19  q att→A 0.12 κ_X b -3.65  q att→B 0.10 weigh 0.02 κ_E 0.20
+     500  acc1 0.28  acc2 0.30  follow b 0.23  bridge att 0.08 weigh 0.00 κ_E 0.20 κ_X 0.18  q att→A 0.13 κ_X b -3.48  q att→B 0.11 weigh 0.02 κ_E 0.21
+    1000  acc1 0.23  acc2 0.30  follow b 0.26  bridge att 0.06 weigh 0.00 κ_E 0.16 κ_X 0.14  q att→A 0.12 κ_X b -4.27  q att→B 0.11 weigh 0.04 κ_E 0.19
+    2000  acc1 0.29  acc2 0.31  follow b 0.25  bridge att 0.06 weigh 0.00 κ_E 0.14 κ_X 0.13  q att→A 0.12 κ_X b -4.12  q att→B 0.12 weigh 0.04 κ_E 0.22
+    3000  acc1 0.23  acc2 0.32  follow b 0.27  bridge att 0.07 weigh 0.00 κ_E 0.14 κ_X 0.12  q att→A 0.13 κ_X b -5.47  q att→B 0.13 weigh 0.04 κ_E 0.21
+    4000  acc1 0.26  acc2 0.31  follow b 0.23  bridge att 0.07 weigh 0.00 κ_E 0.13 κ_X 0.11  q att→A 0.12 κ_X b -5.06  q att→B 0.13 weigh 0.06 κ_E 0.21
+    6000  acc1 0.32  acc2 0.28  follow b 0.26  bridge att 0.07 weigh 0.00 κ_E 0.14 κ_X 0.12  q att→A 0.12 κ_X b -6.21  q att→B 0.14 weigh 0.07 κ_E 0.21
+    8000  acc1 0.27  acc2 0.30  follow b 0.24  bridge att 0.08 weigh 0.00 κ_E 0.14 κ_X 0.12  q att→A 0.13 κ_X b -6.60  q att→B 0.13 weigh 0.07 κ_E 0.22
+   10000  acc1 0.30  acc2 0.28  follow b 0.23  bridge att 0.09 weigh 0.00 κ_E 0.15 κ_X 0.12  q att→A 0.13 κ_X b -5.63  q att→B 0.14 weigh 0.07 κ_E 0.22
+   14000  acc1 0.32  acc2 0.28  follow b 0.23  bridge att 0.09 weigh 0.00 κ_E 0.15 κ_X 0.12  q att→A 0.13 κ_X b -5.75  q att→B 0.14 weigh 0.07 κ_E 0.22
+   20000  acc1 0.29  acc2 0.28  follow b 0.18  bridge att 0.09 weigh 0.01 κ_E 0.14 κ_X 0.11  q att→A 0.13 κ_X b -6.33  q att→B 0.14 weigh 0.08 κ_E 0.22
+   26000  acc1 0.90  acc2 0.24  follow b 0.23  bridge att 0.36 weigh 0.35 κ_E 0.35 κ_X 0.28  q att→A 0.24 κ_X b -31.84  q att→B 0.15 weigh 0.10 κ_E 0.16
+   32000  acc1 0.94  acc2 0.28  follow b 0.23  bridge att 0.44 weigh 0.47 κ_E 0.45 κ_X 0.38  q att→A 0.16 κ_X b -50.28  q att→B 0.14 weigh 0.10 κ_E 0.16
+   40000  acc1 0.94  acc2 0.29  follow b 0.28  bridge att 0.38 weigh 0.39 κ_E 0.45 κ_X 0.38  q att→A 0.19 κ_X b -77.76  q att→B 0.16 weigh 0.10 κ_E 0.11
+   50000  acc1 0.94  acc2 0.87  follow b 0.88  bridge att 0.53 weigh 0.62 κ_E 0.57 κ_X 0.47  q att→A 0.94 κ_X b -0.87  q att→B 0.80 weigh 0.89 κ_E 0.78
+-- func_k3_p0.2_attn3_s2_n50000 (bridge 1.3, question over A's copies 2.2, over B's 2.3)
+       0  acc1 0.03  acc2 0.03  follow b 0.04  bridge att 0.05 weigh 0.00 κ_E 0.06 κ_X 0.05  q att→A 0.04 κ_X b -4.38  q att→B 0.04 weigh 0.00 κ_E 0.06
+     250  acc1 0.21  acc2 0.21  follow b 0.22  bridge att 0.08 weigh 0.00 κ_E 0.14 κ_X 0.12  q att→A 0.11 κ_X b -1.23  q att→B 0.10 weigh 0.01 κ_E 0.21
+     500  acc1 0.28  acc2 0.28  follow b 0.28  bridge att 0.06 weigh 0.00 κ_E 0.12 κ_X 0.11  q att→A 0.12 κ_X b -0.78  q att→B 0.09 weigh 0.01 κ_E 0.22
+    1000  acc1 0.27  acc2 0.32  follow b 0.25  bridge att 0.05 weigh 0.00 κ_E 0.11 κ_X 0.09  q att→A 0.13 κ_X b -0.78  q att→B 0.10 weigh 0.02 κ_E 0.21
+    2000  acc1 0.24  acc2 0.30  follow b 0.26  bridge att 0.03 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.13 κ_X b -1.53  q att→B 0.10 weigh 0.02 κ_E 0.20
+    3000  acc1 0.27  acc2 0.29  follow b 0.23  bridge att 0.03 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.13 κ_X b -1.32  q att→B 0.10 weigh 0.03 κ_E 0.21
+    4000  acc1 0.28  acc2 0.30  follow b 0.23  bridge att 0.03 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.13 κ_X b -1.51  q att→B 0.10 weigh 0.01 κ_E 0.21
+    6000  acc1 0.24  acc2 0.35  follow b 0.23  bridge att 0.03 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.13 κ_X b -1.52  q att→B 0.10 weigh 0.02 κ_E 0.21
+    8000  acc1 0.29  acc2 0.29  follow b 0.23  bridge att 0.03 weigh 0.00 κ_E 0.07 κ_X 0.07  q att→A 0.13 κ_X b -1.98  q att→B 0.12 weigh 0.04 κ_E 0.21
+   10000  acc1 0.30  acc2 0.29  follow b 0.20  bridge att 0.03 weigh 0.00 κ_E 0.07 κ_X 0.07  q att→A 0.13 κ_X b -1.91  q att→B 0.12 weigh 0.04 κ_E 0.21
+   14000  acc1 0.28  acc2 0.30  follow b 0.23  bridge att 0.03 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.13 κ_X b -1.44  q att→B 0.11 weigh 0.01 κ_E 0.21
+   20000  acc1 0.82  acc2 0.28  follow b 0.18  bridge att 0.18 weigh 0.12 κ_E 0.18 κ_X 0.16  q att→A 0.12 κ_X b -0.71  q att→B 0.11 weigh 0.03 κ_E 0.15
+   26000  acc1 0.92  acc2 0.29  follow b 0.26  bridge att 0.21 weigh 0.12 κ_E 0.25 κ_X 0.21  q att→A 0.13 κ_X b -0.33  q att→B 0.14 weigh 0.06 κ_E 0.23
+   32000  acc1 0.95  acc2 0.33  follow b 0.27  bridge att 0.28 weigh 0.21 κ_E 0.33 κ_X 0.26  q att→A 0.15 κ_X b -0.02  q att→B 0.17 weigh 0.08 κ_E 0.28
+   40000  acc1 0.94  acc2 0.78  follow b 0.76  bridge att 0.61 weigh 0.77 κ_E 0.64 κ_X 0.52  q att→A 0.92 κ_X b 0.45  q att→B 0.16 weigh 0.07 κ_E 0.05
+   50000  acc1 0.94  acc2 0.81  follow b 0.82  bridge att 0.61 weigh 0.76 κ_E 0.64 κ_X 0.52  q att→A 0.95 κ_X b 0.40  q att→B 0.16 weigh 0.04 κ_E 0.02
+-- func_k3_p0.2_attn3_s3_n50000 (bridge 1.0, question over A's copies 2.0, over B's 0.3)
+       0  acc1 0.04  acc2 0.04  follow b 0.01  bridge att 0.05 weigh 0.00 κ_E 0.07 κ_X 0.05  q att→A 0.04 κ_X b -6.97  q att→B 0.04 weigh 0.00 κ_E 0.05
+     250  acc1 0.23  acc2 0.28  follow b 0.21  bridge att 0.07 weigh 0.00 κ_E 0.14 κ_X 0.12  q att→A 0.08 κ_X b -0.07  q att→B 0.11 weigh 0.02 κ_E 0.11
+     500  acc1 0.23  acc2 0.30  follow b 0.28  bridge att 0.05 weigh 0.00 κ_E 0.12 κ_X 0.10  q att→A 0.09 κ_X b -0.59  q att→B 0.12 weigh 0.04 κ_E 0.11
+    1000  acc1 0.25  acc2 0.31  follow b 0.20  bridge att 0.04 weigh 0.00 κ_E 0.09 κ_X 0.08  q att→A 0.11 κ_X b -1.60  q att→B 0.13 weigh 0.07 κ_E 0.13
+    2000  acc1 0.27  acc2 0.32  follow b 0.24  bridge att 0.04 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.12 κ_X b -2.18  q att→B 0.14 weigh 0.06 κ_E 0.15
+    3000  acc1 0.25  acc2 0.33  follow b 0.23  bridge att 0.04 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.11 κ_X b -2.54  q att→B 0.13 weigh 0.04 κ_E 0.15
+    4000  acc1 0.28  acc2 0.35  follow b 0.23  bridge att 0.03 weigh 0.00 κ_E 0.07 κ_X 0.06  q att→A 0.12 κ_X b -2.45  q att→B 0.13 weigh 0.04 κ_E 0.13
+    6000  acc1 0.28  acc2 0.36  follow b 0.24  bridge att 0.03 weigh 0.00 κ_E 0.06 κ_X 0.06  q att→A 0.11 κ_X b -3.11  q att→B 0.13 weigh 0.04 κ_E 0.12
+    8000  acc1 0.23  acc2 0.31  follow b 0.20  bridge att 0.03 weigh 0.00 κ_E 0.07 κ_X 0.06  q att→A 0.11 κ_X b -3.91  q att→B 0.13 weigh 0.04 κ_E 0.12
+   10000  acc1 0.30  acc2 0.27  follow b 0.17  bridge att 0.03 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.11 κ_X b -4.66  q att→B 0.13 weigh 0.04 κ_E 0.12
+   14000  acc1 0.30  acc2 0.28  follow b 0.22  bridge att 0.04 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.11 κ_X b -4.09  q att→B 0.12 weigh 0.04 κ_E 0.11
+   20000  acc1 0.33  acc2 0.26  follow b 0.21  bridge att 0.04 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.12 κ_X b -4.35  q att→B 0.12 weigh 0.04 κ_E 0.10
+   26000  acc1 0.28  acc2 0.28  follow b 0.21  bridge att 0.03 weigh 0.00 κ_E 0.08 κ_X 0.07  q att→A 0.12 κ_X b -4.69  q att→B 0.11 weigh 0.03 κ_E 0.10
+   32000  acc1 0.34  acc2 0.22  follow b 0.18  bridge att 0.05 weigh 0.00 κ_E 0.08 κ_X 0.08  q att→A 0.12 κ_X b -3.83  q att→B 0.11 weigh 0.03 κ_E 0.09
+   40000  acc1 0.94  acc2 0.72  follow b 0.72  bridge att 0.69 weigh 0.78 κ_E 0.66 κ_X 0.54  q att→A 0.90 κ_X b 0.44  q att→B 0.12 weigh 0.04 κ_E 0.10
+   50000  acc1 0.94  acc2 0.79  follow b 0.78  bridge att 0.67 weigh 0.78 κ_E 0.66 κ_X 0.53  q att→A 0.91 κ_X b 0.45  q att→B 0.12 weigh 0.04 κ_E 0.12
+-- func_k3_p0.2_attn3_s4_n50000 (bridge 0.3, question over A's copies 0.1, over B's 2.2)
+       0  acc1 0.04  acc2 0.04  follow b 0.04  bridge att 0.05 weigh 0.00 κ_E 0.07 κ_X 0.05  q att→A 0.04 κ_X b –  q att→B 0.04 weigh 0.00 κ_E 0.06
+     250  acc1 0.26  acc2 0.24  follow b 0.24  bridge att 0.08 weigh 0.00 κ_E 0.10 κ_X 0.08  q att→A 0.10 κ_X b –  q att→B 0.10 weigh 0.01 κ_E 0.20
+     500  acc1 0.28  acc2 0.33  follow b 0.23  bridge att 0.08 weigh 0.00 κ_E 0.10 κ_X 0.08  q att→A 0.10 κ_X b –  q att→B 0.12 weigh 0.02 κ_E 0.22
+    1000  acc1 0.30  acc2 0.28  follow b 0.23  bridge att 0.07 weigh 0.00 κ_E 0.08 κ_X 0.06  q att→A 0.12 κ_X b –  q att→B 0.12 weigh 0.04 κ_E 0.20
+    2000  acc1 0.29  acc2 0.31  follow b 0.26  bridge att 0.06 weigh 0.00 κ_E 0.07 κ_X 0.06  q att→A 0.12 κ_X b –  q att→B 0.13 weigh 0.04 κ_E 0.19
+    3000  acc1 0.28  acc2 0.33  follow b 0.24  bridge att 0.06 weigh 0.00 κ_E 0.07 κ_X 0.05  q att→A 0.12 κ_X b –  q att→B 0.13 weigh 0.04 κ_E 0.20
+    4000  acc1 0.29  acc2 0.28  follow b 0.21  bridge att 0.07 weigh 0.00 κ_E 0.07 κ_X 0.06  q att→A 0.12 κ_X b –  q att→B 0.12 weigh 0.03 κ_E 0.21
+    6000  acc1 0.31  acc2 0.29  follow b 0.23  bridge att 0.08 weigh 0.01 κ_E 0.09 κ_X 0.07  q att→A 0.12 κ_X b –  q att→B 0.13 weigh 0.04 κ_E 0.21
+    8000  acc1 0.31  acc2 0.28  follow b 0.24  bridge att 0.09 weigh 0.01 κ_E 0.10 κ_X 0.07  q att→A 0.13 κ_X b –  q att→B 0.13 weigh 0.04 κ_E 0.21
+   10000  acc1 0.33  acc2 0.26  follow b 0.23  bridge att 0.09 weigh 0.02 κ_E 0.10 κ_X 0.07  q att→A 0.12 κ_X b –  q att→B 0.14 weigh 0.04 κ_E 0.21
+   14000  acc1 0.29  acc2 0.28  follow b 0.21  bridge att 0.10 weigh 0.01 κ_E 0.11 κ_X 0.08  q att→A 0.13 κ_X b –  q att→B 0.14 weigh 0.04 κ_E 0.22
+   20000  acc1 0.34  acc2 0.26  follow b 0.17  bridge att 0.11 weigh 0.02 κ_E 0.11 κ_X 0.09  q att→A 0.12 κ_X b –  q att→B 0.13 weigh 0.04 κ_E 0.22
+   26000  acc1 0.34  acc2 0.29  follow b 0.22  bridge att 0.11 weigh 0.02 κ_E 0.11 κ_X 0.08  q att→A 0.12 κ_X b –  q att→B 0.14 weigh 0.04 κ_E 0.21
+   32000  acc1 0.92  acc2 0.23  follow b 0.23  bridge att 0.10 weigh 0.01 κ_E 0.10 κ_X 0.08  q att→A 0.14 κ_X b –  q att→B 0.06 weigh 0.04 κ_E 0.05
+   40000  acc1 0.94  acc2 0.31  follow b 0.28  bridge att 0.10 weigh 0.02 κ_E 0.10 κ_X 0.08  q att→A 0.13 κ_X b –  q att→B 0.14 weigh 0.06 κ_E 0.14
+   50000  acc1 0.93  acc2 0.34  follow b 0.31  bridge att 0.08 weigh 0.01 κ_E 0.09 κ_X 0.07  q att→A 0.13 κ_X b –  q att→B 0.19 weigh 0.07 κ_E 0.20
+-- func_k3_p0.2_attn3_s5_n50000 (bridge 2.3, question over A's copies 1.3, over B's 2.1)
+       0  acc1 0.04  acc2 0.04  follow b 0.05  bridge att 0.05 weigh 0.00 κ_E 0.06 κ_X 0.05  q att→A 0.03 κ_X b -8.88  q att→B 0.04 weigh 0.00 κ_E 0.05
+     250  acc1 0.26  acc2 0.28  follow b 0.23  bridge att 0.08 weigh 0.00 κ_E 0.18 κ_X 0.15  q att→A 0.10 κ_X b -3.47  q att→B 0.12 weigh 0.04 κ_E 0.20
+     500  acc1 0.28  acc2 0.32  follow b 0.27  bridge att 0.07 weigh 0.00 κ_E 0.19 κ_X 0.16  q att→A 0.11 κ_X b -6.78  q att→B 0.13 weigh 0.07 κ_E 0.22
+    1000  acc1 0.32  acc2 0.34  follow b 0.24  bridge att 0.06 weigh 0.00 κ_E 0.17 κ_X 0.16  q att→A 0.11 κ_X b -10.90  q att→B 0.13 weigh 0.08 κ_E 0.22
+    2000  acc1 0.29  acc2 0.33  follow b 0.20  bridge att 0.05 weigh 0.00 κ_E 0.16 κ_X 0.14  q att→A 0.12 κ_X b -15.51  q att→B 0.13 weigh 0.06 κ_E 0.21
+    3000  acc1 0.29  acc2 0.30  follow b 0.27  bridge att 0.06 weigh 0.00 κ_E 0.15 κ_X 0.13  q att→A 0.13 κ_X b -14.50  q att→B 0.12 weigh 0.04 κ_E 0.21
+    4000  acc1 0.27  acc2 0.33  follow b 0.26  bridge att 0.05 weigh 0.00 κ_E 0.14 κ_X 0.12  q att→A 0.13 κ_X b -13.32  q att→B 0.12 weigh 0.04 κ_E 0.19
+    6000  acc1 0.28  acc2 0.31  follow b 0.21  bridge att 0.05 weigh 0.00 κ_E 0.13 κ_X 0.11  q att→A 0.13 κ_X b -12.46  q att→B 0.12 weigh 0.03 κ_E 0.19
+    8000  acc1 0.24  acc2 0.35  follow b 0.24  bridge att 0.05 weigh 0.00 κ_E 0.11 κ_X 0.10  q att→A 0.14 κ_X b -10.89  q att→B 0.12 weigh 0.04 κ_E 0.18
+   10000  acc1 0.28  acc2 0.30  follow b 0.21  bridge att 0.06 weigh 0.00 κ_E 0.12 κ_X 0.10  q att→A 0.14 κ_X b -10.04  q att→B 0.11 weigh 0.03 κ_E 0.18
+   14000  acc1 0.24  acc2 0.29  follow b 0.23  bridge att 0.06 weigh 0.00 κ_E 0.11 κ_X 0.09  q att→A 0.14 κ_X b -9.23  q att→B 0.11 weigh 0.03 κ_E 0.18
+   20000  acc1 0.93  acc2 0.27  follow b 0.28  bridge att 0.03 weigh 0.01 κ_E 0.08 κ_X 0.07  q att→A 0.18 κ_X b -47.06  q att→B 0.19 weigh 0.10 κ_E 0.18
+   26000  acc1 0.96  acc2 0.88  follow b 0.84  bridge att 0.01 weigh 0.00 κ_E 0.03 κ_X 0.03  q att→A 0.93 κ_X b -1.12  q att→B 0.75 weigh 0.83 κ_E 0.77
+   32000  acc1 0.94  acc2 0.88  follow b 0.89  bridge att 0.03 weigh 0.00 κ_E 0.04 κ_X 0.03  q att→A 0.92 κ_X b -2.87  q att→B 0.73 weigh 0.82 κ_E 0.77
+   40000  acc1 0.95  acc2 0.90  follow b 0.89  bridge att 0.08 weigh 0.00 κ_E 0.12 κ_X 0.09  q att→A 0.94 κ_X b -6.03  q att→B 0.71 weigh 0.81 κ_E 0.77
+   50000  acc1 0.93  acc2 0.90  follow b 0.89  bridge att 0.13 weigh 0.01 κ_E 0.18 κ_X 0.14  q att→A 0.94 κ_X b -5.03  q att→B 0.71 weigh 0.79 κ_E 0.76
+-- func_k3_p0.0_attn3_s0_n50000 (bridge 0.3, question over A's copies 2.0, over B's 1.0)
+       0  acc1 0.05  acc2 0.04  follow b 0.03  bridge att 0.05 weigh 0.00 κ_E 0.06 κ_X 0.06  q att→A 0.04 κ_X b -3.59  q att→B 0.04 weigh 0.00 κ_E 0.06
+     250  acc1 0.30  acc2 0.27  follow b 0.22  bridge att 0.09 weigh 0.00 κ_E 0.11 κ_X 0.11  q att→A 0.12 κ_X b -0.74  q att→B 0.15 weigh 0.05 κ_E 0.21
+     500  acc1 0.32  acc2 0.21  follow b 0.20  bridge att 0.09 weigh 0.00 κ_E 0.11 κ_X 0.11  q att→A 0.14 κ_X b -0.94  q att→B 0.15 weigh 0.10 κ_E 0.21
+    1000  acc1 0.29  acc2 0.26  follow b 0.21  bridge att 0.08 weigh 0.00 κ_E 0.10 κ_X 0.10  q att→A 0.14 κ_X b -1.75  q att→B 0.16 weigh 0.10 κ_E 0.23
+    2000  acc1 0.29  acc2 0.27  follow b 0.25  bridge att 0.08 weigh 0.00 κ_E 0.10 κ_X 0.10  q att→A 0.15 κ_X b -1.99  q att→B 0.17 weigh 0.10 κ_E 0.25
+    3000  acc1 0.30  acc2 0.28  follow b 0.28  bridge att 0.08 weigh 0.01 κ_E 0.10 κ_X 0.10  q att→A 0.15 κ_X b -2.39  q att→B 0.18 weigh 0.12 κ_E 0.24
+    4000  acc1 0.28  acc2 0.25  follow b 0.24  bridge att 0.09 weigh 0.01 κ_E 0.10 κ_X 0.10  q att→A 0.15 κ_X b -2.13  q att→B 0.18 weigh 0.12 κ_E 0.26
+    6000  acc1 0.28  acc2 0.27  follow b 0.27  bridge att 0.09 weigh 0.01 κ_E 0.11 κ_X 0.11  q att→A 0.16 κ_X b -2.31  q att→B 0.18 weigh 0.12 κ_E 0.28
+    8000  acc1 0.30  acc2 0.26  follow b 0.24  bridge att 0.10 weigh 0.02 κ_E 0.11 κ_X 0.11  q att→A 0.14 κ_X b -2.44  q att→B 0.18 weigh 0.12 κ_E 0.26
+   10000  acc1 0.29  acc2 0.19  follow b 0.26  bridge att 0.09 weigh 0.01 κ_E 0.11 κ_X 0.11  q att→A 0.14 κ_X b -3.18  q att→B 0.18 weigh 0.12 κ_E 0.26
+   14000  acc1 0.31  acc2 0.26  follow b 0.29  bridge att 0.11 weigh 0.02 κ_E 0.13 κ_X 0.13  q att→A 0.15 κ_X b -3.01  q att→B 0.18 weigh 0.14 κ_E 0.26
+   20000  acc1 0.28  acc2 0.18  follow b 0.23  bridge att 0.11 weigh 0.01 κ_E 0.13 κ_X 0.13  q att→A 0.15 κ_X b -3.19  q att→B 0.18 weigh 0.14 κ_E 0.26
+   26000  acc1 0.35  acc2 0.20  follow b 0.21  bridge att 0.10 weigh 0.01 κ_E 0.13 κ_X 0.13  q att→A 0.15 κ_X b -2.96  q att→B 0.18 weigh 0.12 κ_E 0.27
+   32000  acc1 0.27  acc2 0.28  follow b 0.20  bridge att 0.10 weigh 0.01 κ_E 0.13 κ_X 0.13  q att→A 0.14 κ_X b -2.88  q att→B 0.18 weigh 0.13 κ_E 0.27
+   40000  acc1 0.34  acc2 0.21  follow b 0.26  bridge att 0.10 weigh 0.01 κ_E 0.12 κ_X 0.13  q att→A 0.14 κ_X b -2.91  q att→B 0.17 weigh 0.12 κ_E 0.28
+   50000  acc1 0.29  acc2 0.24  follow b 0.23  bridge att 0.09 weigh 0.01 κ_E 0.11 κ_X 0.11  q att→A 0.14 κ_X b -3.33  q att→B 0.18 weigh 0.14 κ_E 0.27
+-- func_k3_p0.0_attn3_s1_n50000 (bridge 2.2, question over A's copies 0.0, over B's 2.3)
+       0  acc1 0.04  acc2 0.01  follow b 0.04  bridge att 0.05 weigh 0.00 κ_E 0.06 κ_X 0.06  q att→A 0.05 κ_X b –  q att→B 0.04 weigh 0.00 κ_E 0.05
+     250  acc1 0.27  acc2 0.18  follow b 0.23  bridge att 0.10 weigh 0.02 κ_E 0.24 κ_X 0.25  q att→A 0.14 κ_X b –  q att→B 0.10 weigh 0.04 κ_E 0.20
+     500  acc1 0.26  acc2 0.27  follow b 0.28  bridge att 0.11 weigh 0.02 κ_E 0.23 κ_X 0.24  q att→A 0.15 κ_X b –  q att→B 0.11 weigh 0.05 κ_E 0.23
+    1000  acc1 0.28  acc2 0.26  follow b 0.29  bridge att 0.10 weigh 0.03 κ_E 0.20 κ_X 0.20  q att→A 0.16 κ_X b –  q att→B 0.12 weigh 0.07 κ_E 0.22
+    2000  acc1 0.32  acc2 0.23  follow b 0.23  bridge att 0.09 weigh 0.02 κ_E 0.17 κ_X 0.18  q att→A 0.17 κ_X b –  q att→B 0.12 weigh 0.07 κ_E 0.22
+    3000  acc1 0.33  acc2 0.23  follow b 0.30  bridge att 0.09 weigh 0.02 κ_E 0.17 κ_X 0.17  q att→A 0.17 κ_X b –  q att→B 0.11 weigh 0.06 κ_E 0.22
+    4000  acc1 0.26  acc2 0.26  follow b 0.24  bridge att 0.10 weigh 0.02 κ_E 0.17 κ_X 0.18  q att→A 0.17 κ_X b –  q att→B 0.13 weigh 0.07 κ_E 0.24
+    6000  acc1 0.29  acc2 0.24  follow b 0.26  bridge att 0.09 weigh 0.02 κ_E 0.17 κ_X 0.17  q att→A 0.15 κ_X b –  q att→B 0.12 weigh 0.07 κ_E 0.23
+    8000  acc1 0.30  acc2 0.23  follow b 0.21  bridge att 0.10 weigh 0.03 κ_E 0.18 κ_X 0.18  q att→A 0.15 κ_X b –  q att→B 0.12 weigh 0.07 κ_E 0.23
+   10000  acc1 0.29  acc2 0.24  follow b 0.23  bridge att 0.08 weigh 0.01 κ_E 0.14 κ_X 0.14  q att→A 0.15 κ_X b –  q att→B 0.12 weigh 0.07 κ_E 0.21
+   14000  acc1 0.32  acc2 0.24  follow b 0.24  bridge att 0.08 weigh 0.02 κ_E 0.13 κ_X 0.13  q att→A 0.15 κ_X b –  q att→B 0.12 weigh 0.08 κ_E 0.21
+   20000  acc1 0.30  acc2 0.27  follow b 0.23  bridge att 0.09 weigh 0.01 κ_E 0.16 κ_X 0.16  q att→A 0.15 κ_X b –  q att→B 0.11 weigh 0.06 κ_E 0.20
+   26000  acc1 0.30  acc2 0.26  follow b 0.26  bridge att 0.09 weigh 0.02 κ_E 0.16 κ_X 0.16  q att→A 0.14 κ_X b –  q att→B 0.11 weigh 0.07 κ_E 0.20
+   32000  acc1 0.33  acc2 0.24  follow b 0.27  bridge att 0.07 weigh 0.00 κ_E 0.13 κ_X 0.13  q att→A 0.15 κ_X b –  q att→B 0.09 weigh 0.06 κ_E 0.17
+   40000  acc1 1.00  acc2 0.20  follow b 0.23  bridge att 0.77 weigh 0.60 κ_E 0.75 κ_X 0.75  q att→A 0.15 κ_X b –  q att→B 0.10 weigh 0.06 κ_E 0.11
+   50000  acc1 1.00  acc2 0.35  follow b 0.33  bridge att 0.90 weigh 0.81 κ_E 0.91 κ_X 0.91  q att→A 0.09 κ_X b –  q att→B 0.22 weigh 0.16 κ_E 0.27
+
+Figure 6, two hops: every head of the two-hop networks at the second hop's sites, where the query's
+quantity is C = f(B) and the items are the copies of B's statement (object tokens): at the question,
+and at the bridge (each copy of A's statement, over B's earlier copies). One unit per head and site;
+weighs by the paper's rule (frames.site_class) at a majority of its sites; tracks when κ_E of its
+centre for the intermediate moved alone > 0.5; in brackets, by the held value decoded from
+attention. Counts: tracking / all, among heads that weigh and heads that select.
+group                                    heads that weigh  heads that select
+---------------------------------------  ----------------  -----------------
+untrained (6 networks)                          0/0 [0/0]      0/144 [0/144]
+  at the question                               0/0 [0/0]        0/72 [0/72]
+  at the bridge                                 0/0 [0/0]        0/72 [0/72]
+single statements (5 networks)                  0/0 [0/0]      0/120 [0/120]
+  at the question                               0/0 [0/0]        0/60 [0/60]
+  at the bridge                                 0/0 [0/0]        0/60 [0/60]
+repeated statements (6 networks)            13/16 [16/16]      0/128 [0/128]
+  at the question                               7/7 [7/7]        0/65 [0/65]
+  at the bridge                                 6/9 [9/9]        0/63 [0/63]
+  the networks that answer two hops (4)     13/16 [16/16]        0/80 [0/80]
+  the others (2)                                0/0 [0/0]        0/48 [0/48]
+
+Per network (weigh: tracking/all; select: tracking/all), and every head that weighs at a site
+(head@site: κ_E, coverage, attention on the items):
+  untrained func_k3_p0.2_attn3_s0_n50000 @0        route none                   weigh 0/0   select 0/24   
+  untrained func_k3_p0.2_attn3_s1_n50000 @0        route none                   weigh 0/0   select 0/24   
+  untrained func_k3_p0.2_attn3_s2_n50000 @0        route none                   weigh 0/0   select 0/24   
+  untrained func_k3_p0.2_attn3_s3_n50000 @0        route none                   weigh 0/0   select 0/24   
+  untrained func_k3_p0.2_attn3_s4_n50000 @0        route none                   weigh 0/0   select 0/24   
+  untrained func_k3_p0.2_attn3_s5_n50000 @0        route none                   weigh 0/0   select 0/24   
+  repeated  func_k3_p0.2_attn3_s0_n50000 @50000    route none                   weigh 0/0   select 0/24   
+  repeated  func_k3_p0.2_attn3_s1_n50000 @50000    route chain at the question  weigh 4/4   select 0/20   2.0@q: 0.77, cov 0.62, att 0.72, 2.1@br: 0.57, cov 0.54, att 0.53, 2.2@q: 0.78, cov 0.47, att 0.80, 2.3@q: 0.77, cov 0.45, att 0.78
+  repeated  func_k3_p0.2_attn3_s2_n50000 @50000    route carried back from B    weigh 2/3   select 0/21   1.1@br: 0.57, cov 0.56, att 0.51, 1.3@br: 0.64, cov 0.62, att 0.61, 2.2@br: -3.07, cov 0.09, att 0.59
+  repeated  func_k3_p0.2_attn3_s3_n50000 @50000    route carried back from B    weigh 3/5   select 0/19   1.0@br: 0.66, cov 0.64, att 0.67, 1.1@br: 0.65, cov 0.52, att 0.62, 1.3@br: 0.52, cov 0.42, att 0.47, 2.0@br: -1.67, cov 0.15, att 0.59, 2.1@br: -1.29, cov 0.14, att 0.56
+  repeated  func_k3_p0.2_attn3_s4_n50000 @50000    route none                   weigh 0/0   select 0/24   
+  repeated  func_k3_p0.2_attn3_s5_n50000 @50000    route chain at the question  weigh 4/4   select 0/20   2.0@q: 0.74, cov 0.49, att 0.67, 2.1@q: 0.76, cov 0.50, att 0.71, 2.2@q: 0.75, cov 0.50, att 0.69, 2.3@q: 0.74, cov 0.53, att 0.68
+  single    exp8 chain_attn3_s0                    route carried back from B    weigh 0/0   select 0/24   
+  single    exp8 chain_attn3_s1                    route chain at the question  weigh 0/0   select 0/24   
+  single    exp8 chain_attn3_s2                    route carried back from B    weigh 0/0   select 0/24   
+  single    exp8 chain_mlp3_s0                     route chain at the question  weigh 0/0   select 0/24   
+  single    exp8 chain_mlp3_s1                     route carried back from B    weigh 0/0   select 0/24   
+
+Sensitivity (heads that weigh | heads that select, tracking/all): κ thresholds, and the rule's
+cut-offs moved one at a time at κ > 0.5:
+setting         untrained  single statements  repeated statements
+------------  -----------  -----------------  -------------------
+κ > 0.3       0/0 | 0/144        0/0 | 0/120        13/16 | 0/128
+κ > 0.5       0/0 | 0/144        0/0 | 0/120        13/16 | 0/128
+κ > 0.7       0/0 | 0/144        0/0 | 0/120         7/16 | 0/128
+least 0.03    0/0 | 0/144        0/0 | 0/120        13/16 | 0/128
+least 0.08    0/0 | 0/144        0/0 | 0/120        13/16 | 0/128
+largest 0.8   0/0 | 0/144        0/0 | 0/120        13/16 | 0/128
+largest 0.95  0/0 | 0/144        0/0 | 0/120        13/16 | 0/128
+total 0.4     0/0 | 0/144        0/0 | 0/120        13/16 | 0/128
+total 0.6     0/0 | 0/144        0/0 | 0/120        11/14 | 2/130
+
+Check: weigh_sites' rule shares and attention match the measurement's at every head and site: yes
